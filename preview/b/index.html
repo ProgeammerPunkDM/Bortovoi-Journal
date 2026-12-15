@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&family=Droid+Sans&display=swap" rel="stylesheet">
+<title>Бортовой журнал — вариант Б «Каюты экипажа»</title>
+<meta name="claude:search" content="Макет главной страницы сайта настольно-ролевого сообщества «Бортовой журнал». Портреты мастеров раскрывают «каюту» с играми по статусам, системы фильтруются кнопками с поиском, значки достижений переворачиваются как карточки.">
+<style>:root{color-scheme:light}</style>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Oswald,Arial,sans-serif;font-weight:300;color:#212121;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+@media (max-width:640px){.wrap{padding:0 18px}}
+h2.sec{font-weight:300;font-size:clamp(30px,4.4vw,44px);text-transform:uppercase;margin:0 0 18px;letter-spacing:.01em}
+p{font-size:17px;line-height:1.6;margin:0 0 14px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:max(560px,100svh);display:flex;align-items:center;justify-content:center;
+  background:#2d6f8a url(../assets/902e719ef26108fa.webp) center/cover no-repeat;overflow:hidden;text-align:center}
+.hero h1{margin:0;font-weight:300;font-size:clamp(44px,8vw,96px);text-transform:uppercase;letter-spacing:.01em;color:#111;line-height:1.05}
+.hero .bar{height:8px;background:#111;margin:14px auto 18px;width:min(560px,80vw)}
+.hero .sub{display:inline-block;background:#111;color:#fff;font-family:"Droid Sans",Arial,sans-serif;font-size:clamp(15px,2vw,19px);padding:3px 10px}
+.hero .waves{position:absolute;left:0;right:0;bottom:-1px;height:90px;pointer-events:none}
+.hero .waves svg{position:absolute;bottom:0;width:200%;height:100%}
+.hero .waves .w1{animation:drift 16s linear infinite;opacity:.55}
+.hero .waves .w2{animation:drift 10s linear infinite reverse;opacity:.8}
+.hero .waves .w3{animation:drift 22s linear infinite}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.scroll-cue{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);width:44px;height:44px;border:0;background:none;cursor:pointer;animation:bob 2.4s ease-in-out infinite}
+.scroll-cue svg{width:44px;height:44px;stroke:#111}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+@media (prefers-reduced-motion:reduce){.hero .waves svg,.scroll-cue,.shine::after{animation:none!important}}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s,box-shadow .35s,backdrop-filter .35s,color .35s}
+.nav .in{max-width:1180px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:12px}
+.nav .brand{font-size:20px;text-transform:uppercase;text-decoration:none;opacity:0;transform:translateY(-6px);transition:.35s;white-space:nowrap}
+.nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:4px}
+.nav ul a{display:block;padding:8px 12px;text-decoration:none;font-size:16px;border-radius:3px}
+.nav ul a.cur{background:#111;color:#fff}
+.nav .burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;cursor:pointer}
+.nav .burger svg{width:26px;height:26px;stroke:currentColor}
+@media (max-width:820px){
+  .nav ul{display:none;position:absolute;top:60px;right:12px;flex-direction:column;background:rgba(255,255,255,.96);padding:8px;border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.18);color:#111}
+  .nav.open ul{display:flex}
+  .nav .burger{display:block}
+}
+
+/* ---------- statuses ---------- */
+.st{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;white-space:nowrap;vertical-align:2px}
+.st.go{background:#274e13}.st.pause{background:#8a5a00}.st.done{background:#5f5f5f}.st.frozen{background:#1f3fcf}
+
+/* ---------- footer ---------- */
+footer{padding:48px 0 56px}
+footer p{font-size:16px}
+
+/* ---------- shine on badges ---------- */
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;top:-20%;left:-60%;width:40%;height:140%;transform:rotate(18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,236,170,.55),transparent);animation:gleam 5.5s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}
+@keyframes gleam{0%,70%{left:-60%}100%{left:130%}}
+.spark{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fff6cf 0,#ffd257 45%,transparent 70%);animation:spark 1.1s ease-out forwards}
+@keyframes spark{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.4);opacity:0}}
+
+/* --- шапка Б: морская полупрозрачная --- */
+.nav{color:#111}
+.nav.solid{background:rgba(10,52,70,.62);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);color:#fff}
+.nav.solid::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;pointer-events:none;
+  background:radial-gradient(10px 10px at 10px 0,rgba(10,52,70,.62) 9.5px,transparent 10px) 0 0/20px 10px repeat-x}
+.nav.solid .brand{opacity:1;transform:none}
+.nav.solid ul a.cur{background:#fff;color:#0a3446}
+.nav ul a:not(.cur):hover{background:rgba(127,190,215,.22)}
+@media (max-width:820px){.nav.solid ul{color:#111}}
+
+.block{padding:56px 0 8px}
+.lead{color:#47606c;font-size:16px;margin:-8px 0 18px}
+/* --- мастера: портреты --- */
+.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 10px}
+.mate{border:0;background:none;padding:6px 2px;cursor:pointer;text-align:center;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.mate .ph{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px #cfe0e8;transition:box-shadow .2s,transform .2s}
+.mate .ph.noimg{display:flex;align-items:center;justify-content:center;font-size:36px;background:#e6f0f4}
+.mate .nm{font-size:15px;line-height:1.2}
+.mate .ct{font-size:12px;color:#5b7480}
+.mate:hover .ph{transform:translateY(-3px);box-shadow:0 0 0 2px #2f7fa0}
+.mate[aria-expanded="true"] .ph{box-shadow:0 0 0 3px #0a3446}
+.mate[aria-expanded="true"] .nm{font-weight:600}
+.mate.former{opacity:.55}.mate.former .nm{text-decoration:line-through}
+.mate.you .ph{border:2px dashed #8fb3c4;box-shadow:none;background:#f3f8fa;font-size:30px;color:#5b7480}
+.cabin{grid-column:1/-1;border-radius:12px;background:#0a3446;color:#e9f3f7;padding:22px;position:relative;animation:open .35s ease}
+.cabin::before{content:"";position:absolute;top:-9px;left:var(--ax,50%);width:18px;height:18px;background:#0a3446;transform:translateX(-50%) rotate(45deg)}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.cabin .hd{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.cabin .big{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #7fbed7}
+.cabin .big.noimg{display:flex;align-items:center;justify-content:center;font-size:44px;background:#14506a}
+.cabin h3{margin:0;font-weight:400;font-size:28px}
+.cabin .sub2{font-size:14px;color:#9fc6d6}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.col h4{margin:0 0 8px;font-weight:400;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#9fc6d6;display:flex;gap:8px;align-items:center}
+.col h4 i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{padding:8px 0;border-top:1px solid rgba(255,255,255,.12)}
+.col li .t{font-size:18px}
+.col li .t a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.col li .b{font-size:14px;color:#b9d2dc;margin-top:2px}
+.dot-go{background:#6cc04a}.dot-pause{background:#e0a526}.dot-frozen{background:#6f8cff}.dot-done{background:#b8b8b8}
+.btn{display:block;background:#111;color:#fff;text-align:center;text-decoration:none;padding:10px;margin:22px 0 0;text-transform:uppercase;font-size:15px;letter-spacing:.04em}
+/* --- системы --- */
+.sysbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.sysbar input[type=search]{font:inherit;font-size:16px;padding:8px 12px;border:1px solid #c9dbe3;border-radius:999px;min-width:220px;min-height:44px}
+.sysbar label{font-size:15px;color:#47606c;display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.sysbar input[type=checkbox]{width:18px;height:18px;accent-color:#0a3446}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid #c9dbe3;background:#fff;border-radius:999px;padding:6px 6px 6px 14px;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;gap:8px;min-height:40px}
+.pill b{font-weight:400;font-size:13px;background:#e3eff4;color:#0a3446;border-radius:999px;min-width:26px;padding:2px 7px;text-align:center}
+.pill:hover{border-color:#2f7fa0}
+.pill[aria-pressed="true"]{background:#0a3446;color:#fff;border-color:#0a3446}
+.pill[aria-pressed="true"] b{background:#7fbed7}
+.pills .you{font-weight:600;align-self:center;padding:0 6px}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
+.results:empty{display:none}
+.gcard{border:1px solid #d9e4ea;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;animation:open .3s ease both}
+.gcard .t{font-size:19px;font-weight:400}
+.gcard .t a{text-decoration:none;border-bottom:1px solid #9bb}
+.gcard .b{font-size:14px;color:#555}
+.gcard .who{display:flex;align-items:center;gap:6px;font-size:14px;color:#47606c;margin-top:auto}
+.gcard .who img,.gcard .who .noimg{width:26px;height:26px;border-radius:50%;object-fit:cover;font-size:14px;display:inline-flex;align-items:center;justify-content:center;background:#e6f0f4}
+.rhead{grid-column:1/-1;font-size:22px;font-weight:400;margin:0}
+/* --- достижения: полка --- */
+.ach{background:#000;color:#fff;margin-top:56px;padding:40px 0 52px;position:relative}
+.ach h2{color:#fff}
+.ach .lead{color:#aaa}
+.shelf{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 18px;scrollbar-width:thin;scrollbar-color:#444 #000}
+.badge{flex:0 0 168px;scroll-snap-align:start;border:0;background:none;color:#fff;cursor:pointer;text-align:center;padding:0}
+.badge .pic{display:block;aspect-ratio:1;border-radius:10px}
+.badge img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .3s;filter:drop-shadow(0 8px 18px rgba(255,190,80,.12))}
+.badge:hover img,.badge:focus-visible img{transform:translateY(-6px) rotate(-2deg) scale(1.05)}
+.badge .nm{display:block;margin-top:8px;font-size:15px;line-height:1.25;color:#f1e2b8}
+@media (max-width:520px){.badge{flex-basis:128px}.badge .nm{font-size:13px}}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.92);padding:20px;perspective:1400px}
+.modal.open{display:flex}
+.flip{position:relative;width:min(420px,88vw);aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1);cursor:pointer;animation:rise .5s ease}
+.flip.back{transform:rotateY(180deg)}
+@keyframes rise{from{transform:scale(.5) rotateY(-30deg);opacity:0}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.face.front img{width:100%;display:block}
+.face.front .tap{margin-top:12px;color:#bbb;font-size:15px}
+.face.backside{transform:rotateY(180deg);justify-content:center;background:linear-gradient(160deg,#2b1d0b,#120c05);border:2px solid #b8893b;padding:26px;overflow:auto;text-align:left;align-items:stretch;color:#f6ecd6}
+.face.backside .thumb{width:92px;align-self:center;margin-bottom:10px}
+.face.backside h3{font-weight:400;font-size:24px;margin:0 0 12px;color:#ffd987}
+.face.backside p{font-size:16px}
+.face.backside .note{color:#cdbb95}
+.face.backside a{color:#ffd987;display:block;margin-top:6px}
+.mx{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:28px;cursor:pointer;z-index:2}
+.mnav{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:14px;z-index:2}
+.mnav button{width:48px;height:48px;border-radius:50%;border:1px solid #555;background:rgba(0,0,0,.4);color:#fff;font-size:22px;cursor:pointer}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Разделы сайта">
+  <div class="in">
+    <a class="brand" href="#top">Бортовой журнал</a>
+    <button class="burger" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <ul>
+      <li><a class="cur" href="#top">Главная страница</a></li>
+      <li><a href="https://progeammerpunkdm.github.io/Bortovoi-Journal/список-мастеров/" target="_top">Список Мастеров</a></li>
+      <li><a href="https://progeammerpunkdm.github.io/Bortovoi-Journal/текущие-игры/" target="_top">Текущие игры</a></li>
+      <li><a href="https://progeammerpunkdm.github.io/Bortovoi-Journal/законченные-истории/" target="_top">Законченные истории</a></li>
+      <li><a href="https://progeammerpunkdm.github.io/Bortovoi-Journal/морские-байки/" target="_top">Морские байки</a></li>
+    </ul>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div>
+    <h1>Бортовой журнал</h1>
+    <div class="bar"></div>
+    <span class="sub">Истории одного корабля</span>
+  </div>
+  <button class="scroll-cue" aria-label="Листать вниз"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="waves" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 2880 90" preserveAspectRatio="none"><path fill="#ffffff" d="M0 50 C240 20 480 80 720 50 S1200 20 1440 50 S1920 80 2160 50 S2640 20 2880 50 V90 H0Z"/></svg>
+    <svg class="w2" viewBox="0 0 2880 90" preserveAspectRatio="none"><path fill="#ffffff" d="M0 60 C180 40 360 80 540 60 S900 40 1080 60 S1260 80 1440 60 S1800 40 1980 60 S2340 80 2520 60 S2700 40 2880 60 V90 H0Z"/></svg>
+    <svg class="w3" viewBox="0 0 2880 90" preserveAspectRatio="none"><path fill="#ffffff" d="M0 72 C360 62 720 84 1080 72 S1800 62 2160 72 S2520 84 2880 72 V90 H0Z"/></svg>
+  </div>
+</header>
+<section id="info" class="block">
+  <div class="wrap">
+    <h2 class="sec">Информация о сообществе:</h2>
+    <p>Кучка игроков и ДМ НРИ, которые уживаются на одном корабле и байки друг другу травят.</p>
+    <p>А если подробнее…</p>
+    <p>Мы дружная (или не совсем) компания в тг. Корабль с капитаном <u>ARTEMIO LAO</u>, младшим капитаном <u>Edicabo ego vos</u> и другими старшими матросами корабля. Мы организуем и играем в настольно-ролевые игры онлайн, без смс и регистрации.</p>
+    <p>Как это происходит? Всё просто. Мастер (любой член экипажа Мастерового штурвала) объявляет набор на какую-то игру по такой-то там системе в таком-то сеттинге. Игроки говорят «Хочу! Вызываюсь добровольцем». Старшие корабля открывают им каюту под игру (тему в беседе). И они договариваются и начинают играть или на дискорд-сервере Мастерового штурвала, или на своём (или даже не в дискорде). В общем, всё на добровольных началах.</p>
+    <p>Наша задача — создать активное сплочённое сообщество, где мы ценим людей и комфорт.</p>
+    <p>Надоело ДНД? Не можешь найти людей, чтобы опробовать нишевую систему, о которой знаешь только ты? Хочешь общаться и делиться творчеством?</p>
+    <p style="font-size:24px;font-weight:400">Тогда добро пожаловать на борт!</p>
+    <p>Со всем разнообразием проведённых и проводимых игр можете ознакомиться на этом сайте.</p>
+  </div>
+</section>
+
+<section id="masters" class="block">
+  <div class="wrap">
+    <h2 class="sec">Мастера</h2>
+    <p class="lead">Нажмите на мастера, чтобы заглянуть в его каюту и увидеть его игры.</p>
+    <div class="crew" id="crew"></div>
+    <a class="btn" href="https://progeammerpunkdm.github.io/Bortovoi-Journal/список-мастеров/" target="_top">Смотреть по списку игр</a>
+  </div>
+</section>
+
+<section id="systems" class="block">
+  <div class="wrap">
+    <h2 class="sec">Системы</h2>
+    <p class="lead">Выберите систему — покажем все игры, которые на ней провели.</p>
+    <div class="sysbar">
+      <input id="q" type="search" placeholder="Найти систему…" aria-label="Найти систему">
+      <label><input type="checkbox" id="byCount"> сначала популярные</label>
+    </div>
+    <div class="pills" id="pills"></div>
+    <div class="results" id="results" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="achievements" class="ach">
+  <div class="wrap">
+    <h2 class="sec">Достижения матросов</h2>
+    <p class="lead">Листайте полку и нажимайте на значки.</p>
+    <div class="shelf" id="shelf"></div>
+  </div>
+</section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Достижение">
+  <button class="mx" id="mx" aria-label="Закрыть">×</button>
+  <div id="flipHost"></div>
+  <div class="mnav"><button data-d="-1" aria-label="Предыдущее">‹</button><button data-d="1" aria-label="Следующее">›</button></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Вопросы и запрос на присоединение к экипажу проходят через Младшего Капитана (тг: <a href="https://t.me/aiaigo" target="_top">@aiaigo</a>)</p>
+    <p>Бортовой журнал ведёт Чайка, что в душе тюлень (тг: <a href="https://t.me/ksumahu" target="_top">@ksumahu</a>)</p>
+    <p>Также некоторые мастера взялись за создание своих страниц с историями самостоятельно: ARTEMIO LAO, Несквик с Пивом и Disusn</p>
+    <p>Статус журнала: заполняется по ходу проведения игр и совершенствуется.</p>
+  </div>
+</footer>
+
+<script>window.BJ_DATA = {"site": "https://progeammerpunkdm.github.io/Bortovoi-Journal/", "masters": [{"name": "ARTEMIO LAO", "emoji": "🤠", "img": "../assets/028dc4356d2201be.webp", "former": false, "games": ["g0", "g1", "g2", "g3", "g4", "g5"]}, {"name": "Edicabo ego vos", "emoji": "🤡", "img": null, "former": false, "games": ["g6", "g7", "g8"]}, {"name": "Green Fox", "emoji": "🌿", "img": "../assets/9e6fdbf58c9a0df1.webp", "former": false, "games": ["g9", "g10"]}, {"name": "cut ya", "emoji": "⭐", "img": "../assets/d14e7888a68a1f1c.webp", "former": false, "games": ["g11", "g12"]}, {"name": "Nameless Noon", "emoji": "🙀", "img": "../assets/ec0762e60682d72b.webp", "former": false, "games": ["g13", "g14", "g15"]}, {"name": "Pavel", "emoji": "🤔", "img": "../assets/59c8add408cda560.webp", "former": false, "games": ["g16", "g17", "g18"]}, {"name": "rebuhol", "emoji": "🎨", "img": "../assets/4fad35c0f54d290b.webp", "former": false, "games": ["g19"]}, {"name": "Tihus", "emoji": "💤", "img": "../assets/a036f07da5ef53b7.webp", "former": false, "games": ["g20", "g21", "g22", "g23"]}, {"name": "Дмитрий", "emoji": "👾", "img": "../assets/cb554e30b01fa360.webp", "former": false, "games": ["g24"]}, {"name": "Жрец Слизи", "emoji": "🍺", "img": "../assets/48a5e2e5240c5f45.webp", "former": false, "games": ["g25", "g26", "g27", "g28"]}, {"name": "Cayman", "emoji": "🕯️", "img": "../assets/1da314f86816e5df.webp", "former": false, "games": ["g29", "g30", "g31"]}, {"name": "Tenebry", "emoji": "🤩", "img": "../assets/b7cb6ab13607228f.webp", "former": false, "games": ["g32"]}, {"name": "Максим Брянцев", "emoji": "🦉", "img": "../assets/4e7ee88eeb30d4a7.webp", "former": false, "games": ["g33"]}, {"name": "Несквик с пивом", "emoji": "🎸", "img": "../assets/4a74b9ee0ac9bc79.webp", "former": false, "games": ["g34", "g35", "g36", "g37", "g38", "g0", "g39", "g40", "g41", "g42", "g43"]}, {"name": "Лютик", "emoji": "🌻", "img": "../assets/a624e331ff5f6599.webp", "former": false, "games": ["g44"]}, {"name": "Кристина Хрономант", "emoji": "⌛", "img": "../assets/9b16a46de7e83d7e.webp", "former": false, "games": ["g45"]}, {"name": "Desusn", "emoji": "🤟", "img": "../assets/adfe65bd7b82bf46.webp", "former": false, "games": ["g46"]}, {"name": "Чайка", "emoji": "🦜", "img": "../assets/f18c1a5710706b34.webp", "former": false, "games": ["g2", "g47"]}, {"name": "Роман (mymiya)", "emoji": "🐙", "img": "../assets/d499a89bfbc0919e.webp", "former": false, "games": ["g48", "g49"]}, {"name": "Роман Плишко", "emoji": "🦙", "img": "../assets/67bc3c21b18f381f.webp", "former": false, "games": ["g50"]}, {"name": "Roman", "emoji": "🌀", "img": "../assets/6c8481174e0e2a09.webp", "former": false, "games": ["g51"]}, {"name": "Степан Nesmo", "emoji": "💿", "img": "../assets/598083580561f84d.webp", "former": false, "games": ["g52", "g53"]}, {"name": "Степан Савин", "emoji": "📰", "img": "../assets/742e5d2cc1fbbdcd.webp", "former": false, "games": ["g54", "g55", "g56", "g57", "g58", "g59", "g60"]}, {"name": "Василий Зеленский", "emoji": "🌊", "img": null, "former": true, "games": ["g61"]}, {"name": "Вика", "emoji": "🔦", "img": null, "former": true, "games": ["g62"]}, {"name": "Роман Romdwaerf", "emoji": "🦔", "img": null, "former": true, "games": ["g63", "g64"]}], "games": {"g0": {"id": "g0", "title": "Пограничный Мир (Rimworld)", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/обновления/пограничный-мир/", "status": "идёт", "pause": true, "blurb": "Несколько компаний и ваншотов в мире Rimworld", "systems": ["dh"], "masters": ["ARTEMIO LAO", "Несквик с пивом"]}, "g1": {"id": "g1", "title": "Майнкрафт", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/обновления/майнкрафт/", "status": "идёт", "pause": false, "blurb": "Серия ваншотов за жителей из MINECRAFT", "systems": ["litm"], "masters": ["ARTEMIO LAO"]}, "g2": {"id": "g2", "title": "Хроники Маями", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/редакция/хроники-маями/", "status": "идёт", "pause": false, "blurb": "89-ый. Маями оккупировали 2 силы: вампиры и оборотни, что подкидывают друг другу проблем. 2 мастера, 2 пати игроков, 1 стол.", "systems": ["vtm", "wta"], "masters": ["ARTEMIO LAO", "Чайка"]}, "g3": {"id": "g3", "title": "Теплотрасса: Новое поколение", "href": "https://sites.google.com/view/teplotrassa", "status": "идёт", "pause": false, "blurb": "3-ья глава приключений в мире городского фэнтези, где студенты разных рас и происхождений спасают судьбы, рискуя собой в загадочном темном мире (вдохновлено Persona и Deltarune).", "systems": [], "masters": ["ARTEMIO LAO"]}, "g4": {"id": "g4", "title": "Архипелаг ждет", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/архипелаг-ждет-dnd-14/", "status": "заморожена", "pause": false, "blurb": "Группа случайно оказалась связана с древним и злым богом, что отправил их плавать черт знает куда.", "systems": ["dnd"], "masters": ["ARTEMIO LAO"]}, "g5": {"id": "g5", "title": "Трасса", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/трасса/", "status": "закончена", "pause": false, "blurb": "2-ая глава приключений в мире городского фэнтези, где дети решили, что с них хватит и пора валить из авторитарного государства.", "systems": ["dh"], "masters": ["ARTEMIO LAO"]}, "g6": {"id": "g6", "title": "ГЕРОИКА", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/редакция/героика-ч0рное-кромсалово-2/", "status": "идёт", "pause": false, "blurb": "Сериал в стиле старого фэнтези из 80-ых", "systems": ["kromsalovo"], "masters": ["Edicabo ego vos"]}, "g7": {"id": "g7", "title": "Британский ДжоДжо", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/британский-джоджо/", "status": "заморожена", "pause": false, "blurb": "В туманном Альбионе 18-го века героев похищают. О чем тут же жалеют", "systems": ["jojo"], "masters": ["Edicabo ego vos"]}, "g8": {"id": "g8", "title": "Project Moon", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/ред-с-17-10-26/прожект-мун/", "status": "закончена", "pause": false, "blurb": "ВНИМАНИЕ! НАРУШЕНИЕ УСЛОВИЙ СОДЕРЖАНИЯ АНОМАЛИЙ! ПРОСЬБА НЕ ПОДНИМАТЬ ПАНИКУ!", "systems": ["10c"], "masters": ["Edicabo ego vos"]}, "g9": {"id": "g9", "title": "Рокуган", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/редакция/рокуган/", "status": "идёт", "pause": true, "blurb": "Серия \"ваншотов\" в сеттинге магического японского средневековья", "systems": ["l5r"], "masters": ["Green Fox"]}, "g10": {"id": "g10", "title": "Отель Ахеронт", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/отель-арихонт/", "status": "закончена", "pause": false, "blurb": "2 истории про заблудшие души, с разными судьбами, которые они не помнят, когда оказываются в загадочном отеле.", "systems": ["kult"], "masters": ["Green Fox"]}, "g11": {"id": "g11", "title": "Y2K манапанк", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/обновления/y2k-манапанк/", "status": "идёт", "pause": true, "blurb": "Двое посещали казалось бы самую обычную выставку... Но все оказалось гораздо запутанней", "systems": ["fae"], "masters": ["cut ya"]}, "g12": {"id": "g12", "title": "Эдельвейс", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/увсе/эдельвейс/", "status": "заморожена", "pause": false, "blurb": "Пара авантюристов летают и решают проблемы", "systems": ["dh"], "masters": ["cut ya"]}, "g13": {"id": "g13", "title": "ONE PIECE", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/обновления/one-piece/", "status": "заморожена", "pause": false, "blurb": null, "systems": [], "masters": ["Nameless Noon"]}, "g14": {"id": "g14", "title": "Стальной Патруль", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/ред-по-16-10-26/стальной-патруль-swade-super-powers-companion/", "status": "заморожена", "pause": false, "blurb": "Спец группа с передовым вооружением создана, чтобы контролировать накаленную террористами и бандами ситуацию в городе.", "systems": ["savage"], "masters": ["Nameless Noon"]}, "g15": {"id": "g15", "title": "Стражи: Мировая угроза", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/ред-по-16-10-26/стражи-мировая-угроза-cortex-prime/", "status": "заморожена", "pause": false, "blurb": "Группа спасителей волшебного мира собирается снова, чтобы спасти его и раскрыть некоторые тайны прошлого", "systems": ["cortex"], "masters": ["Nameless Noon"]}, "g16": {"id": "g16", "title": "The Elder Scrolls: Узники Симулякра", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/обновления/the_elder_scrolls_узники_симулякра/", "status": "идёт", "pause": false, "blurb": "Мужчина в обнимку с двумя котами поднимается со дна", "systems": [], "masters": ["Pavel"]}, "g17": {"id": "g17", "title": "Fallout Equestria", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/обновления/fallout-equestria-gurps/", "status": "идёт", "pause": false, "blurb": "Пони Фаллаут (события незадолго до фанатского комикса/фанфика)", "systems": ["gurps"], "masters": ["Pavel"]}, "g18": {"id": "g18", "title": "Земли УУУ", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/ред-по-16-10-26/земли-ууу/", "status": "идёт", "pause": true, "blurb": "Серия с приключениями других личностей до Финна и Джейка", "systems": ["fate"], "masters": ["Pavel"]}, "g19": {"id": "g19", "title": "Инцидент в доме блу Орхиден", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/ред-по-16-10-26/инцидент-в-доме-блу-орхиден/", "status": "закончена", "pause": false, "blurb": "Детективы ищут двух знатных пропавших ученных (ДНД)", "systems": ["dnd"], "masters": ["rebuhol"]}, "g20": {"id": "g20", "title": "Кибернетические панки", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/увсе/кибернетические-панки/", "status": "заморожена", "pause": false, "blurb": "Группа наемников. Заказы. ИИ из бункера. Мясорубка. Помчали", "systems": [], "masters": ["Tihus"]}, "g21": {"id": "g21", "title": "Кибернетические панки", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/кибернетические-панки-cyberpunk-red/", "status": "закончена", "pause": false, "blurb": "Неон. Киберпсихоз.Наемники.Заказ.", "systems": ["cpred"], "masters": ["Tihus"]}, "g22": {"id": "g22", "title": "Крысиный король", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/крысиный-король/", "status": "заморожена", "pause": false, "blurb": null, "systems": ["vtm"], "masters": ["Tihus"]}, "g23": {"id": "g23", "title": "Экзорцизм в Блэквуде", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/экзорцизм-в-блэквуде/", "status": "заморожена", "pause": false, "blurb": null, "systems": ["coc"], "masters": ["Tihus"]}, "g24": {"id": "g24", "title": "КОРАБЛЯМАТЬ", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/обновления/кораблямать-mothership-2e/", "status": "идёт", "pause": false, "blurb": "Космические ужасы, бандитские и страшная зараза на оккупированной пиратами космической станции.", "systems": ["mothership"], "masters": ["Дмитрий"]}, "g25": {"id": "g25", "title": "Возрождение Мифов", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/возрождение-мифов-scion-2e/", "status": "заморожена", "pause": false, "blurb": null, "systems": ["scion"], "masters": ["Жрец Слизи"]}, "g26": {"id": "g26", "title": "Тайна жены Морей", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/ред-по-16-10-26/тайна-жены-морей/", "status": "закончена", "pause": false, "blurb": "Двое забираются в особняк, чтобы украсть нечто важное, не зная, кто за ними наблюдает.", "systems": ["dishonored"], "masters": ["Жрец Слизи"]}, "g27": {"id": "g27", "title": "Ущелье Желаний", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/ущелье-желаний-the-unofficial-hollow-knight-rpg/", "status": "заморожена", "pause": false, "blurb": null, "systems": ["hk"], "masters": ["Жрец Слизи"]}, "g28": {"id": "g28", "title": "Доброшот: Дело бороды", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/доброшот-гномики/", "status": "закончена", "pause": false, "blurb": "Пара гноимок с роскошными бородами готовят лосьон для бороды, чтобы блистать на фестивале бород", "systems": ["mirage"], "masters": ["Жрец Слизи"]}, "g29": {"id": "g29", "title": "Посмертье", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/обновления/посмертье/", "status": "идёт", "pause": false, "blurb": "Наемники берутся за разные дела в мире Киберпанка", "systems": ["cpred"], "masters": ["Cayman"]}, "g30": {"id": "g30", "title": "Метро 2033 - Сборник историй", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/обновления/метро/", "status": "идёт", "pause": false, "blurb": "Серия ваншотов в одноименном мире книг", "systems": ["t2k"], "masters": ["Cayman"]}, "g31": {"id": "g31", "title": "ДОРОХЕДОРО", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/дрохеро-доро/", "status": "закончена", "pause": false, "blurb": "1 день перед новым годом 1 мага после событий оригинальной манги", "systems": [], "masters": ["Cayman"]}, "g32": {"id": "g32", "title": "Алиса пропала!", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/алиса-пропала/", "status": "закончена", "pause": false, "blurb": "Молодой человек приехал обратно в город и узнает, что его подруга Алиса пропала! И вместе с другими пытается ее найти", "systems": [], "masters": ["Tenebry"]}, "g33": {"id": "g33", "title": "Сокровище судьбы", "href": null, "status": "идёт", "pause": false, "blurb": null, "systems": [], "masters": ["Максим Брянцев"]}, "g34": {"id": "g34", "title": "На е#@%^#ном фронте без перемен", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/обновления/енный-фронт/", "status": "идёт", "pause": false, "blurb": "Серия ваншотов в сеттинге 1-ой мировой войны в мире фэнтези", "systems": ["gurps"], "masters": ["Несквик с пивом"]}, "g35": {"id": "g35", "title": "Авантюра в Забытых Королевствах", "href": "https://progeammerpunkdm.github.io/forgotten-avanture/", "status": "идёт", "pause": false, "blurb": "Классическое приключение в Забытых королевствах. Только ты, твои спутники и открытый загадочный мир", "systems": [], "masters": ["Несквик с пивом"]}, "g36": {"id": "g36", "title": "Југословенски немири у Ромашковској долини", "href": "https://sites.google.com/view/kikoslavia", "status": "идёт", "pause": false, "blurb": "Спецоперация в Ромашковой Долине с новыми и старыми Смешариками", "systems": [], "masters": ["Несквик с пивом"]}, "g37": {"id": "g37", "title": "Пепельное восхождение", "href": "https://progeammerpunkdm.github.io/pepelnoe-voshozdenie/", "status": "идёт", "pause": false, "blurb": null, "systems": ["gurps"], "masters": ["Несквик с пивом"]}, "g38": {"id": "g38", "title": "Auld Sanguine", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/auld-sanguine/", "status": "закончена", "pause": false, "blurb": "НГ, вампиры и разборки", "systems": ["vtm"], "masters": ["Несквик с пивом"]}, "g39": {"id": "g39", "title": "Боброзаменитель", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/боброзаменитель/", "status": "закончена", "pause": false, "blurb": "Повторение сюжета Auld Sanguine с другими лицами", "systems": ["vtm"], "masters": ["Несквик с пивом"]}, "g40": {"id": "g40", "title": "Мышеловка", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/мышеловка/", "status": "закончена", "pause": false, "blurb": "Авантюристы расследуют дело о массово пропадающих людях в тавернах", "systems": ["gurps"], "masters": ["Несквик с пивом"]}, "g41": {"id": "g41", "title": "Отари снова в беде", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/отари-снова-в-беде-pathfinder-2e-remaster/", "status": "закончена", "pause": false, "blurb": "Авантюристы помогают расправиться с наглыми кобольтами и гоблинами, что поставили под угрозу выживание города Отари", "systems": ["pf"], "masters": ["Несквик с пивом"]}, "g42": {"id": "g42", "title": "Пятеро из Гемтауна", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/пятеро-из-гемтауна-артём-вроде-ещё-хочет-к-нам-pokerole/", "status": "закончена", "pause": false, "blurb": "Дети, начинающие тренера покемонов защищают город и расследуют одно дело.", "systems": ["pokerole"], "masters": ["Несквик с пивом"]}, "g43": {"id": "g43", "title": "Спящее море", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/спящее-море/", "status": "закончена", "pause": false, "blurb": "Авантюристы отправляются на корабле на суеверные острова, что верят, что вот-вот грядет потоп", "systems": ["dnd24"], "masters": ["Несквик с пивом"]}, "g44": {"id": "g44", "title": "The Rotting Legacy", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/the-rotting-legacy-fear-and-hunger-ttrpg/", "status": "заморожена", "pause": false, "blurb": null, "systems": ["fah"], "masters": ["Лютик"]}, "g45": {"id": "g45", "title": "Спасение \"Березки", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/спасение-березки/", "status": "закончена", "pause": false, "blurb": "Космические приключения и русский фольклер", "systems": ["vereteno"], "masters": ["Кристина Хрономант"]}, "g46": {"id": "g46", "title": "Король и Шут", "href": "https://dashing-pony-55fdcd.netlify.app/", "status": "идёт", "pause": false, "blurb": "Серия ваншотов по мотивам песен одноименной группы", "systems": ["fate"], "masters": ["Desusn"]}, "g47": {"id": "g47", "title": "Умирают мужики", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/редакция/умирают-мужики/", "status": "идёт", "pause": false, "blurb": "Ваншоты в разных сеттингах, где \"Умер Мужик\" и сходит с ума из-за \"Ты же девушка \"", "systems": ["umer"], "masters": ["Чайка"]}, "g48": {"id": "g48", "title": "Маски Ньярлатхотепа", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/увсе/маски-ньярлатхотепа/", "status": "заморожена", "pause": false, "blurb": "Группа сыщиков собралась в экспедицию, не подозревая с какими ужасами им придется столкнуться", "systems": ["coc"], "masters": ["Роман (mymiya)"]}, "g49": {"id": "g49", "title": "Сыщик для Сыщика", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/сыщик-для-сыщика/", "status": "закончена", "pause": false, "blurb": "Сыщики сталкиваются с ужасами Ктулху.", "systems": ["coc"], "masters": ["Роман (mymiya)"]}, "g50": {"id": "g50", "title": "Небесные странники", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/обновления/небесные-странники/", "status": "идёт", "pause": false, "blurb": "Растерянные герои путешествуют по загадочному небесному архипелагу, полному тайн и магии.", "systems": ["dnd"], "masters": ["Роман Плишко"]}, "g51": {"id": "g51", "title": "Слепая вера", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/слепая-вера/", "status": "закончена", "pause": false, "blurb": "Доставка товара прошла с... казусами к которым группа авантюристов была готова... но не совмем", "systems": ["dh"], "masters": ["Roman"]}, "g52": {"id": "g52", "title": "Корона пепла", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/обновления/корона-пепла/", "status": "идёт", "pause": false, "blurb": "Эпоха великих героев прошла, но на мир снова надвинулась тьма нечисти", "systems": ["dndnpc"], "masters": ["Степан Nesmo"]}, "g53": {"id": "g53", "title": "Невероятные приключения в деревне", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/невероятные-приключения-в-дерев/", "status": "закончена", "pause": false, "blurb": "Группа детишек столкнулась с загадочными приключениями летом в деревне", "systems": ["pdq"], "masters": ["Степан Nesmo"]}, "g54": {"id": "g54", "title": "Ночной дозор Петербург 1993", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/ред-по-16-10-26/ночной-дозор/", "status": "закончена", "pause": false, "blurb": "Петербург. 93-ий. Группа магов останавливает ограбление", "systems": ["mta"], "masters": ["Степан Савин"]}, "g55": {"id": "g55", "title": "О милый,Чудный мир", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/о-милыйчудный-мир/", "status": "закончена", "pause": false, "blurb": "Группа разношерстных фей пытается найти пропавшую фею в Питере под саундтрек КиШа", "systems": ["ctd"], "masters": ["Степан Савин"]}, "g56": {"id": "g56", "title": "Охотники: Ночь в Милуоки", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/охотники-ночь-в-милуоки/", "status": "закончена", "pause": false, "blurb": "Мутная история с вампирами, мало что известно", "systems": ["hunters"], "masters": ["Степан Савин"]}, "g57": {"id": "g57", "title": "Последний Путь", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/ред-по-16-10-26/последний-путь/", "status": "заморожена", "pause": false, "blurb": "Призрак поручил задание другому призраку", "systems": ["wraith"], "masters": ["Степан Савин"]}, "g58": {"id": "g58", "title": "Дело в Реваншоль", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/ред-по-16-10-26/дело-в-реваншоль/", "status": "закончена", "pause": false, "blurb": "Полиция расследует смерть своего сотрудника ( Disco Elisiym RPG)", "systems": ["disco"], "masters": ["Степан Савин"]}, "g59": {"id": "g59", "title": "Случай в пригороде", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/ред-по-16-10-26/случай-в-пригороде/", "status": "закончена", "pause": false, "blurb": "Маги работают на MIB", "systems": ["mta"], "masters": ["Степан Савин"]}, "g60": {"id": "g60", "title": "Невероятные приключения магов", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/маги/", "status": "закончена", "pause": false, "blurb": "Маги развлекаются в Нью-Йорке на торгах и после", "systems": ["mta"], "masters": ["Степан Савин"]}, "g61": {"id": "g61", "title": "Под парусами", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/под-парусами/", "status": "закончена", "pause": false, "blurb": "Беженцы бегут на удачно подвернувшемся корабле. Но так ли им повезло? (ДНД)", "systems": ["dnd"], "masters": ["Василий Зеленский"]}, "g62": {"id": "g62", "title": "Блюз города мутантов", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/блюз-города-мутантов-сыщик-gumshoe/", "status": "закончена", "pause": false, "blurb": "Группа ищет серийного убицу", "systems": ["gumshoe"], "masters": ["Вика"]}, "g63": {"id": "g63", "title": "Глимерворлд", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/глимерворлд/", "status": "закончена", "pause": false, "blurb": "Доброе приключение среди летающих островов, полных загадочных существ", "systems": [], "masters": ["Роман Romdwaerf"]}, "g64": {"id": "g64", "title": "Осколки Миров", "href": "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/не-смотреть-редактируется/осколки-миров/", "status": "заморожена", "pause": false, "blurb": null, "systems": [], "masters": ["Роман Romdwaerf"]}}, "systems": [{"key": "vtm", "name": "Vampire: the Masquerade 5e", "games": ["g2", "g22", "g38", "g39"]}, {"key": "jojo", "name": "JoJodnd", "games": ["g7"]}, {"key": "dnd", "name": "D&D 5e", "games": ["g4", "g19", "g50", "g61"]}, {"key": "dishonored", "name": "Dishonored RPG", "games": ["g26"]}, {"key": "scion", "name": "Scion 2e", "games": ["g25"]}, {"key": "kromsalovo", "name": "Чёрное кромсалово 2", "games": ["g6"]}, {"key": "coc", "name": "Зов Ктулху 7e", "games": ["g23", "g48", "g49"]}, {"key": "hunters", "name": "Охота на охотников 2", "games": ["g56"]}, {"key": "fah", "name": "Fear and Hunger ttrpg", "games": ["g44"]}, {"key": "savage", "name": "Savage Worlds / SWADE", "games": ["g14"]}, {"key": "cortex", "name": "Cortex Prime", "games": ["g15"]}, {"key": "dnd24", "name": "D&D 2024", "games": ["g43"]}, {"key": "umer", "name": "Умер мужик", "games": ["g47"]}, {"key": "mothership", "name": "Mothership 2e", "games": ["g24"]}, {"key": "cpred", "name": "Cyberpunk RED", "games": ["g21", "g29"]}, {"key": "pokerole", "name": "PokeRole", "games": ["g42"]}, {"key": "dh", "name": "Daggerheart", "games": ["g0", "g5", "g12", "g51"]}, {"key": "vereteno", "name": "Веретено", "games": ["g45"]}, {"key": "pf", "name": "Pathfinder 2e", "games": ["g41"]}, {"key": "fate", "name": "FATE", "games": ["g18", "g46"]}, {"key": "fae", "name": "Fate Accelerated", "games": ["g11"]}, {"key": "dndnpc", "name": "D&D NPC текстовое", "games": ["g52"]}, {"key": "kult", "name": "KULT: Divinity Lost", "games": ["g10"]}, {"key": "wta", "name": "Werewolf: the Apocalypse", "games": ["g2"]}, {"key": "gurps", "name": "GURPS", "games": ["g17", "g34", "g37", "g40"]}, {"key": "l5r", "name": "L5R 5e", "games": ["g9"]}, {"key": "mta", "name": "Mage: the Ascension 20th", "games": ["g54", "g59", "g60"]}, {"key": "ctd", "name": "Changeling: the Dreaming", "games": ["g55"]}, {"key": "pdq", "name": "PDQ#", "games": ["g53"]}, {"key": "litm", "name": "Legend in the Mist", "games": ["g1"]}, {"key": "10c", "name": "10 свечей", "games": ["g8"]}, {"key": "mirage", "name": "Mirage", "games": ["g28"]}, {"key": "disco", "name": "Disco Elysium RPG", "games": ["g58"]}, {"key": "wraith", "name": "Wraith: the Oblivion", "games": ["g57"]}, {"key": "t2k", "name": "Twilight 2000", "games": ["g30"]}, {"key": "hk", "name": "The Unofficial Hollow Knight RPG", "games": ["g27"]}, {"key": "gumshoe", "name": "Сыщик (GUMSHOE)", "games": ["g62"]}], "achievements": [{"img": "../assets/ce76422c824e8236.webp", "title": "Открыть секретного босса игры", "text": "Игроки сразили всех: мини-боссов, обычных боссов, главного босса. Но они не были готовы к секретному боссу, что прятался под видом обычной шестёрки.", "note": "Кубы наделили базового противника силой, что и не снилась ни игрокам, ни мастеру. Он заставил себя уважать.", "links": [["Читать про игру", "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/закончено/пятеро-из-гемтауна-артём-вроде-ещё-хочет-к-нам-pokerole/"]]}, {"img": "../assets/f3f558093be86d20.webp", "title": "Воин, время бриться", "text": "Игрокам удалось убедить дварфа побриться. Покойся с миром, дварфийская гордость. Мы не забудем твою жертву.", "links": [["Морские байки: «Всё ради детей»", "https://progeammerpunkdm.github.io/Bortovoi-Journal/морские-байки/"], ["Читать про игру", "https://progeammerpunkdm.github.io/Bortovoi-Journal/обновления/енный-фронт/все/фр-острава/"]]}, {"img": "../assets/b8e40fc30e9458b0.webp", "title": "А мне западные наркотики дороже брата", "text": "Ничего особенного. Просто один игрок продал другого. Это было необходимо сделать, чтобы не провалить задание. Честно.", "links": [["Морские байки: «Когда твой друг Кабан… во всех смыслах»", "https://progeammerpunkdm.github.io/Bortovoi-Journal/морские-байки/"], ["Читать про игру", "https://progeammerpunkdm.github.io/Bortovoi-Journal/обновления/пограничный-мир/ваноты/п-дикари/"]]}, {"img": "../assets/3d2d7b732faf3aeb.webp", "title": "Письмо тому человеку", "text": "Конец сессии дал понять, что грядёт неожиданная грандиозная битва, тянущая на ТПК, если не собрать как можно больше боевых игроков. С горящей жопой Чайка пишет одному из игроков. Ну, она так думала. В итоге сообщение попало к случайному человеку — подруге, которая вообще не в теме НРИ.", "note": "И нас в итоге благословили на нападение на работорговцев.", "links": [["Читать про игру", "https://progeammerpunkdm.github.io/Bortovoi-Journal/обновления/fallout-equestria-gurps/"]]}, {"img": "../assets/67d631fcb4589356.webp", "title": "Вечно убегать не получится!? А Я ПОПЫТАЮСЬ!", "text": "230 дней… Ровно столько матрос Безымянный Нун не сдавал записи для Бортового журнала. Только после угрозы чёрной метки он поведал тайные знания о том, что случилось на двух его играх…", "links": [["Читать про игру 1", "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/ред-по-16-10-26/стражи-мировая-угроза-cortex-prime/"], ["Читать про игру 2", "https://progeammerpunkdm.github.io/Bortovoi-Journal/archive/ред-по-16-10-26/стальной-патруль-swade-super-powers-companion/"]]}]};</script>
+<script>
+var D = window.BJ_DATA;
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function stKey(g){ return g.pause ? 'pause' : ({'идёт':'go','закончена':'done','заморожена':'frozen'})[g.status]; }
+function stLabel(g){ return g.pause ? 'на паузе' : g.status; }
+function stPill(g){ return '<span class="st ' + stKey(g) + '">' + stLabel(g) + '</span>'; }
+function gameTitle(g){
+  return g.href ? '<a href="' + esc(g.href) + '" target="_top">' + esc(g.title) + '</a>' : esc(g.title);
+}
+function masterOf(name){ for (var i = 0; i < D.masters.length; i++) if (D.masters[i].name === name) return D.masters[i]; }
+function avatar(m, cls){
+  return m && m.img ? '<img class="' + cls + '" src="' + esc(m.img) + '" alt="">'
+                    : '<span class="' + cls + ' noimg" aria-hidden="true">' + esc(m ? m.emoji || '⭐' : '⭐') + '</span>';
+}
+var ORDER = {go:0, pause:1, frozen:2, done:3};
+function sortGames(ids){
+  return ids.map(function(id){ return D.games[id]; }).sort(function(a, b){ return ORDER[stKey(a)] - ORDER[stKey(b)]; });
+}
+// nav: прозрачная над волной, полупрозрачная над текстом
+(function(){
+  var nav = document.querySelector('.nav'), hero = document.querySelector('.hero');
+  function upd(){
+    var past = hero.getBoundingClientRect().bottom < 70;
+    nav.classList.toggle('solid', past);
+  }
+  window.addEventListener('scroll', upd, {passive:true}); upd();
+  var b = nav.querySelector('.burger');
+  b.addEventListener('click', function(e){ e.stopPropagation(); nav.classList.toggle('open'); b.setAttribute('aria-expanded', nav.classList.contains('open')); });
+  document.addEventListener('click', function(){ nav.classList.remove('open'); });
+  var cue = document.querySelector('.scroll-cue');
+  if (cue) cue.addEventListener('click', function(){ document.getElementById('info').scrollIntoView({behavior:'smooth'}); });
+  nav.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(e){
+    var t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  }); });
+})();
+
+// окно достижения (общие для всех вариантов)
+function sparkle(host){
+  for (var i = 0; i < 14; i++) {
+    var s = document.createElement('i'); s.className = 'spark';
+    var a = Math.random() * Math.PI * 2, r = 120 + Math.random() * 120;
+    s.style.setProperty('--x', Math.cos(a) * r + 'px'); s.style.setProperty('--y', Math.sin(a) * r + 'px');
+    s.style.animationDelay = (Math.random() * .25) + 's';
+    host.appendChild(s); setTimeout(function(n){ return function(){ n.remove(); }; }(s), 1400);
+  }
+}
+
+(function(){
+  function plural(n, a, b, c){ var t = n % 10, h = n % 100; return t === 1 && h !== 11 ? a : (t >= 2 && t <= 4 && (h < 10 || h >= 20) ? b : c); }
+  // ---------- мастера: каюты ----------
+  var crew = document.getElementById('crew'), cabin = null, curBtn = null;
+  var list = D.masters.filter(function(m){ return !m.former; }).concat(D.masters.filter(function(m){ return m.former; }));
+  list.forEach(function(m){
+    var b = document.createElement('button'); b.className = 'mate' + (m.former ? ' former' : '');
+    b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = avatar(m, 'ph') + '<span class="nm">' + esc(m.name) + '</span><span class="ct">' + m.games.length + ' ' + plural(m.games.length, 'игра', 'игры', 'игр') + '</span>';
+    b.addEventListener('click', function(){ openCabin(m, b); });
+    crew.appendChild(b);
+  });
+  var you = document.createElement('div'); you.className = 'mate you';
+  you.innerHTML = '<span class="ph noimg" aria-hidden="true">+</span><span class="nm">тут можешь быть и ты</span>'; crew.appendChild(you);
+  var GROUPS = [['go', 'Идут'], ['pause', 'На паузе'], ['frozen', 'Заморожены'], ['done', 'Закончены']];
+  function openCabin(m, b){
+    if (cabin) cabin.remove();
+    if (curBtn) curBtn.setAttribute('aria-expanded', 'false');
+    if (curBtn === b) { curBtn = cabin = null; return; }
+    curBtn = b; b.setAttribute('aria-expanded', 'true');
+    // ставим каюту после последнего портрета в этом ряду
+    var items = [].slice.call(crew.children), top = b.offsetTop, last = b;
+    items.forEach(function(x){ if (x.offsetTop === top) last = x; });
+    var gs = sortGames(m.games);
+    cabin = document.createElement('div'); cabin.className = 'cabin';
+    cabin.innerHTML = '<div class="hd">' + avatar(m, 'big') + '<div><h3>' + esc(m.emoji) + ' ' + esc(m.name) + '</h3><div class="sub2">' +
+      (m.former ? 'бывший мастер · ' : '') + gs.length + ' ' + plural(gs.length, 'игра', 'игры', 'игр') + '</div></div></div><div class="cols">' +
+      GROUPS.map(function(gr){
+        var part = gs.filter(function(g){ return stKey(g) === gr[0]; });
+        if (!part.length) return '';
+        return '<div class="col"><h4><i class="dot-' + gr[0] + '"></i>' + gr[1] + '</h4><ul>' + part.map(function(g){
+          return '<li><div class="t">' + gameTitle(g) + '</div>' + (g.blurb ? '<div class="b">(' + esc(g.blurb) + ')</div>' : '') + '</li>';
+        }).join('') + '</ul></div>';
+      }).join('') + '</div>';
+    last.after(cabin);
+    cabin.style.setProperty('--ax', (b.offsetLeft - crew.offsetLeft + b.offsetWidth / 2) + 'px');
+    var r = cabin.getBoundingClientRect();
+    if (r.bottom > innerHeight) window.scrollBy({top: Math.min(r.bottom - innerHeight + 20, r.top - 120), behavior: 'smooth'});
+  }
+  window.addEventListener('resize', function(){ if (curBtn) { var b = curBtn; curBtn = null; cabin.remove(); cabin = null; var m = list[[].indexOf.call(crew.querySelectorAll('.mate'), b)]; openCabin(m, b); } });
+
+  // ---------- системы: фильтр ----------
+  var pills = document.getElementById('pills'), res = document.getElementById('results'), q = document.getElementById('q'), byCount = document.getElementById('byCount'), sel = null;
+  function draw(){
+    var term = q.value.trim().toLowerCase();
+    var ss = D.systems.slice();
+    if (byCount.checked) ss.sort(function(a, b){ return b.games.length - a.games.length; });
+    pills.innerHTML = '';
+    ss.forEach(function(s){
+      if (term && s.name.toLowerCase().indexOf(term) < 0) return;
+      var b = document.createElement('button'); b.className = 'pill'; b.setAttribute('aria-pressed', sel === s.key);
+      b.innerHTML = esc(s.name) + '<b>' + s.games.length + '</b>';
+      b.addEventListener('click', function(){ sel = sel === s.key ? null : s.key; draw(); results(); });
+      pills.appendChild(b);
+    });
+    if (!term) { var y = document.createElement('span'); y.className = 'you'; y.textContent = '+ то, что ты принесёшь'; pills.appendChild(y); }
+  }
+  function results(){
+    if (!sel) { res.innerHTML = ''; return; }
+    var s = D.systems.filter(function(x){ return x.key === sel; })[0], gs = sortGames(s.games);
+    res.innerHTML = '<h3 class="rhead">' + esc(s.name) + ': ' + gs.length + ' ' + plural(gs.length, 'игра', 'игры', 'игр') + '</h3>' + gs.map(function(g, i){
+      return '<div class="gcard" style="animation-delay:' + (i * 40) + 'ms"><div class="t">' + gameTitle(g) + '</div><div>' + stPill(g) + '</div>' +
+        (g.blurb ? '<div class="b">(' + esc(g.blurb) + ')</div>' : '') +
+        '<div class="who">' + g.masters.map(function(n){ return avatar(masterOf(n), '') + esc(n); }).join(' · ') + '</div></div>';
+    }).join('');
+  }
+  q.addEventListener('input', draw); byCount.addEventListener('change', draw); draw();
+
+  // ---------- достижения: полка и переворот ----------
+  var shelf = document.getElementById('shelf'), modal = document.getElementById('modal'), host = document.getElementById('flipHost'), cur = 0, opener = null;
+  D.achievements.forEach(function(a, i){
+    var b = document.createElement('button'); b.className = 'badge';
+    b.innerHTML = '<span class="pic shine" style="--d:' + (i * 1.1) + 's"><img src="' + esc(a.img) + '" alt=""></span><span class="nm">«' + esc(a.title) + '»</span>';
+    b.addEventListener('click', function(){ opener = b; show(i); });
+    shelf.appendChild(b);
+  });
+  function show(i){
+    cur = (i + D.achievements.length) % D.achievements.length; var a = D.achievements[cur];
+    host.innerHTML = '<div class="flip" tabindex="0" role="button" aria-label="Перевернуть значок"><div class="face front"><div class="shine" style="border-radius:12px"><img src="' + esc(a.img) + '" alt=""></div>' +
+      '<div class="tap">нажмите, чтобы перевернуть</div></div><div class="face backside"><img class="thumb" src="' + esc(a.img) + '" alt=""><h3>«' + esc(a.title) + '»</h3><p>' + esc(a.text) + '</p>' +
+      (a.note ? '<p class="note">(' + esc(a.note) + ')</p>' : '') + a.links.map(function(l){ return '<a href="' + esc(l[1]) + '" target="_top">' + esc(l[0]) + ' →</a>'; }).join('') + '</div></div>';
+    var f = host.firstChild;
+    f.addEventListener('click', function(e){ if (e.target.tagName !== 'A') f.classList.toggle('back'); });
+    f.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('back'); } });
+    modal.classList.add('open'); document.body.style.overflow = 'hidden';
+    sparkle(f.querySelector('.front')); f.focus();
+  }
+  function close(){ modal.classList.remove('open'); document.body.style.overflow = ''; if (opener) opener.focus(); }
+  document.getElementById('mx').addEventListener('click', close);
+  modal.addEventListener('click', function(e){ if (e.target === modal || e.target === host) close(); });
+  modal.querySelectorAll('.mnav button').forEach(function(b){ b.addEventListener('click', function(){ show(cur + +b.dataset.d); }); });
+  document.addEventListener('keydown', function(e){
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1);
+  });
+})();
+</script>
+</body>
+</html>
