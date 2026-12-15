@@ -130,23 +130,22 @@ footer p{font-size:16px}
 .badge:hover img,.badge:focus-visible img{transform:translateY(-6px) rotate(-2deg) scale(1.05)}
 .badge .nm{display:block;margin-top:8px;font-size:15px;line-height:1.25;color:#f1e2b8}
 @media (max-width:520px){.badge{flex-basis:128px}.badge .nm{font-size:13px}}
-.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.92);padding:20px;perspective:1400px}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.97);padding:20px}
 .modal.open{display:flex}
-.flip{position:relative;width:min(420px,88vw);aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1);cursor:pointer;animation:rise .5s ease}
-.flip.back{transform:rotateY(180deg)}
-@keyframes rise{from{transform:scale(.5) rotateY(-30deg);opacity:0}}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.face.front img{width:100%;display:block}
-.face.front .tap{margin-top:12px;color:#bbb;font-size:15px}
-.face.backside{transform:rotateY(180deg);justify-content:center;background:linear-gradient(160deg,#2b1d0b,#120c05);border:2px solid #b8893b;padding:26px;overflow:auto;text-align:left;align-items:stretch;color:#f6ecd6}
-.face.backside .thumb{width:92px;align-self:center;margin-bottom:10px}
-.face.backside h3{font-weight:400;font-size:24px;margin:0 0 12px;color:#ffd987}
-.face.backside p{font-size:16px}
-.face.backside .note{color:#cdbb95}
-.face.backside a{color:#ffd987;display:block;margin-top:6px}
+.mbox{position:relative;max-width:960px;width:100%;max-height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;color:#f6ecd6}
+.mbox .pic{border-radius:12px;position:relative;animation:grow .45s cubic-bezier(.2,1.3,.4,1)}
+.mbox img{width:100%;display:block}
+.mbox .txt{animation:fade .45s ease .15s both}
+.mbox h3{font-weight:400;font-size:28px;margin:0 0 12px;color:#ffd987}
+.mbox p{font-size:17px}
+.mbox .note{color:#cdbb95}
+.mbox a{color:#ffd987;display:block;margin-top:6px}
+@keyframes grow{from{transform:scale(.45);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
 .mx{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:28px;cursor:pointer;z-index:2}
-.mnav{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:14px;z-index:2}
-.mnav button{width:48px;height:48px;border-radius:50%;border:1px solid #555;background:rgba(0,0,0,.4);color:#fff;font-size:22px;cursor:pointer}
+.arrows{display:flex;gap:12px;margin-top:18px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid #666;background:none;color:#fff;font-size:22px;cursor:pointer}
+@media (max-width:700px){.mbox{grid-template-columns:1fr;gap:16px;align-items:start;padding-top:50px}.mbox .pic{max-width:340px;width:100%;margin:0 auto}.mbox h3{font-size:23px}@keyframes fade{from{opacity:0;transform:translateY(12px)}}}
 </style>
 </head>
 <body>
@@ -216,10 +215,9 @@ footer p{font-size:16px}
   </div>
 </section>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Достижение">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
   <button class="mx" id="mx" aria-label="Закрыть">×</button>
-  <div id="flipHost"></div>
-  <div class="mnav"><button data-d="-1" aria-label="Предыдущее">‹</button><button data-d="1" aria-label="Следующее">›</button></div>
+  <div class="mbox" id="mbox"></div>
 </div>
 
 <footer>
@@ -337,7 +335,7 @@ function sparkle(host){
   var y2 = document.createElement('span'); y2.className = 'you'; y2.textContent = '+ то, что ты принесёшь'; tags.appendChild(y2);
 
   // ---------- достижения: полка и переворот ----------
-  var shelf = document.getElementById('shelf'), modal = document.getElementById('modal'), host = document.getElementById('flipHost'), acur = 0, opener = null;
+  var shelf = document.getElementById('shelf'), modal = document.getElementById('modal'), host = document.getElementById('mbox'), acur = 0, opener = null;
   D.achievements.forEach(function(a, i){
     var b = document.createElement('button'); b.className = 'badge';
     b.innerHTML = '<span class="pic shine" style="--d:' + (i * 1.1) + 's"><img src="' + esc(a.img) + '" alt=""></span><span class="nm">«' + esc(a.title) + '»</span>';
@@ -346,19 +344,17 @@ function sparkle(host){
   });
   function show(i){
     acur = (i + D.achievements.length) % D.achievements.length; var a = D.achievements[acur];
-    host.innerHTML = '<div class="flip" tabindex="0" role="button" aria-label="Перевернуть значок"><div class="face front"><div class="shine" style="border-radius:12px"><img src="' + esc(a.img) + '" alt=""></div>' +
-      '<div class="tap">нажмите, чтобы перевернуть</div></div><div class="face backside"><img class="thumb" src="' + esc(a.img) + '" alt=""><h3>«' + esc(a.title) + '»</h3><p>' + esc(a.text) + '</p>' +
-      (a.note ? '<p class="note">(' + esc(a.note) + ')</p>' : '') + a.links.map(function(l){ return '<a href="' + esc(l[1]) + '" target="_top">' + esc(l[0]) + ' →</a>'; }).join('') + '</div></div>';
-    var f = host.firstChild;
-    f.addEventListener('click', function(e){ if (e.target.tagName !== 'A') f.classList.toggle('back'); });
-    f.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('back'); } });
+    host.innerHTML = '<div class="pic shine"><img src="' + esc(a.img) + '" alt=""></div><div class="txt">' +
+      '<h3 id="mtitle">«' + esc(a.title) + '»</h3><p>' + esc(a.text) + '</p>' + (a.note ? '<p class="note">(' + esc(a.note) + ')</p>' : '') +
+      a.links.map(function(l){ return '<a href="' + esc(l[1]) + '" target="_top">' + esc(l[0]) + ' →</a>'; }).join('') +
+      '<div class="arrows"><button data-d="-1" aria-label="Предыдущее">‹</button><button data-d="1" aria-label="Следующее">›</button></div></div>';
+    host.querySelectorAll('.arrows button').forEach(function(b){ b.addEventListener('click', function(){ show(acur + +b.dataset.d); }); });
     modal.classList.add('open'); document.body.style.overflow = 'hidden';
-    sparkle(f.querySelector('.front')); f.focus();
+    sparkle(host.querySelector('.pic')); document.getElementById('mx').focus();
   }
   function close(){ modal.classList.remove('open'); document.body.style.overflow = ''; if (opener) opener.focus(); }
   document.getElementById('mx').addEventListener('click', close);
-  modal.addEventListener('click', function(e){ if (e.target === modal || e.target === host) close(); });
-  modal.querySelectorAll('.mnav button').forEach(function(b){ b.addEventListener('click', function(){ show(acur + +b.dataset.d); }); });
+  modal.addEventListener('click', function(e){ if (e.target === modal) close(); });
   document.addEventListener('keydown', function(e){
     if (!modal.classList.contains('open')) return;
     if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') show(acur + 1); if (e.key === 'ArrowLeft') show(acur - 1);
