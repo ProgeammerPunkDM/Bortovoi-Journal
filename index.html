@@ -110,6 +110,10 @@ img[data-rot]{transition:opacity .22s ease}
 .card.dark .games .t a:hover{border-color:#08263a}
 .card.dark .games .b{color:#0d3550}
 .card.dark .games .m{color:#123f5e}
+.sfind{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.sfind input{font:inherit;font-size:16px;padding:8px 14px;border:1px solid #c9dbe3;border-radius:999px;width:min(320px,100%);min-height:44px}
+.sfind input:focus{outline:2px solid #48acf9;outline-offset:1px;border-color:#48acf9}
+.sfind span{color:#47606c;font-size:15px}
 /* --- системы --- */
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{border:1px solid transparent;background:none;cursor:pointer;padding:5px 8px;border-radius:4px;font-size:16px;min-height:34px}
@@ -199,6 +203,7 @@ img[data-rot]{transition:opacity .22s ease}
 <section id="systems" class="block">
   <div class="wrap">
     <h2 class="sec">Системы:</h2>
+    <div class="sfind"><input id="sq" type="search" placeholder="Найти систему…" aria-label="Найти систему" autocomplete="off"><span id="snone" hidden>Такой системы пока не было — принеси её!</span></div>
     <div class="tags" id="tags"></div>
     <div class="panel" id="spanel" aria-live="polite"></div>
   </div>
@@ -349,6 +354,18 @@ function sparkle(host){
     tags.appendChild(b);
   });
   var y2 = document.createElement('span'); y2.className = 'you'; y2.textContent = '+ то, что ты принесёшь'; tags.appendChild(y2);
+  // поиск по системам
+  var sq = document.getElementById('sq'), snone = document.getElementById('snone');
+  function norm(t){ return t.toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9&]+/g, ''); }
+  sq.addEventListener('input', function(){
+    var q = norm(sq.value), shown = 0;
+    tags.querySelectorAll('.tag').forEach(function(b, i){
+      var ok = !q || norm(D.systems[i].name).indexOf(q) >= 0;
+      b.hidden = !ok; if (ok) shown++;
+      if (!ok && scur === i) { b.setAttribute('aria-expanded', 'false'); sp.classList.remove('open'); scur = null; }
+    });
+    y2.hidden = !!q; snone.hidden = shown > 0;
+  });
 
   // ---------- достижения: полка и переворот ----------
   var shelf = document.getElementById('shelf'), modal = document.getElementById('modal'), host = document.getElementById('mbox'), acur = 0, opener = null;
