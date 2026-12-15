@@ -80,7 +80,7 @@ footer p{font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-size:17px}
 .chip{border:0;background:none;padding:6px 8px;border-radius:4px;cursor:pointer;font-size:17px;line-height:1.2;display:inline-flex;gap:4px;align-items:center;min-height:36px}
 .chip:hover{background:#eef5f8}
-.chip[aria-expanded="true"]{background:#0a3446;color:#fff}
+.chip[aria-expanded="true"]{background:#48acf9;color:#08263a}
 .chip.former{text-decoration:line-through;color:#777}
 .chip .star{font-size:14px}
 .chips .you{font-weight:600;padding:6px 8px}
@@ -100,18 +100,17 @@ footer p{font-size:16px}
 .games .b{font-size:15px;color:#555;margin-top:3px}
 .games .m{font-size:14px;color:#47606c;margin-top:3px}
 .btn{display:block;background:#111;color:#fff;text-align:center;text-decoration:none;padding:10px;margin:18px 0 0;text-transform:uppercase;font-size:15px;letter-spacing:.04em}
-/* анкета мастера — морская, как каюты в Б */
-.card.dark{background:#0a3446;border-color:#0a3446;color:#e9f3f7;animation:open .35s ease}
+/* анкета мастера — цвет #48acf9, тёмный текст для читаемости */
+.card.dark{background:#48acf9;border-color:#48acf9;color:#08263a;animation:open .35s ease}
 @keyframes open{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.card.dark .ava{border-color:#7fbed7;box-shadow:none}
-.card.dark .ava.noimg{background:#14506a}
-.card.dark .counts{color:#9fc6d6}
-.card.dark .games li{border-top-color:rgba(255,255,255,.12)}
-.card.dark .games .t a{color:#fff;border-bottom-color:rgba(255,255,255,.35)}
-.card.dark .games .t a:hover{border-color:#fff}
-.card.dark .games .b{color:#b9d2dc}
-.card.dark .games .m{color:#9fc6d6}
-.card.dark .st.go{background:#3f8a1f}.card.dark .st.done{background:#777}.card.dark .st.frozen{background:#4a63ff}
+.card.dark .ava{border-color:#fff;box-shadow:0 2px 10px rgba(8,38,58,.25)}
+.card.dark .ava.noimg{background:#bfe2fd}
+.card.dark .counts{color:#0d3550}
+.card.dark .games li{border-top-color:rgba(8,38,58,.18)}
+.card.dark .games .t a{color:#08263a;border-bottom-color:rgba(8,38,58,.45)}
+.card.dark .games .t a:hover{border-color:#08263a}
+.card.dark .games .b{color:#0d3550}
+.card.dark .games .m{color:#123f5e}
 /* --- системы --- */
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{border:1px solid transparent;background:none;cursor:pointer;padding:5px 8px;border-radius:4px;font-size:16px;min-height:34px}
