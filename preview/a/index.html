@@ -80,7 +80,7 @@ footer p{font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-size:17px}
 .chip{border:0;background:none;padding:6px 8px;border-radius:4px;cursor:pointer;font-size:17px;line-height:1.2;display:inline-flex;gap:4px;align-items:center;min-height:36px}
 .chip:hover{background:#eef5f8}
-.chip[aria-expanded="true"]{background:#111;color:#fff}
+.chip[aria-expanded="true"]{background:#0a3446;color:#fff}
 .chip.former{text-decoration:line-through;color:#777}
 .chip .star{font-size:14px}
 .chips .you{font-weight:600;padding:6px 8px}
@@ -100,6 +100,18 @@ footer p{font-size:16px}
 .games .b{font-size:15px;color:#555;margin-top:3px}
 .games .m{font-size:14px;color:#47606c;margin-top:3px}
 .btn{display:block;background:#111;color:#fff;text-align:center;text-decoration:none;padding:10px;margin:18px 0 0;text-transform:uppercase;font-size:15px;letter-spacing:.04em}
+/* анкета мастера — морская, как каюты в Б */
+.card.dark{background:#0a3446;border-color:#0a3446;color:#e9f3f7;animation:open .35s ease}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.card.dark .ava{border-color:#7fbed7;box-shadow:none}
+.card.dark .ava.noimg{background:#14506a}
+.card.dark .counts{color:#9fc6d6}
+.card.dark .games li{border-top-color:rgba(255,255,255,.12)}
+.card.dark .games .t a{color:#fff;border-bottom-color:rgba(255,255,255,.35)}
+.card.dark .games .t a:hover{border-color:#fff}
+.card.dark .games .b{color:#b9d2dc}
+.card.dark .games .m{color:#9fc6d6}
+.card.dark .st.go{background:#3f8a1f}.card.dark .st.done{background:#777}.card.dark .st.frozen{background:#4a63ff}
 /* --- системы --- */
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{border:1px solid transparent;background:none;cursor:pointer;padding:5px 8px;border-radius:4px;font-size:16px;min-height:34px}
@@ -108,33 +120,34 @@ footer p{font-size:16px}
 .tag[aria-expanded="true"]{background:#1b4f66;color:#fff}
 .tag[aria-expanded="true"] sup{color:#bfe6f5}
 .tags .you{font-weight:600;padding:5px 8px}
-/* --- достижения --- */
-.ach{background:#000;color:#fff;margin-top:56px;padding:40px 0 56px}
+/* --- достижения: полка --- */
+.ach{background:#000;color:#fff;margin-top:56px;padding:40px 0 52px;position:relative}
 .ach h2{color:#fff}
-.ach .hint{color:#aaa;font-size:15px;margin:-6px 0 22px}
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
-.badge{border:0;background:none;padding:0;cursor:pointer;text-align:center;color:#fff}
-.badge .pic{display:block;border-radius:10px;aspect-ratio:1;background:#000}
-.badge img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .25s}
-.badge:hover img,.badge:focus-visible img{transform:scale(1.06)}
-.badge .nm{display:block;font-size:15px;line-height:1.25;margin-top:8px;color:#f1e2b8}
-@media (max-width:520px){.shelf{grid-template-columns:repeat(3,1fr);gap:16px 10px}.badge .nm{font-size:13px}}
-/* модальное окно */
-.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.92);padding:20px}
+.ach .lead{color:#aaa}
+.shelf{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 18px;scrollbar-width:thin;scrollbar-color:#444 #000}
+.badge{flex:0 0 168px;scroll-snap-align:start;border:0;background:none;color:#fff;cursor:pointer;text-align:center;padding:0}
+.badge .pic{display:block;aspect-ratio:1;border-radius:10px}
+.badge img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .3s;filter:drop-shadow(0 8px 18px rgba(255,190,80,.12))}
+.badge:hover img,.badge:focus-visible img{transform:translateY(-6px) rotate(-2deg) scale(1.05)}
+.badge .nm{display:block;margin-top:8px;font-size:15px;line-height:1.25;color:#f1e2b8}
+@media (max-width:520px){.badge{flex-basis:128px}.badge .nm{font-size:13px}}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.92);padding:20px;perspective:1400px}
 .modal.open{display:flex}
-.mbox{position:relative;max-width:900px;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;color:#fff;animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
-.mbox .pic{border-radius:12px;position:relative}
-.mbox img{width:100%;display:block}
-.mbox h3{font-weight:400;font-size:28px;margin:0 0 12px;color:#ffe7a6}
-.mbox p{font-size:17px}
-.mbox .note{color:#c8c8c8}
-.mbox a{color:#ffe7a6}
-.mbox .links{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.x{position:absolute;top:-6px;right:-6px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px;cursor:pointer;z-index:2}
-.arrows{display:flex;gap:10px;margin-top:16px}
-.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid #555;background:none;color:#fff;font-size:20px;cursor:pointer}
-@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-@media (max-width:700px){.mbox{grid-template-columns:1fr;gap:14px;max-height:100%;overflow:auto}.mbox .pic{max-width:300px;margin:0 auto}.mbox h3{font-size:23px}}
+.flip{position:relative;width:min(420px,88vw);aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1);cursor:pointer;animation:rise .5s ease}
+.flip.back{transform:rotateY(180deg)}
+@keyframes rise{from{transform:scale(.5) rotateY(-30deg);opacity:0}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.face.front img{width:100%;display:block}
+.face.front .tap{margin-top:12px;color:#bbb;font-size:15px}
+.face.backside{transform:rotateY(180deg);justify-content:center;background:linear-gradient(160deg,#2b1d0b,#120c05);border:2px solid #b8893b;padding:26px;overflow:auto;text-align:left;align-items:stretch;color:#f6ecd6}
+.face.backside .thumb{width:92px;align-self:center;margin-bottom:10px}
+.face.backside h3{font-weight:400;font-size:24px;margin:0 0 12px;color:#ffd987}
+.face.backside p{font-size:16px}
+.face.backside .note{color:#cdbb95}
+.face.backside a{color:#ffd987;display:block;margin-top:6px}
+.mx{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:28px;cursor:pointer;z-index:2}
+.mnav{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:14px;z-index:2}
+.mnav button{width:48px;height:48px;border-radius:50%;border:1px solid #555;background:rgba(0,0,0,.4);color:#fff;font-size:22px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -199,13 +212,15 @@ footer p{font-size:16px}
 <section id="achievements" class="ach">
   <div class="wrap">
     <h2 class="sec">Достижения матросов</h2>
-    <p class="hint">Нажмите на значок, чтобы рассмотреть его поближе.</p>
+    <p class="lead">Листайте полку и нажимайте на значки.</p>
     <div class="shelf" id="shelf"></div>
   </div>
 </section>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
-  <div class="mbox" id="mbox"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Достижение">
+  <button class="mx" id="mx" aria-label="Закрыть">×</button>
+  <div id="flipHost"></div>
+  <div class="mnav"><button data-d="-1" aria-label="Предыдущее">‹</button><button data-d="1" aria-label="Следующее">›</button></div>
 </div>
 
 <footer>
@@ -285,7 +300,7 @@ function sparkle(host){
     var m = D.masters[i], gs = sortGames(m.games), cnt = {};
     gs.forEach(function(g){ cnt[stLabel(g)] = (cnt[stLabel(g)] || 0) + 1; });
     var counts = Object.keys(cnt).map(function(k){ return cnt[k] + ' ' + k; }).join(' · ');
-    panel.innerHTML = '<div class="card"><div class="mhead">' + avatar(m, 'ava') +
+    panel.innerHTML = '<div class="card dark"><div class="mhead">' + avatar(m, 'ava') +
       '<div><h3>' + esc(m.emoji) + ' ' + esc(m.name) + (m.former ? ' <small style="font-size:15px;color:#777">(бывший мастер)</small>' : '') + '</h3>' +
       '<div class="counts">' + gs.length + ' ' + plural(gs.length, 'игра', 'игры', 'игр') + ': ' + counts + '</div></div></div>' +
       '<ul class="games">' + gs.map(function(g){
@@ -322,8 +337,8 @@ function sparkle(host){
   });
   var y2 = document.createElement('span'); y2.className = 'you'; y2.textContent = '+ то, что ты принесёшь'; tags.appendChild(y2);
 
-  // ---------- достижения ----------
-  var shelf = document.getElementById('shelf'), modal = document.getElementById('modal'), box = document.getElementById('mbox'), acur = 0, opener = null;
+  // ---------- достижения: полка и переворот ----------
+  var shelf = document.getElementById('shelf'), modal = document.getElementById('modal'), host = document.getElementById('flipHost'), acur = 0, opener = null;
   D.achievements.forEach(function(a, i){
     var b = document.createElement('button'); b.className = 'badge';
     b.innerHTML = '<span class="pic shine" style="--d:' + (i * 1.1) + 's"><img src="' + esc(a.img) + '" alt=""></span><span class="nm">«' + esc(a.title) + '»</span>';
@@ -331,22 +346,20 @@ function sparkle(host){
     shelf.appendChild(b);
   });
   function show(i){
-    acur = (i + D.achievements.length) % D.achievements.length;
-    var a = D.achievements[acur];
-    box.innerHTML = '<button class="x" aria-label="Закрыть">×</button>' +
-      '<div class="pic shine"><img src="' + esc(a.img) + '" alt=""></div><div>' +
-      '<h3 id="mtitle">«' + esc(a.title) + '»</h3><p>' + esc(a.text) + '</p>' + (a.note ? '<p class="note">(' + esc(a.note) + ')</p>' : '') +
-      '<div class="links">' + a.links.map(function(l){ return '<a href="' + esc(l[1]) + '" target="_top">' + esc(l[0]) + '</a>'; }).join('') + '</div>' +
-      '<div class="arrows"><button data-d="-1" aria-label="Предыдущее">‹</button><button data-d="1" aria-label="Следующее">›</button></div></div>';
-    box.style.animation = 'none'; box.offsetWidth; box.style.animation = '';
+    acur = (i + D.achievements.length) % D.achievements.length; var a = D.achievements[acur];
+    host.innerHTML = '<div class="flip" tabindex="0" role="button" aria-label="Перевернуть значок"><div class="face front"><div class="shine" style="border-radius:12px"><img src="' + esc(a.img) + '" alt=""></div>' +
+      '<div class="tap">нажмите, чтобы перевернуть</div></div><div class="face backside"><img class="thumb" src="' + esc(a.img) + '" alt=""><h3>«' + esc(a.title) + '»</h3><p>' + esc(a.text) + '</p>' +
+      (a.note ? '<p class="note">(' + esc(a.note) + ')</p>' : '') + a.links.map(function(l){ return '<a href="' + esc(l[1]) + '" target="_top">' + esc(l[0]) + ' →</a>'; }).join('') + '</div></div>';
+    var f = host.firstChild;
+    f.addEventListener('click', function(e){ if (e.target.tagName !== 'A') f.classList.toggle('back'); });
+    f.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('back'); } });
     modal.classList.add('open'); document.body.style.overflow = 'hidden';
-    sparkle(box.querySelector('.pic'));
-    box.querySelector('.x').addEventListener('click', close);
-    box.querySelectorAll('.arrows button').forEach(function(btn){ btn.addEventListener('click', function(){ show(acur + +btn.dataset.d); }); });
-    box.querySelector('.x').focus();
+    sparkle(f.querySelector('.front')); f.focus();
   }
   function close(){ modal.classList.remove('open'); document.body.style.overflow = ''; if (opener) opener.focus(); }
-  modal.addEventListener('click', function(e){ if (e.target === modal) close(); });
+  document.getElementById('mx').addEventListener('click', close);
+  modal.addEventListener('click', function(e){ if (e.target === modal || e.target === host) close(); });
+  modal.querySelectorAll('.mnav button').forEach(function(b){ b.addEventListener('click', function(){ show(acur + +b.dataset.d); }); });
   document.addEventListener('keydown', function(e){
     if (!modal.classList.contains('open')) return;
     if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') show(acur + 1); if (e.key === 'ArrowLeft') show(acur - 1);
