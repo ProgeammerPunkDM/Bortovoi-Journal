@@ -3,7 +3,12 @@
 (function(){
   // кнопки Google, которые без Google не работают (поиск, «Site actions»)
   var st = document.createElement('style');
-  st.textContent = '[aria-label="Open search bar"],[aria-label="Site actions"]{display:none!important}';
+  st.textContent = '[aria-label="Open search bar"],[aria-label="Site actions"]{display:none!important}' +
+    /* меню навигации — единый шрифт Calibri (Carlito — его бесплатный двойник для телефонов) */
+    'nav a,nav a *{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif!important;font-weight:400!important}';
+  var fl = document.createElement('link'); fl.rel = 'stylesheet';
+  fl.href = 'https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap';
+  document.head.appendChild(fl);
   document.head.appendChild(st);
   // стрелка «Scroll down» в шапке
   var sd = document.querySelector('[aria-label="Scroll down"]');
