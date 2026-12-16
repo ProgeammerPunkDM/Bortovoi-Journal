@@ -15,7 +15,7 @@ html.bj-rise-on .bj-rise.bj-in{opacity:1;transform:none}
 (function(){
   if(!('IntersectionObserver' in window)) return;
   if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var els=[].slice.call(document.querySelectorAll('section p.zfr3Q, section h1, section h2, section h3'))
+  var els=[].slice.call(document.querySelectorAll('[id="h.4f197ae167bfa75_66"] p.zfr3Q'))
     .filter(function(e){ return !e.closest('nav,header,#bj-reviews') && e.textContent.trim(); });
   var vh=window.innerHeight;
   els.forEach(function(e){ if(e.getBoundingClientRect().top>vh*0.9) e.classList.add('bj-rise'); });
