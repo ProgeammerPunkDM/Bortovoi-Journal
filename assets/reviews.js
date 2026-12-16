@@ -5,7 +5,7 @@
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfEL7EglC2kznL4DyH2e_4TKMQKpgP6JS-ML7fyX0ZNzA-CHA/formResponse';
   var F = { member: 'entry.598577399', name: 'entry.1310727353', game: 'entry.80322212', text: 'entry.1137177419', stars: 'entry.351684528' };
   // ID таблицы ответов (из её ссылки docs.google.com/spreadsheets/d/<ID>/...). Пусто — отзывы не показываются, форма работает.
-  var SHEET_ID = '';
+  var SHEET_ID = '1fHhWI_Z-gSVcfU3qCijGNX1WKtaPeuHhk6LaiiJXQw8';
 
   var box = document.getElementById('bj-reviews');
   if (!box) return;
@@ -137,7 +137,7 @@
         var items = rows.filter(function (r) {
           var g = r[cGame] || '';
           if (cHide >= 0 && r[cHide]) return false;
-          return g.indexOf('(' + page + ')') >= 0 || (titleKey && norm(g) === titleKey);
+          return g.indexOf('(' + page + ')') >= 0;   // только отзывы из новой формы (старые уже стоят на страницах)
         }).map(function (r) {
           return { date: (r[cDate] || '').split(' ')[0], member: r[cMem], name: r[cName], text: r[cText], stars: r[cStar] };
         }).reverse();
