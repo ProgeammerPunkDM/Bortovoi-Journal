@@ -326,7 +326,8 @@ function sparkle(host){
   var ROLE_ORDER = {'Капитан': 0, 'Младший капитан': 1};
   function rank(m){ return m.role in ROLE_ORDER ? ROLE_ORDER[m.role] : 9; }
   function byName(a, b){ return a.localeCompare(b, 'ru', {sensitivity: 'base'}); }
-  D.masters.sort(function(a, b){ return rank(a) - rank(b) || byName(a.name, b.name); });
+  function latinFirst(n){ return /^[A-Za-z]/.test(n) ? 0 : 1; }   // ники латиницей — впереди
+  D.masters.sort(function(a, b){ return rank(a) - rank(b) || latinFirst(a.name) - latinFirst(b.name) || byName(a.name, b.name); });
   D.systems.sort(function(a, b){ return byName(a.name, b.name); });
   function roleBadge(m){ return m.role ? '<span class="role">' + esc(m.role) + '</span>' : ''; }
   // ---------- мастера ----------
