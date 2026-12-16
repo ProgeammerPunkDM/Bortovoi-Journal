@@ -5,9 +5,10 @@
   var st = document.createElement('style');
   st.textContent = '[aria-label="Open search bar"],[aria-label="Site actions"]{display:none!important}' +
     /* меню навигации — единый шрифт Calibri (Carlito — его бесплатный двойник для телефонов) */
-    'nav a,nav a *{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif!important;font-weight:400!important}';
+    'nav a,nav a *{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif!important;font-weight:400!important}' +
+    'nav.plFg0c a{text-shadow:0 1px 3px rgba(0,0,0,.45)}nav.plFg0c a.aJHbb{text-shadow:none}';
   var fl = document.createElement('link'); fl.rel = 'stylesheet';
-  fl.href = 'https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap';
+  fl.href = 'https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=block';
   document.head.appendChild(fl);
   document.head.appendChild(st);
   // стрелка «Scroll down» в шапке
