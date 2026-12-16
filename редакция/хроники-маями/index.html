@@ -11,8 +11,8 @@
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0 || reduce) return;
       e.preventDefault();
       var url = a.href;
-      // сначала полупрозрачная вспышка, потом экран постепенно краснеет полностью
-      if (fx.animate) fx.animate([{opacity: 0}, {opacity: .45, offset: .08}, {opacity: 1}], {duration: 450, easing: 'ease-in', fill: 'forwards'});
+      // сначала экран полностью красный, потом красный постепенно бледнеет до полупрозрачного
+      if (fx.animate) fx.animate([{opacity: 0}, {opacity: 1, offset: .08}, {opacity: .45}], {duration: 450, easing: 'ease-out', fill: 'forwards'});
       else fx.style.opacity = '1';
       setTimeout(function(){ location.href = url; }, 470);
     });
