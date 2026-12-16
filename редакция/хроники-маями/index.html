@@ -2,7 +2,7 @@
 /* Хроники Маями: вспышка красного перед переходом в ветку вампиров или оборотней */
 (function(){
   var fx = document.createElement('div');
-  fx.style.cssText = 'position:fixed;inset:0;z-index:99999;pointer-events:none;opacity:0;transition:opacity .06s ease-out;' +
+  fx.style.cssText = 'position:fixed;inset:0;z-index:99999;pointer-events:none;opacity:0;' +
     'background:radial-gradient(circle at 50% 50%,#ff2a2a 0%,#e00000 55%,#7a0000 100%)';
   document.body.appendChild(fx);
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,11 +11,13 @@
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0 || reduce) return;
       e.preventDefault();
       var url = a.href;
-      fx.style.opacity = '1';
-      setTimeout(function(){ location.href = url; }, 150);
+      // сначала полупрозрачная вспышка, потом экран постепенно краснеет полностью
+      if (fx.animate) fx.animate([{opacity: 0}, {opacity: .45, offset: .08}, {opacity: 1}], {duration: 450, easing: 'ease-in', fill: 'forwards'});
+      else fx.style.opacity = '1';
+      setTimeout(function(){ location.href = url; }, 470);
     });
   });
   // если вернулись назад кнопкой браузера — убрать красный экран
-  window.addEventListener('pageshow', function(){ fx.style.opacity = '0'; });
+  window.addEventListener('pageshow', function(){ if (fx.getAnimations) fx.getAnimations().forEach(function(x){ x.cancel(); }); fx.style.opacity = '0'; });
 })();
 </script></body></html>
