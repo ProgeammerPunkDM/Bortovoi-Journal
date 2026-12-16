@@ -43,6 +43,7 @@
     '.bjr .rv .hd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:6px}',
     '.bjr .rv .who{font-size:17px;font-weight:400;color:#0d3859}',
     '.bjr .rv .st{color:#f2b01e;font-size:15px;letter-spacing:1px}',
+    '.bjr .rv .sn{font-size:15px;color:#0d3859;margin-left:-6px}',
     '.bjr .rv .dt{font-size:13px;color:#7b8f99;margin-left:auto}',
     '.bjr .rv .tx{font-weight:300;font-size:16px;line-height:1.55;white-space:pre-wrap;color:#212121}',
     '.bjr .rv .tag{font-size:12px;color:#47606c;background:#eaf5f9;border-radius:999px;padding:2px 8px}',
@@ -84,7 +85,7 @@
     list.innerHTML = items.map(function (r) {
       var n = parseInt(r.stars, 10) || 0;
       return '<li class="rv"><div class="hd"><span class="who">' + esc(r.name || 'Аноним') + '</span>' +
-        (n ? '<span class="st" aria-label="' + n + ' из 10">' + '★'.repeat(n) + '</span>' : '') +
+        (n ? '<span class="st" aria-label="' + n + ' из 10">' + '★'.repeat(n) + '</span><span class="sn">' + n + '/10</span>' : '') +
         (r.member && r.member !== 'Да' ? '<span class="tag">гость</span>' : '') +
         (r.date ? '<span class="dt">' + esc(r.date) + '</span>' : '') +
         '</div><div class="tx">' + esc(r.text) + '</div></li>';
