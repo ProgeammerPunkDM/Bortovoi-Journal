@@ -172,6 +172,14 @@ footer a:hover{color:#fff}
 .arrows{display:flex;gap:12px;margin-top:18px}
 .arrows button{width:48px;height:48px;border-radius:50%;border:1px solid #666;background:none;color:#fff;font-size:22px;cursor:pointer}
 @media (max-width:700px){.mbox{grid-template-columns:1fr;gap:16px;align-items:start;padding-top:50px}.mbox .pic{max-width:340px;width:100%;margin:0 auto}.mbox h3{font-size:23px}@keyframes fade{from{opacity:0;transform:translateY(12px)}}}
+/* полоса прокрутки как на остальных страницах — иначе ширина окна разная и меню сдвигается */
+::-webkit-scrollbar{height:16px;overflow:visible;width:16px}
+::-webkit-scrollbar-button{height:0;width:0}
+::-webkit-scrollbar-track{background-clip:padding-box;border:solid transparent;border-width:0 0 0 4px}
+::-webkit-scrollbar-track:hover{background-color:rgba(0,0,0,0.05);box-shadow:inset 1px 0 0 rgba(0,0,0,.1)}
+::-webkit-scrollbar-thumb{background-color:rgba(0,0,0,0.2);background-clip:padding-box;border:solid transparent;border-width:1px 1px 1px 6px;min-height:28px;padding:100px 0 0;box-shadow:inset 1px 1px 0 rgba(0,0,0,.1),inset 0 -1px 0 rgba(0,0,0,.07)}
+::-webkit-scrollbar-thumb:hover{background-color:rgba(0,0,0,0.4);box-shadow:inset 1px 1px 1px rgba(0,0,0,.25)}
+::-webkit-scrollbar-corner{background:transparent}
 /* меню как на страницах из Google Sites (эталон — «Текущие игры») */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#fff}
 .nav .in{max-width:none!important;margin:0!important;padding:13px 54px 0 0!important;height:auto!important;display:flex;justify-content:flex-end}
