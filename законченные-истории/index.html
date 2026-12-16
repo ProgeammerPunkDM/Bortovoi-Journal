@@ -191,14 +191,17 @@ document.querySelectorAll('[data-c]').forEach(t => { const n = D[t.dataset.c].le
 function href(h){ return !h ? null : (/^[a-z]+:/.test(h) ? h : R + h); }
 function show(k){
   document.querySelectorAll('.layer').forEach(g => { const on = g.dataset.k === k; g.classList.toggle('on', on); g.setAttribute('aria-pressed', on); });
-  const list = D[k];
+  // по алфавиту, ники латиницей — впереди
+  const lat = t => /^[A-Za-z]/.test(t) ? 0 : 1;
+  const list = D[k].slice().sort((a, b) => lat(a.title) - lat(b.title) || a.title.localeCompare(b.title, 'ru', {sensitivity: 'base'}));
   document.getElementById('ptitle').textContent = L[k].t;
   document.getElementById('pcount').textContent = list.length + ' ' + plural(list.length, 'игра', 'игры', 'игр');
   document.getElementById('pabout').textContent = L[k].a;
   document.getElementById('pgrid').innerHTML = list.map((c, i) => {
     const u = href(c.href), ext = u && /^https?:/.test(u);
     const t = u ? `<a class="t" href="${esc(u)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(c.title)}</a>` : `<span class="t">${esc(c.title)}</span>`;
-    return `<div class="card" style="animation-delay:${i * 35}ms">${t}<p class="d${c.desc ? '' : ' none'}">${esc(c.desc || 'Описания нет')}</p></div>`;
+    const d = k === 'bottom' ? '' : `<p class="d${c.desc ? '' : ' none'}">${esc(c.desc || 'Описания нет')}</p>`;   // на дне — без описания
+    return `<div class="card" style="animation-delay:${i * 35}ms">${t}${d}</div>`;
   }).join('');
 }
 document.querySelectorAll('.layer').forEach(g => {
