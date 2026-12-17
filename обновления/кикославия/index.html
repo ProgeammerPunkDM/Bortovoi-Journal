@@ -81,8 +81,38 @@ figcaption{font-size:12px;margin-top:6px}
 @media (max-width:560px){.doc{padding:60px 22px 30px;font-size:14px}.note{position:static;transform:rotate(-2deg);margin-bottom:12px;max-width:none}p{text-align:left}}
 @media (prefers-reduced-motion:reduce){.redact{transition:none}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito&display=block">
+<style id="bj-nav-css">
+.bj-nav{position:sticky;top:0;z-index:50;margin:-20px -12px 22px;height:56px;background:#161616;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.bj-nav ul{display:flex;justify-content:flex-end;gap:14px;margin:0;padding:13px 54px 0 0;list-style:none}
+.bj-nav a{display:block;padding:0 10px;font:400 16px/30px Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:#fff;text-decoration:none}
+.bj-nav a.cur{background:#3a3a3a}
+.bj-nav a:not(.cur):hover{background:rgba(255,255,255,.14)}
+.bj-nav .burger{display:none;width:48px;height:56px;border:0;background:none;color:#fff;cursor:pointer;padding:0 0 0 12px}
+.bj-nav .burger svg{width:26px;height:26px;stroke:currentColor}
+@media (max-width:820px){
+ .bj-nav .burger{display:block}
+ .bj-nav ul{display:none;position:absolute;top:56px;left:8px;flex-direction:column;gap:2px;padding:8px;background:#fff;border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+ .bj-nav.open ul{display:flex}
+ .bj-nav a{color:#111}.bj-nav a.cur{background:#161616;color:#fff}
+}
+</style>
 </head>
 <body>
+<nav class="bj-nav" aria-label="Разделы сайта">
+  <button class="burger" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <ul>
+    <li><a href="../../">Главная страница</a></li>
+    <li><a class="cur" href="../../текущие-игры/">Текущие игры</a></li>
+    <li><a href="../../законченные-истории/">Законченные истории</a></li>
+    <li><a href="../../морские-байки/">Морские байки</a></li>
+  </ul>
+</nav>
+<script>
+(function(){var n=document.querySelector('.bj-nav'),b=n.querySelector('.burger');
+b.addEventListener('click',function(e){e.stopPropagation();n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'));});
+document.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});})();
+</script>
 
 <!-- ======= ОДНА СЕССИЯ = ОДИН БЛОК <article class="doc"> ======= -->
 <article class="doc">
