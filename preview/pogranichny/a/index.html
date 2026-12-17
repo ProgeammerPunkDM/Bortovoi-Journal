@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пограничный Мир — макет A: терминал</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap">
+<style>
+:root{--g:#46ff7a;--g2:#1fae4c;--dim:#147a35;--bg:#020c05}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000}
+body{font:16px/1.6 "PT Mono","Courier New",monospace;color:var(--g);text-shadow:0 0 6px rgba(70,255,122,.55)}
+.crt{position:relative;min-height:100vh;background:radial-gradient(ellipse at center,#06200f 0%,var(--bg) 70%,#000 100%);overflow:hidden}
+.crt:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+.crt:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:6;box-shadow:inset 0 0 160px rgba(0,0,0,.9);animation:flick 6s infinite}
+@keyframes flick{0%,97%,100%{opacity:1}98%{opacity:.85}}
+.screen{max-width:980px;margin:0 auto;padding:22px 22px 80px}
+.sitenav{display:flex;flex-wrap:wrap;gap:4px 18px;border-bottom:1px dashed var(--dim);padding-bottom:10px;margin-bottom:18px}
+.sitenav a{color:var(--g);text-decoration:none}
+.sitenav a:before{content:"["}.sitenav a:after{content:"]"}
+.sitenav a.cur{background:var(--g);color:var(--bg);text-shadow:none}
+.sitenav a:hover{background:var(--dim);color:#d8ffe3}
+.boot{color:var(--g2);margin:0 0 18px;white-space:pre-wrap}
+.boot .ok{color:var(--g)}
+.cmd{margin:26px 0 8px;color:#d8ffe3}
+.cmd:before{content:"архотек@пограничье:~$ ";color:var(--g2)}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.1;margin:6px 0 4px;letter-spacing:.06em;text-transform:uppercase}
+.ascii{color:var(--g2);margin:0;font-size:12px;line-height:1.1;white-space:pre;overflow:hidden}
+.meta{display:grid;grid-template-columns:max-content 1fr;gap:0 14px;margin:8px 0}
+.meta dt{color:var(--g2)}.meta dd{margin:0}
+p{margin:0 0 12px;max-width:78ch}
+.file{margin:2px 0}
+.file summary{cursor:pointer;list-style:none}
+.file summary::-webkit-details-marker{display:none}
+.file summary:hover,.file[open] summary{background:rgba(70,255,122,.12)}
+.file[open] summary .hint{display:none}
+.file p{padding:8px 0 0 14px;border-left:1px solid var(--dim);margin-left:4px}
+.hint{color:var(--g2)}
+.perm{color:var(--g2);margin-right:12px}
+ul.ls{list-style:none;margin:0;padding:0}
+ul.ls ul{list-style:none;margin:0;padding:0 0 0 22px}
+ul.ls a{display:grid;grid-template-columns:max-content minmax(180px,max-content) 1fr max-content;gap:12px;align-items:baseline;color:var(--g);text-decoration:none;padding:1px 4px}
+ul.ls a:hover,ul.ls a:focus{background:var(--g);color:var(--bg);text-shadow:none;outline:none}
+ul.ls a:hover .perm,ul.ls a:focus .perm{color:var(--bg)}
+.ds{color:#d8ffe3} ul.ls a:hover .ds{color:var(--bg)}
+.ct{color:var(--g2)}
+.img{margin:10px 0;border:1px solid var(--dim);padding:6px;max-width:720px}
+.img img{display:block;width:100%;filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(3.5) brightness(.85) contrast(1.15);mix-blend-mode:screen}
+.img figcaption{color:var(--g2);font-size:13px;margin-top:4px}
+.cur-blink{display:inline-block;width:.6em;height:1.1em;background:var(--g);vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media (max-width:640px){body{font-size:14px}.screen{padding:14px 12px 60px}ul.ls a{grid-template-columns:1fr;gap:0}ul.ls .perm,ul.ls .ct{display:none}.ascii{font-size:8px}}
+@media (prefers-reduced-motion:reduce){.crt:after{animation:none}.cur-blink{animation:none}}
+</style></head><body><div class="crt"><div class="screen">
+<nav class="sitenav" aria-label="Разделы сайта"><a href="../../../">Главная страница</a><a class="cur" href="../../../текущие-игры/">Текущие игры</a><a href="../../../законченные-истории/">Законченные истории</a><a href="../../../морские-байки/">Морские байки</a></nav>
+<pre class="boot" id="boot">ARCHOTECH BIOS v3.71 · узел «Материнская Плата»
+Проверка памяти ......................... <span class="ok">OK</span>
+Подключение к сети узлов Пограничья ...... <span class="ok">OK</span>
+Расшифровка архива экспедиций ........... <span class="ok">OK</span></pre>
+<div class="cmd">cat заголовок.txt</div>
+<h1>Пограничный Мир</h1>
+<dl class="meta"><dt>система</dt><dd>Daggerheart</dd><dt>мастера</dt><dd>ARTEMIO LAO и Несквик с пивом</dd><dt>статус</dt><dd>идёт</dd></dl>
+<figure class="img"><img src="../../../assets/e15f27419be042d7.webp" alt="Пограничный мир"><figcaption>preview: обложка.png</figcaption></figure>
+<div class="cmd">cat завязка.txt</div>
+<p>Вы находитесь на отдалённой планете, на периферии цивилизационного ареала. Этот мир, известный как Пограничье, представляет собой уникальное сочетание технологических достижений и архаичных обычаев, где выживание определяется случайными факторами и принятием сложных решений.</p>
+<div class="cmd">ls ./сведения_о_мире/</div>
+<details class="file"><summary><span class="perm">-rw-r--</span> архотек.txt <span class="hint">[открыть]</span></summary><p>Однако Пограничье — это лишь видимая грань более глубокого и многослойного феномена. На метафизическом уровне существует Архотек — Материнская Плата, разумная сеть взаимосвязанных узлов, протоколов и сущностей. В прошлом Архотек управлял планетарными системами, технологическими комплексами и судьбами человечества. Для большинства обитателей Пограничья Архотек остаётся мифическим артефактом, а для некоторых — воплощением божественного начала.</p><p>В этом мире наблюдается синкретизм технологий и магических практик. Псионика, кибернетические импланты, хакинг и древние механизмы сосуществуют с мистическими ритуалами и заклинаниями. Любое явление, не поддающееся рациональному объяснению, воспринимается как проявление магии до тех пор, пока не теряет своей загадочности в результате научного анализа.</p></details><details class="file"><summary><span class="perm">-rw-r--</span> механоиды.txt <span class="hint">[открыть]</span></summary><p>Механоиды представляют собой не просто автономные робототехнические системы, а сложные интегральные элементы Архотека, выполняющие закодированные инструкции, восходящие к его изначальной конфигурации. Обелиски, узлы и артефакты являются остатками Архотека и обладают разнообразными функциями: от усиления псионических способностей до управления механоидами или искажения ментальных процессов.</p></details><details class="file"><summary><span class="perm">-rw-r--</span> фракции.txt <span class="hint">[открыть]</span></summary><p>На Пограничье различные группы, такие как экспедиции, рейдеры, культы и колонии, ведут борьбу за выживание, власть и ресурсы, не осознавая своей роли в более масштабной игре. Вместо традиционных рас здесь существуют ксенотипы — генетически модифицированные или мутировавшие формы человечества, адаптировавшиеся к экстремальным условиям Пограничья.</p><p>Этот мир, где технологии и магия переплетаются в причудливом танце, является ареной для противостояния древних сил и новых форм жизни, стремящихся к доминированию в этом хаотичном и многослойном пространстве.</p></details>
+<figure class="img"><img src="../../../assets/aab3a070fbac1e2c.webp" alt="Карта Материнской Платы" loading="lazy"><figcaption>preview: карта_материнской_платы.png</figcaption></figure>
+<div class="cmd">ls -l ./основные_ветки/</div>
+<ul class="ls"><li class="dir"><a href="../../../обновления/пограничный-мир/п-омежек/"><span class="perm">drwxr-x</span><span class="nm">main/omega/</span><span class="ds">Омежки</span><span class="ct">4 файл.</span></a><ul><li><a href="../../../обновления/пограничный-мир/п-омежек/колодец-данных/"><span class="perm">-rw-r--</span><span class="nm">└ sobKolodecDannix.log</span><span class="ds">Колодец данных</span></a></li><li><a href="../../../обновления/пограничный-мир/п-омежек/колодец-данных/серая-слизь/"><span class="perm">-rw-r--</span><span class="nm">└ sobSerayaPelena.log</span><span class="ds">Серая слизь</span></a></li><li><a href="../../../обновления/пограничный-мир/п-омежек/колодец-данных/бцмг/"><span class="perm">-rw-r--</span><span class="nm">└ sobBCMG.log</span><span class="ds">БЦМГ</span></a></li></ul></li><li class="dir"><a href="../../../обновления/пограничный-мир/п-угольска/"><span class="perm">drwxr-x</span><span class="nm">main/ugolsk/</span><span class="ds">Шерифы Угольска</span><span class="ct">2 файл.</span></a><ul><li><a href="../../../обновления/пограничный-мир/п-угольска/углич/"><span class="perm">-rw-r--</span><span class="nm">└ uglich.log</span><span class="ds">Углич</span></a></li></ul></li><li class="dir"><a href="../../../обновления/пограничный-мир/п-бродяжек/"><span class="perm">drwxr-x</span><span class="nm">main/nomads/</span><span class="ds">Бродяжки</span><span class="ct">1 файл.</span></a></li></ul>
+<div class="cmd">ls -l ./побочные_события/</div>
+<ul class="ls"><li class="dir"><a href="../../../обновления/пограничный-мир/ваноты/п-нефури/"><span class="perm">drwxr-x</span><span class="nm">side/furry/</span><span class="ds">Я/МЫ Фурри</span><span class="ct">1 файл.</span></a></li><li class="dir"><a href="../../../обновления/пограничный-мир/ваноты/п-дикари/"><span class="perm">drwxr-x</span><span class="nm">side/natives/</span><span class="ds">Туземцы</span><span class="ct">1 файл.</span></a></li></ul>
+<div class="cmd"><span class="cur-blink"></span></div>
+</div></div></body></html>

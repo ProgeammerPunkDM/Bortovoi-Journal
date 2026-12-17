@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пограничный Мир — макет D: интерфейс колонии</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.5 Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:#e1e1e1;background:#15181b url("../../../assets/aab3a070fbac1e2c.webp") center/cover fixed;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(10,12,14,.15),rgba(10,12,14,.7));pointer-events:none}
+a{color:inherit}
+.bar{position:fixed;left:0;right:0;top:0;height:42px;display:flex;align-items:center;gap:14px;padding:0 12px;background:rgba(28,31,34,.92);border-bottom:1px solid #4b4f54;z-index:20}
+.bar .col{font-weight:700;font-size:17px;white-space:nowrap} .bar .dt{color:#b9b9b9;font-size:13px;white-space:nowrap}
+.sitenav{margin-left:auto;display:flex;gap:4px} .sitenav a{padding:4px 10px;text-decoration:none;font-size:14px;border:1px solid transparent;white-space:nowrap} .sitenav a:hover{border-color:#6b6f74;background:#2c3034} .sitenav a.cur{background:#3d4248;border-color:#7d8288}
+.pawns{position:fixed;top:50px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:15}
+.pawn{width:54px;text-align:center;font-size:11px;color:#ddd;text-shadow:0 1px 2px #000}
+.pawn i{display:block;width:46px;height:46px;margin:0 auto 2px;border:1px solid #6b6f74;background:rgba(40,44,48,.85) center/cover}
+.letters{position:fixed;right:10px;top:56px;display:flex;flex-direction:column;gap:8px;z-index:15}
+.letter{display:flex;align-items:center;gap:8px;flex-direction:row-reverse;text-decoration:none;animation:drop .6s ease both}
+.letter:nth-child(2){animation-delay:.2s}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+.env{width:44px;height:30px;background:var(--c);border:1px solid rgba(0,0,0,.6);position:relative;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.env:before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 48%,rgba(0,0,0,.35) 50%,transparent 52%),linear-gradient(25deg,transparent 48%,rgba(0,0,0,.35) 50%,transparent 52%)}
+.lt{background:rgba(28,31,34,.92);border:1px solid #4b4f54;padding:3px 9px;font-size:13px;white-space:nowrap}
+.letter:hover .lt{border-color:#c9c9c9}
+.win{position:fixed;left:50%;top:50%;transform:translate(-50%,-52%);width:min(760px,94vw);max-height:calc(100vh - 160px);display:flex;flex-direction:column;background:rgba(21,24,27,.97);border:1px solid #6b6f74;box-shadow:0 10px 40px rgba(0,0,0,.7);z-index:30}
+.win[hidden]{display:none}
+.wh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #3d4248;font-weight:700;font-size:18px}
+.wh button{background:none;border:0;color:#ccc;font-size:22px;cursor:pointer;line-height:1}
+.wb{padding:14px 18px 18px;overflow:auto}
+.wb img{width:100%;display:block;border:1px solid #3d4248;margin-bottom:12px}
+h3{margin:14px 0 4px;font-size:17px;color:#e8d79a} h3:first-child{margin-top:0}
+p{margin:0 0 10px}
+.stats{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;margin:0 0 12px;font-size:14px} .stats dt{color:#9da3a9} .stats dd{margin:0}
+.fac{display:flex;gap:12px;padding:10px;border:1px solid #3d4248;background:#1c2024;margin-bottom:8px}
+.fi{flex:0 0 44px;height:44px;display:grid;place-items:center;font:700 22px Carlito;background:#2c3238;border:1px solid #6b6f74;color:#e8d79a}
+.fb{flex:1;min-width:0} .fn{font-weight:700;font-size:16px} .fc{font-size:12px;color:#9da3a9;margin-bottom:6px}
+.fl{display:flex;flex-wrap:wrap;gap:6px}
+.btn{display:inline-block;padding:4px 12px;background:#33383d;border:1px solid #6b6f74;text-decoration:none;font-size:14px}
+.btn:hover{background:#4a5057;border-color:#d0d0d0;color:#fff}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(28,31,34,.95);border-top:1px solid #4b4f54;z-index:25;overflow-x:auto}
+.tabs button{flex:1;min-width:110px;height:38px;background:#2b2f33;color:#ddd;border:0;border-right:1px solid #1a1d20;border-top:1px solid #4b4f54;font:15px Carlito,Arial;cursor:pointer}
+.tabs button:hover{background:#3a3f45} .tabs button.on{background:#4a5057;color:#fff}
+.tip{position:fixed;left:12px;bottom:48px;font-size:13px;color:#cfcfcf;text-shadow:0 1px 2px #000;z-index:15}
+@media (max-width:700px){.bar{height:auto;flex-wrap:wrap;padding:6px 8px;gap:4px 10px}.sitenav{margin:0;flex-wrap:wrap}.sitenav a{padding:3px 6px;font-size:13px}
+ .pawns{display:none}.letters{top:auto;bottom:48px;right:6px}.lt{display:none}
+ .win{top:auto;bottom:44px;left:0;transform:none;width:100%;max-height:calc(100vh - 130px)}.tip{display:none}}
+</style></head><body>
+<header class="bar"><span class="col">⬢ Пограничный Мир</span><span class="dt">Daggerheart · мастера: ARTEMIO LAO и Несквик с пивом</span>
+<nav class="sitenav" aria-label="Разделы сайта"><a href="../../../">Главная</a><a class="cur" href="../../../текущие-игры/">Текущие игры</a><a href="../../../законченные-истории/">Законченные истории</a><a href="../../../морские-байки/">Морские байки</a></nav></header>
+<div class="pawns" aria-hidden="true"><div class="pawn"><i style="background-image:url(../../../assets/e15f27419be042d7.webp);background-position:70% 30%;background-size:420px"></i>Омежки</div><div class="pawn"><i style="background-image:url(../../../assets/e15f27419be042d7.webp);background-position:85% 30%;background-size:420px"></i>Шерифы</div><div class="pawn"><i style="background-image:url(../../../assets/e15f27419be042d7.webp);background-position:100% 30%;background-size:420px"></i>Бродяжки</div></div>
+<div class="letters" aria-label="Побочные события"><a class="letter" href="../../../обновления/пограничный-мир/ваноты/п-нефури/" style="--c:#d8b23c"><span class="env"></span><span class="lt">Я/МЫ Фурри</span></a><a class="letter" href="../../../обновления/пограничный-мир/ваноты/п-дикари/" style="--c:#4f8fd6"><span class="env"></span><span class="lt">Туземцы</span></a></div>
+<section class="win" id="w-o"><div class="wh">Обзор колонии<button data-x aria-label="Закрыть">×</button></div><div class="wb"><img src="../../../assets/e15f27419be042d7.webp" alt="Пограничный мир"><dl class="stats"><dt>Система</dt><dd>Daggerheart</dd><dt>Мастера</dt><dd>ARTEMIO LAO и Несквик с пивом</dd><dt>Статус</dt><dd>идёт</dd></dl><h3>Завязка</h3><p>Вы находитесь на отдалённой планете, на периферии цивилизационного ареала. Этот мир, известный как Пограничье, представляет собой уникальное сочетание технологических достижений и архаичных обычаев, где выживание определяется случайными факторами и принятием сложных решений.</p></div></section>
+<section class="win" id="w-w" hidden><div class="wh">Сведения о мире<button data-x aria-label="Закрыть">×</button></div><div class="wb"><h3>Архотек</h3><p>Однако Пограничье — это лишь видимая грань более глубокого и многослойного феномена. На метафизическом уровне существует Архотек — Материнская Плата, разумная сеть взаимосвязанных узлов, протоколов и сущностей. В прошлом Архотек управлял планетарными системами, технологическими комплексами и судьбами человечества. Для большинства обитателей Пограничья Архотек остаётся мифическим артефактом, а для некоторых — воплощением божественного начала.</p><p>В этом мире наблюдается синкретизм технологий и магических практик. Псионика, кибернетические импланты, хакинг и древние механизмы сосуществуют с мистическими ритуалами и заклинаниями. Любое явление, не поддающееся рациональному объяснению, воспринимается как проявление магии до тех пор, пока не теряет своей загадочности в результате научного анализа.</p><h3>Механоиды</h3><p>Механоиды представляют собой не просто автономные робототехнические системы, а сложные интегральные элементы Архотека, выполняющие закодированные инструкции, восходящие к его изначальной конфигурации. Обелиски, узлы и артефакты являются остатками Архотека и обладают разнообразными функциями: от усиления псионических способностей до управления механоидами или искажения ментальных процессов.</p><h3>Фракции</h3><p>На Пограничье различные группы, такие как экспедиции, рейдеры, культы и колонии, ведут борьбу за выживание, власть и ресурсы, не осознавая своей роли в более масштабной игре. Вместо традиционных рас здесь существуют ксенотипы — генетически модифицированные или мутировавшие формы человечества, адаптировавшиеся к экстремальным условиям Пограничья.</p><p>Этот мир, где технологии и магия переплетаются в причудливом танце, является ареной для противостояния древних сил и новых форм жизни, стремящихся к доминированию в этом хаотичном и многослойном пространстве.</p></div></section>
+<section class="win" id="w-f" hidden><div class="wh">Основные ветки<button data-x aria-label="Закрыть">×</button></div><div class="wb"><div class="fac"><div class="fi">О</div><div class="fb"><div class="fn">Омежки</div><div class="fc">отряд · RW–ECHO–OMEGA</div><div class="fl"><a class="btn" href="../../../обновления/пограничный-мир/п-омежек/">Досье</a><a class="btn" href="../../../обновления/пограничный-мир/п-омежек/колодец-данных/">Колодец данных</a><a class="btn" href="../../../обновления/пограничный-мир/п-омежек/колодец-данных/серая-слизь/">Серая слизь</a><a class="btn" href="../../../обновления/пограничный-мир/п-омежек/колодец-данных/бцмг/">БЦМГ</a></div></div></div><div class="fac"><div class="fi">Ш</div><div class="fb"><div class="fn">Шерифы Угольска</div><div class="fc">отряд · RW–ECHO–UGOLSK</div><div class="fl"><a class="btn" href="../../../обновления/пограничный-мир/п-угольска/">Досье</a><a class="btn" href="../../../обновления/пограничный-мир/п-угольска/углич/">Углич</a></div></div></div><div class="fac"><div class="fi">Б</div><div class="fb"><div class="fn">Бродяжки</div><div class="fc">отряд · RW–ECHO–NOMADS</div><div class="fl"><a class="btn" href="../../../обновления/пограничный-мир/п-бродяжек/">Досье</a></div></div></div></div></section>
+<section class="win" id="w-e" hidden><div class="wh">Побочные события<button data-x aria-label="Закрыть">×</button></div><div class="wb"><div class="fac"><div class="fi">Я</div><div class="fb"><div class="fn">Я/МЫ Фурри</div><div class="fc">отряд · RW–ECHO–FURRY</div><div class="fl"><a class="btn" href="../../../обновления/пограничный-мир/ваноты/п-нефури/">Досье</a></div></div></div><div class="fac"><div class="fi">Т</div><div class="fb"><div class="fn">Туземцы</div><div class="fc">отряд · RW–ECHO–NATIVES</div><div class="fl"><a class="btn" href="../../../обновления/пограничный-мир/ваноты/п-дикари/">Досье</a></div></div></div></div></section>
+<section class="win" id="w-m" hidden><div class="wh">Карта Материнской Платы<button data-x aria-label="Закрыть">×</button></div><div class="wb"><img src="../../../assets/aab3a070fbac1e2c.webp" alt="Карта" loading="lazy"></div></section>
+<p class="tip">Письма справа — побочные события. Вкладки внизу открывают разделы.</p>
+<nav class="tabs" aria-label="Разделы игры"><button class="on" data-w="o">Обзор</button><button data-w="w">Мир</button><button data-w="f">Ветки</button><button data-w="e">События</button><button data-w="m">Карта</button></nav>
+<script>
+(function(){var tabs=document.querySelectorAll('.tabs button');
+function show(k){document.querySelectorAll('.win').forEach(function(w){w.hidden=w.id!=='w-'+k;});tabs.forEach(function(t){t.classList.toggle('on',t.dataset.w===k);});}
+tabs.forEach(function(t){t.onclick=function(){var w=document.getElementById('w-'+t.dataset.w);if(!w.hidden){w.hidden=true;t.classList.remove('on');}else show(t.dataset.w);};});
+document.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){b.closest('.win').hidden=true;tabs.forEach(function(t){t.classList.remove('on');});};});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('[data-x]').forEach(function(b){b.closest('.win').hidden=true;});});})();
+</script></body></html>

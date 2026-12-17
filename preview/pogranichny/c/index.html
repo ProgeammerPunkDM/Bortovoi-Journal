@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пограничный Мир — макет C: база данных</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#0c1117;--pn:#121a23;--pn2:#17212c;--ln:#24313f;--tx:#cfdbe6;--mt:#7d8fa1;--ac:#3fd0c9;--ac2:#f2b84b;--ok:#4fd18b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Exo 2",Arial,sans-serif}
+a{color:var(--ac);text-decoration:none} a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;height:52px;padding:0 18px;background:#0a0f15;border-bottom:1px solid var(--ln)}
+.logo{font:600 15px "JetBrains Mono",monospace;color:var(--ac);letter-spacing:.08em;white-space:nowrap}
+.logo b{color:var(--ac2)}
+.search{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid var(--ln);border-radius:6px;background:var(--pn);color:var(--mt);font:13px "JetBrains Mono",monospace}
+.search input{flex:1;background:none;border:0;color:var(--tx);font:inherit;outline:none;min-width:0}
+.sitenav{display:flex;gap:2px;margin-left:auto} .sitenav a{color:var(--mt);padding:6px 10px;border-radius:4px;font-size:14px;white-space:nowrap} .sitenav a.cur{color:var(--bg);background:var(--ac)} .sitenav a:hover{color:var(--tx);text-decoration:none;background:var(--pn2)}
+.lay{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 52px)}
+aside{background:var(--pn);border-right:1px solid var(--ln);padding:16px 14px;font-size:14px}
+aside h4{margin:16px 0 6px;font:600 11px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--mt);text-transform:uppercase}
+aside ul{list-style:none;margin:0;padding:0} aside ul ul{padding-left:14px} aside li a{display:block;padding:3px 6px;border-radius:4px;color:var(--tx)} aside li a:hover{background:var(--pn2);text-decoration:none;color:var(--ac)}
+aside .db{font:12px "JetBrains Mono",monospace;color:var(--mt);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;line-height:1.7}
+aside .db i{color:var(--ok);font-style:normal}
+main{padding:22px 28px 60px;min-width:0}
+.crumbs{font:12px "JetBrains Mono",monospace;color:var(--mt);margin-bottom:14px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:10px;overflow:hidden;margin-bottom:22px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block;min-height:240px}
+.hero .info{padding:22px 24px}
+.kicker{font:600 11px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--ac2)}
+h1{margin:4px 0 14px;font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.05}
+.fields{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:14px;margin:0 0 14px}
+.fields dt{color:var(--mt);font:12px "JetBrains Mono",monospace;padding-top:2px} .fields dd{margin:0}
+.st{display:inline-block;padding:1px 8px;border-radius:10px;font:600 11px "JetBrains Mono",monospace;letter-spacing:.04em}
+.st.ok{background:rgba(79,209,139,.12);color:var(--ok);border:1px solid rgba(79,209,139,.35)}
+.st.run{background:rgba(242,184,75,.12);color:var(--ac2);border:1px solid rgba(242,184,75,.35)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--ln);padding:0 14px;background:var(--pn2)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mt);font:600 14px "Exo 2";padding:10px 14px;cursor:pointer}
+.tabs button.on{color:var(--ac);border-color:var(--ac)}
+.pane{padding:18px 22px} .pane[hidden]{display:none}
+.rec{border-left:2px solid var(--ac);padding:2px 0 2px 16px;margin:0 0 18px}
+.rec h3{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:10px}
+.tag{font:600 10px "JetBrains Mono",monospace;color:var(--bg);background:var(--ac);padding:1px 6px;border-radius:3px;letter-spacing:.1em}
+p{margin:0 0 10px;max-width:80ch}
+h2{margin:0;padding:14px 18px;font-size:16px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;align-items:center}
+h2 small{font:12px "JetBrains Mono",monospace;color:var(--mt);text-transform:none;letter-spacing:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--mt);text-transform:uppercase;padding:9px 14px;border-bottom:1px solid var(--ln);background:var(--pn2)}
+td{padding:10px 14px;border-bottom:1px solid var(--ln);vertical-align:top}
+tr{cursor:pointer} tr:hover td{background:rgba(63,208,201,.06)}
+tr.sub td{background:rgba(0,0,0,.15);font-size:13px} tr.sub td:first-child{padding-left:26px}
+.id{font:12px "JetBrains Mono",monospace;color:var(--mt);white-space:nowrap}
+.code{font:11px "JetBrains Mono",monospace;color:var(--mt)}
+.n{text-align:right;font-family:"JetBrains Mono",monospace;color:var(--mt)}
+.map img{width:100%;display:block;border-radius:6px}
+@media (max-width:900px){.lay{grid-template-columns:1fr}aside{display:none}.hero{grid-template-columns:1fr}.search{display:none}main{padding:16px 12px 50px}}
+@media (max-width:640px){.top{height:auto;flex-wrap:wrap;padding:8px 10px;gap:6px}.sitenav{margin:0;flex-wrap:wrap}.sitenav a{padding:4px 7px;font-size:13px}
+ th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){display:none}td,th{padding:9px 10px}}
+</style></head><body>
+<header class="top"><span class="logo">СОДРУЖЕСТВО<b>://</b>АРХИВ</span><label class="search">⌕<input id="q" placeholder="поиск по записям…" aria-label="Поиск по записям"></label>
+<nav class="sitenav" aria-label="Разделы сайта"><a href="../../../">Главная</a><a class="cur" href="../../../текущие-игры/">Текущие игры</a><a href="../../../законченные-истории/">Законченные истории</a><a href="../../../морские-байки/">Морские байки</a></nav></header>
+<div class="lay"><aside>
+<div class="db">БД: <b>pogranichye.rw</b><br>узел: Материнская Плата<br>статус: <i>● на связи</i></div>
+<h4>Сведения о мире</h4><ul><li><a href="#world">▸ Архотек</a></li><li><a href="#world">▸ Механоиды</a></li><li><a href="#world">▸ Фракции</a></li></ul>
+<h4>Основные ветки</h4><ul><li><a href="../../../обновления/пограничный-мир/п-омежек/">▾ Омежки</a><ul><li><a href="../../../обновления/пограничный-мир/п-омежек/колодец-данных/">· Колодец данных</a></li><li><a href="../../../обновления/пограничный-мир/п-омежек/колодец-данных/серая-слизь/">· Серая слизь</a></li><li><a href="../../../обновления/пограничный-мир/п-омежек/колодец-данных/бцмг/">· БЦМГ</a></li></ul></li><li><a href="../../../обновления/пограничный-мир/п-угольска/">▾ Шерифы Угольска</a><ul><li><a href="../../../обновления/пограничный-мир/п-угольска/углич/">· Углич</a></li></ul></li><li><a href="../../../обновления/пограничный-мир/п-бродяжек/">▾ Бродяжки</a></li></ul>
+<h4>Побочные события</h4><ul><li><a href="../../../обновления/пограничный-мир/ваноты/п-нефури/">▾ Я/МЫ Фурри</a></li><li><a href="../../../обновления/пограничный-мир/ваноты/п-дикари/">▾ Туземцы</a></li></ul>
+</aside>
+<main>
+<div class="crumbs">архив / кампании / <b style="color:var(--tx)">пограничный_мир</b></div>
+<section class="card hero"><img src="../../../assets/e15f27419be042d7.webp" alt="Пограничный мир">
+<div class="info"><div class="kicker">ОБЪЕКТ · RW-0001</div><h1>Пограничный Мир</h1>
+<dl class="fields"><dt>система</dt><dd>Daggerheart</dd><dt>мастера</dt><dd>ARTEMIO LAO и Несквик с пивом</dd><dt>статус</dt><dd><span class="st run">идёт</span></dd><dt>записей</dt><dd>9</dd></dl>
+<p>Вы находитесь на отдалённой планете, на периферии цивилизационного ареала. Этот мир, известный как Пограничье, представляет собой уникальное сочетание технологических достижений и архаичных обычаев, где выживание определяется случайными факторами и принятием сложных решений.</p></div></section>
+<section class="card" id="world"><div class="tabs" role="tablist"><button class="on" data-p="p1">Сведения о мире</button><button data-p="p2">Карта</button></div>
+<div class="pane" id="p1"><article class="rec"><h3><span class="tag">ЗАПИСЬ</span>Архотек</h3><p>Однако Пограничье — это лишь видимая грань более глубокого и многослойного феномена. На метафизическом уровне существует Архотек — Материнская Плата, разумная сеть взаимосвязанных узлов, протоколов и сущностей. В прошлом Архотек управлял планетарными системами, технологическими комплексами и судьбами человечества. Для большинства обитателей Пограничья Архотек остаётся мифическим артефактом, а для некоторых — воплощением божественного начала.</p><p>В этом мире наблюдается синкретизм технологий и магических практик. Псионика, кибернетические импланты, хакинг и древние механизмы сосуществуют с мистическими ритуалами и заклинаниями. Любое явление, не поддающееся рациональному объяснению, воспринимается как проявление магии до тех пор, пока не теряет своей загадочности в результате научного анализа.</p></article><article class="rec"><h3><span class="tag">ЗАПИСЬ</span>Механоиды</h3><p>Механоиды представляют собой не просто автономные робототехнические системы, а сложные интегральные элементы Архотека, выполняющие закодированные инструкции, восходящие к его изначальной конфигурации. Обелиски, узлы и артефакты являются остатками Архотека и обладают разнообразными функциями: от усиления псионических способностей до управления механоидами или искажения ментальных процессов.</p></article><article class="rec"><h3><span class="tag">ЗАПИСЬ</span>Фракции</h3><p>На Пограничье различные группы, такие как экспедиции, рейдеры, культы и колонии, ведут борьбу за выживание, власть и ресурсы, не осознавая своей роли в более масштабной игре. Вместо традиционных рас здесь существуют ксенотипы — генетически модифицированные или мутировавшие формы человечества, адаптировавшиеся к экстремальным условиям Пограничья.</p><p>Этот мир, где технологии и магия переплетаются в причудливом танце, является ареной для противостояния древних сил и новых форм жизни, стремящихся к доминированию в этом хаотичном и многослойном пространстве.</p></article></div><div class="pane map" id="p2" hidden><img src="../../../assets/aab3a070fbac1e2c.webp" alt="Карта Материнской Платы" loading="lazy"></div></section>
+<section class="card"><h2>Основные ветки <small>3 досье</small></h2><table><thead><tr><th>ID</th><th>Запись</th><th>Тип</th><th>Доступ</th><th class="n">Файлы</th></tr></thead><tbody><tr class="grp" onclick="location.href='../../../обновления/пограничный-мир/п-омежек/'"><td class="id">MB-001</td><td><a href="../../../обновления/пограничный-мир/п-омежек/">Омежки</a><div class="code">RW–ECHO–OMEGA</div></td><td>досье</td><td><span class="st ok">доступ открыт</span></td><td class="n">4</td></tr><tr class="sub" onclick="location.href='../../../обновления/пограничный-мир/п-омежек/колодец-данных/'"><td class="id">MB-001.1</td><td><a href="../../../обновления/пограничный-мир/п-омежек/колодец-данных/">↳ Колодец данных</a><div class="code">sobKolodecDannix</div></td><td>отчёт</td><td><span class="st ok">доступ открыт</span></td><td class="n">1</td></tr><tr class="sub" onclick="location.href='../../../обновления/пограничный-мир/п-омежек/колодец-данных/серая-слизь/'"><td class="id">MB-001.2</td><td><a href="../../../обновления/пограничный-мир/п-омежек/колодец-данных/серая-слизь/">↳ Серая слизь</a><div class="code">sobSerayaPelena</div></td><td>отчёт</td><td><span class="st ok">доступ открыт</span></td><td class="n">1</td></tr><tr class="sub" onclick="location.href='../../../обновления/пограничный-мир/п-омежек/колодец-данных/бцмг/'"><td class="id">MB-001.3</td><td><a href="../../../обновления/пограничный-мир/п-омежек/колодец-данных/бцмг/">↳ БЦМГ</a><div class="code">sobBCMG</div></td><td>отчёт</td><td><span class="st ok">доступ открыт</span></td><td class="n">1</td></tr><tr class="grp" onclick="location.href='../../../обновления/пограничный-мир/п-угольска/'"><td class="id">MB-002</td><td><a href="../../../обновления/пограничный-мир/п-угольска/">Шерифы Угольска</a><div class="code">RW–ECHO–UGOLSK</div></td><td>досье</td><td><span class="st ok">доступ открыт</span></td><td class="n">2</td></tr><tr class="sub" onclick="location.href='../../../обновления/пограничный-мир/п-угольска/углич/'"><td class="id">MB-002.1</td><td><a href="../../../обновления/пограничный-мир/п-угольска/углич/">↳ Углич</a><div class="code">uglich</div></td><td>отчёт</td><td><span class="st ok">доступ открыт</span></td><td class="n">1</td></tr><tr class="grp" onclick="location.href='../../../обновления/пограничный-мир/п-бродяжек/'"><td class="id">MB-003</td><td><a href="../../../обновления/пограничный-мир/п-бродяжек/">Бродяжки</a><div class="code">RW–ECHO–NOMADS</div></td><td>досье</td><td><span class="st ok">доступ открыт</span></td><td class="n">1</td></tr></tbody></table></section>
+<section class="card"><h2>Побочные события <small>2 досье</small></h2><table><thead><tr><th>ID</th><th>Запись</th><th>Тип</th><th>Доступ</th><th class="n">Файлы</th></tr></thead><tbody><tr class="grp" onclick="location.href='../../../обновления/пограничный-мир/ваноты/п-нефури/'"><td class="id">SE-001</td><td><a href="../../../обновления/пограничный-мир/ваноты/п-нефури/">Я/МЫ Фурри</a><div class="code">RW–ECHO–FURRY</div></td><td>досье</td><td><span class="st ok">доступ открыт</span></td><td class="n">1</td></tr><tr class="grp" onclick="location.href='../../../обновления/пограничный-мир/ваноты/п-дикари/'"><td class="id">SE-002</td><td><a href="../../../обновления/пограничный-мир/ваноты/п-дикари/">Туземцы</a><div class="code">RW–ECHO–NATIVES</div></td><td>досье</td><td><span class="st ok">доступ открыт</span></td><td class="n">1</td></tr></tbody></table></section>
+</main></div>
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});['p1','p2'].forEach(function(p){document.getElementById(p).hidden=p!==b.dataset.p;});};});
+document.getElementById('q').addEventListener('input',function(){var q=this.value.toLowerCase();document.querySelectorAll('tbody tr').forEach(function(r){r.style.display=!q||r.textContent.toLowerCase().indexOf(q)>-1?'':'none';});document.querySelectorAll('.rec').forEach(function(r){r.style.display=!q||r.textContent.toLowerCase().indexOf(q)>-1?'':'none';});});
+</script></body></html>
