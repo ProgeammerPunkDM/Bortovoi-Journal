@@ -6,6 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&family=Droid+Sans&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;700&display=swap" rel="stylesheet">
 <title>Бортовой журнал</title>
 <style>:root{color-scheme:light}</style>
 <style>
@@ -79,6 +80,8 @@ img[data-rot]{transition:opacity .22s ease}
 .block{padding:56px 0 8px}
 /* --- мастера --- */
 .chips{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-size:17px}
+.chip,.tag,.badge .nm,.mx,.arrows button{font-family:Comfortaa,"Trebuchet MS",Arial,sans-serif!important}
+.games .t .br{font-size:.8em;color:#2a5a75;white-space:nowrap}
 .chip{border:0;background:none;padding:6px 8px;border-radius:4px;cursor:pointer;font-size:17px;line-height:1.2;display:inline-flex;gap:4px;align-items:center;min-height:36px}
 .chip:hover{background:#eef5f8}
 .chip[aria-expanded="true"]{background:#b7ddfb;color:#08263a}
@@ -372,13 +375,15 @@ function sparkle(host){
     if (cur === i) { panel.classList.remove('open'); cur = null; return; }
     cur = i; b.setAttribute('aria-expanded', 'true');
     var m = D.masters[i], gs = sortGames(m.games), cnt = {};
+    var BRANCH = {'Хроники Маями': {'Чайка': 'ветка оборотней', 'ARTEMIO LAO': 'ветка вампиров'}};
     gs.forEach(function(g){ cnt[stLabel(g)] = (cnt[stLabel(g)] || 0) + 1; });
     var counts = Object.keys(cnt).map(function(k){ return cnt[k] + ' ' + k; }).join(' · ');
     panel.innerHTML = '<div class="card dark"><div class="mhead">' + avatar(m, 'ava') +
       '<div><h3>' + esc(m.emoji) + ' ' + esc(m.name) + roleBadge(m) + (m.former ? ' <small style="font-size:15px;color:#777">(бывший мастер)</small>' : '') + '</h3>' +
       '<div class="counts">' + gs.length + ' ' + plural(gs.length, 'игра', 'игры', 'игр') + ': ' + counts + '</div></div></div>' +
       '<ul class="games">' + gs.map(function(g){
-        return '<li><div class="t">' + gameTitle(g) + ' ' + stPill(g) + '</div>' +
+        var br = (BRANCH[g.title] || {})[m.name];
+        return '<li><div class="t">' + gameTitle(g) + (br ? ' <span class="br">(' + esc(br) + ')</span>' : '') + ' ' + stPill(g) + '</div>' +
           (g.blurb ? '<div class="b">(' + esc(g.blurb) + ')</div>' : '') +
           (g.systems.length ? '<div class="m">Система: ' + g.systems.map(sysName).join(', ') + '</div>' : '') + '</li>';
       }).join('') + '</ul></div>';
@@ -452,5 +457,6 @@ function sparkle(host){
   });
 })();
 </script>
+<script src="assets/nav-contrast.js" defer></script>
 </body>
 </html>

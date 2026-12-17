@@ -130,3 +130,6 @@
     backdrop.addEventListener('click', function(){ setOpen(false); });
   }
 })();
+/* меню темнеет над светлым фоном */
+(function(){ var me = document.currentScript || [].slice.call(document.scripts).filter(function(s){ return /assets\/site\.js/.test(s.src); })[0];
+  if (!me) return; var s = document.createElement('script'); s.src = me.src.replace(/site\.js(\?.*)?$/, 'nav-contrast.js'); document.head.appendChild(s); })();
