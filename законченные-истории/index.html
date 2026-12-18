@@ -57,8 +57,11 @@ a{color:inherit}
 /* список игр яруса */
 .panel{margin-top:calc(var(--h) + 52px);padding:18px 20px 22px;border-radius:14px;transition:background .35s,box-shadow .35s}
 @media (max-width:860px){.panel{margin-top:14px}}
-.panel[data-k="camp"]{background:linear-gradient(180deg,#8aa3dc 0%,#6c88c8 100%);box-shadow:0 8px 28px rgba(5,10,30,.35)}
-.panel[data-k="shots"]{background:linear-gradient(180deg,#4f69a8 0%,#3d5592 100%);box-shadow:0 8px 28px rgba(5,10,30,.3)}
+.panel[data-k="camp"]{background:linear-gradient(180deg,#8aa3dc 0%,#6c88c8 100%)}
+.panel[data-k="shots"]{background:linear-gradient(180deg,#5a74b3 0%,#3f5794 100%)}
+.panel[data-k="iceberg"]{background:linear-gradient(180deg,#37488a 0%,#26346c 100%)}
+.panel[data-k="bottom"]{background:linear-gradient(180deg,#1c2552 0%,#0d1330 100%)}
+.panel{box-shadow:none!important}
 .panel[data-k="camp"] .n,.panel[data-k="camp"] .about{color:#f4f7ff}
 .panel[data-k="camp"] h2{color:#fff;text-shadow:0 1px 3px rgba(10,20,60,.35)}
 .panel .hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
