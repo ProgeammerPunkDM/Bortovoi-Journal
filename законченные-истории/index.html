@@ -76,11 +76,6 @@ a.t:hover,a.t:focus-visible{background:#324481}
 .card .d{margin:0;padding:10px 14px 12px;text-align:center;font-size:15px;line-height:1.5}
 .card .d.none{color:#8a9aa3;font-style:italic}
 /* поиск и листание по 8 */
-.srch{display:flex;align-items:center;gap:8px;margin:0 0 16px;padding:0 14px;height:44px;border-radius:22px;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.18)}
-.srch svg{flex:0 0 20px;height:20px;fill:none;stroke:#243162;stroke-width:2.4;stroke-linecap:round}
-.srch input{flex:1;border:0;background:none;outline:none;font:400 17px Oswald,Arial,sans-serif;color:#1a2147;min-width:0;-webkit-appearance:none;appearance:none}
-.srch input::placeholder{color:#7a84a8}
-.srch:focus-within{box-shadow:0 0 0 3px rgba(255,255,255,.55),0 2px 10px rgba(0,0,0,.18)}
 .panel[data-k="search"]{background:linear-gradient(180deg,#6f87c4 0%,#4f69a8 100%);box-shadow:0 8px 28px rgba(5,10,30,.35)}
 .panel[data-k="search"] h2{color:#fff}.panel[data-k="search"] .n,.panel[data-k="search"] .about{color:#eef2ff}
 .card .tg{display:inline-block;margin:0 6px 0 0;padding:0 8px;border-radius:10px;background:#e3e8f7;color:#243162;font-size:12px;line-height:20px;vertical-align:1px}
@@ -201,7 +196,6 @@ a.t:hover,a.t:focus-visible{background:#324481}
     <section class="panel" aria-live="polite">
       <div class="hd"><h2 id="ptitle"></h2><span class="n" id="pcount"></span></div>
       <p class="about" id="pabout"></p>
-      <label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="psearch" placeholder="Найти игру по названию…" autocomplete="off" aria-label="Поиск игры"></label>
       <div class="grid" id="pgrid"></div>
       <div class="pager" id="ppager" hidden><button type="button" class="pv" aria-label="Предыдущие">‹</button><span class="dots"></span><button type="button" class="nx" aria-label="Следующие">›</button></div>
     </section>
@@ -227,7 +221,7 @@ const norm = t => String(t || '').toLowerCase().replace(/ё/g, 'е');
 const latin = t => /^[A-Za-z]/.test(t) ? 0 : 1;
 const byTitle = (a, b) => latin(a.title) - latin(b.title) || a.title.localeCompare(b.title, 'ru', {sensitivity: 'base'});
 const grid = document.getElementById('pgrid'), pager = document.getElementById('ppager'), dots = pager.querySelector('.dots'),
-      prevB = pager.querySelector('.pv'), nextB = pager.querySelector('.nx'), q = document.getElementById('psearch');
+      prevB = pager.querySelector('.pv'), nextB = pager.querySelector('.nx');
 let cur = [], page = 0, curK = 'camp', inSearch = false;
 function card(c, i){
   const u = href(c.href), ext = u && /^https?:/.test(u);
@@ -252,7 +246,7 @@ function render(dir){
 }
 function go(p){ if (p === page) return; const d = p > page ? 1 : -1; page = p; render(d); const pn = document.querySelector('.panel'); if (pn.getBoundingClientRect().top < 0) pn.scrollIntoView({behavior: 'smooth', block: 'start'}); }
 function show(k){
-  curK = k; inSearch = false; if (q.value) q.value = '';
+  curK = k; inSearch = false;
   document.querySelectorAll('.layer').forEach(g => { const on = g.dataset.k === k; g.classList.toggle('on', on); g.setAttribute('aria-pressed', on); });
   cur = D[k].map(c => Object.assign({k}, c)).sort(byTitle); page = 0;
   document.querySelector('.panel').dataset.k = k;
@@ -261,21 +255,6 @@ function show(k){
   document.getElementById('pabout').textContent = L[k].a;
   render(0);
 }
-function search(){
-  const v = norm(q.value.trim());
-  if (!v) { show(curK); return; }
-  inSearch = true;
-  document.querySelectorAll('.layer').forEach(g => { g.classList.remove('on'); g.setAttribute('aria-pressed', false); });
-  cur = Object.keys(D).flatMap(k => D[k].map(c => Object.assign({k}, c))).filter(c => norm(c.title).includes(v) || norm(c.desc).includes(v)).sort(byTitle);
-  page = 0;
-  document.querySelector('.panel').dataset.k = 'search';
-  document.getElementById('ptitle').textContent = 'Поиск';
-  document.getElementById('pcount').textContent = 'найдено ' + cur.length;
-  document.getElementById('pabout').textContent = 'По всем ярусам айсберга.';
-  render(0);
-}
-q.addEventListener('input', search);
-q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; show(curK); } });
 prevB.addEventListener('click', () => go(page - 1));
 nextB.addEventListener('click', () => go(page + 1));
 dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go([...dots.children].indexOf(b)); });

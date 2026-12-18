@@ -54,7 +54,7 @@
     function set(k){ i = (k + n) % n; imgs.forEach(function(im, j){ im.classList.toggle('on', j === i); }); db.forEach(function(b, j){ b.classList.toggle('on', j === i); });
       cnt.textContent = 'ХРОНИКА · ' + ('0' + (i + 1)).slice(-2) + '/' + ('0' + n).slice(-2);
       if (!still) { fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go'); } }
-    function plan(){ clearTimeout(t); if (vis && !still) t = setTimeout(function(){ set(i + 1); plan(); }, 3200); }
+    function plan(){ clearTimeout(t); if (vis && !still) t = setTimeout(function(){ set(i + 1); plan(); }, 2200); }
     fr.addEventListener('click', function(){ set(i + 1); plan(); });
     r.querySelector('.pv').addEventListener('click', function(){ set(i - 1); plan(); });
     r.querySelector('.nx').addEventListener('click', function(){ set(i + 1); plan(); });
@@ -105,6 +105,8 @@
           pf.dataset.dx = ((x - 50) * 6 + (Math.random() * 100 - 50)) | 0; pf.dataset.dy = (q < 7 ? -1 : 1) * (40 + Math.random() * 60) | 0; w.appendChild(pf); }
       });
     });
+    // светлый текст на белом облаке не читается — делаем его чёрным (цветные имена не трогаем)
+    [].slice.call(sec.querySelectorAll('.bj-fate .body, .bj-fate .body *')).forEach(function(e){ var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(getComputedStyle(e).color); if (m && +m[1] > 200 && +m[2] > 200 && +m[3] > 200) e.style.setProperty('color', '#111', 'important'); });
     var all = [].slice.call(sec.querySelectorAll('.bj-fate'));
     function open(w){ w.classList.add('in'); [].slice.call(w.querySelectorAll('.puff')).forEach(function(pf){ pf.style.transform = 'translate(' + pf.dataset.dx + 'px,' + pf.dataset.dy + 'px) scale(1.6)'; }); }
     if (still || !('IntersectionObserver' in window)) { all.forEach(open); return; }

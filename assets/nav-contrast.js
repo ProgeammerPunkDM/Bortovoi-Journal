@@ -74,3 +74,7 @@
   document.addEventListener('click', function(){ setTimeout(schedule, 60); setTimeout(schedule, 500); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule); else schedule();
 })();
+/* поиск игр в меню */
+(function(){ if (window.__bjSearchLoad) return; window.__bjSearchLoad = true;
+  var me = [].slice.call(document.scripts).filter(function(s){ return /assets\/nav-contrast\.js/.test(s.src); })[0];
+  if (!me) return; var s = document.createElement('script'); s.src = me.src.replace(/nav-contrast\.js(\?.*)?$/, 'search.js'); document.head.appendChild(s); })();
