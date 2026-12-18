@@ -215,6 +215,10 @@ function show(k){
     const d = k === 'bottom' ? '' : `<p class="d${c.desc ? '' : ' none'}">${esc(c.desc || 'Описания нет')}</p>`;   // на дне — без описания
     return `<div class="card" style="animation-delay:${i * 35}ms">${t}${d}</div>`;
   }).join('');
+  // страховка: если браузер пропустил или заморозил анимацию, карточки всё равно становятся видимыми
+  const grid = document.getElementById('pgrid'), cards = grid.querySelectorAll('.card');
+  clearTimeout(show.t); show.t = setTimeout(() => cards.forEach(c => { c.style.animation = 'none'; c.style.opacity = '1'; c.style.transform = 'none'; }), cards.length * 35 + 500);
+  cards.forEach(c => c.addEventListener('animationend', () => { c.style.animation = 'none'; }, {once: true}));
 }
 document.querySelectorAll('.layer').forEach(g => {
   g.addEventListener('click', () => { show(g.dataset.k); if (innerWidth <= 860) document.querySelector('.panel').scrollIntoView({behavior: 'smooth', block: 'start'}); });
