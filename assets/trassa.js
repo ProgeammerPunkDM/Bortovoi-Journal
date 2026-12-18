@@ -54,7 +54,7 @@
     function set(k){ i = (k + n) % n; imgs.forEach(function(im, j){ im.classList.toggle('on', j === i); }); db.forEach(function(b, j){ b.classList.toggle('on', j === i); });
       cnt.textContent = 'ХРОНИКА · ' + ('0' + (i + 1)).slice(-2) + '/' + ('0' + n).slice(-2);
       if (!still) { fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go'); } }
-    function plan(){ clearTimeout(t); if (vis && !still) t = setTimeout(function(){ set(i + 1); plan(); }, 2200); }
+    function plan(){ clearTimeout(t); if (vis && !still) t = setTimeout(function(){ set(i + 1); plan(); }, 1300); }
     fr.addEventListener('click', function(){ set(i + 1); plan(); });
     r.querySelector('.pv').addEventListener('click', function(){ set(i - 1); plan(); });
     r.querySelector('.nx').addEventListener('click', function(){ set(i + 1); plan(); });
