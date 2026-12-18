@@ -75,6 +75,26 @@ a.t:hover,a.t:focus-visible{background:#324481}
 .layer .lbl{font-size:21px;font-weight:700}
 .card .d{margin:0;padding:10px 14px 12px;text-align:center;font-size:15px;line-height:1.5}
 .card .d.none{color:#8a9aa3;font-style:italic}
+/* поиск и листание по 8 */
+.srch{display:flex;align-items:center;gap:8px;margin:0 0 16px;padding:0 14px;height:44px;border-radius:22px;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.srch svg{flex:0 0 20px;height:20px;fill:none;stroke:#243162;stroke-width:2.4;stroke-linecap:round}
+.srch input{flex:1;border:0;background:none;outline:none;font:400 17px Oswald,Arial,sans-serif;color:#1a2147;min-width:0;-webkit-appearance:none;appearance:none}
+.srch input::placeholder{color:#7a84a8}
+.srch:focus-within{box-shadow:0 0 0 3px rgba(255,255,255,.55),0 2px 10px rgba(0,0,0,.18)}
+.panel[data-k="search"]{background:linear-gradient(180deg,#6f87c4 0%,#4f69a8 100%);box-shadow:0 8px 28px rgba(5,10,30,.35)}
+.panel[data-k="search"] h2{color:#fff}.panel[data-k="search"] .n,.panel[data-k="search"] .about{color:#eef2ff}
+.card .tg{display:inline-block;margin:0 6px 0 0;padding:0 8px;border-radius:10px;background:#e3e8f7;color:#243162;font-size:12px;line-height:20px;vertical-align:1px}
+.nores{grid-column:1/-1;margin:6px 0 4px;text-align:center;color:#eef2ff;font-size:17px}
+.grid.goR .card{animation-name:slideR}.grid.goL .card{animation-name:slideL}
+@keyframes slideR{from{opacity:0;transform:translateX(36px)}}
+@keyframes slideL{from{opacity:0;transform:translateX(-36px)}}
+.pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+.pager[hidden]{display:none}
+.pager .pv,.pager .nx{width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#243162;font:400 28px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:0 0 4px}
+.pager .pv:disabled,.pager .nx:disabled{opacity:.35;cursor:default}
+.pager .dots{display:flex;gap:8px}
+.pager .dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}
+.pager .dots button.on{background:#fff;transform:scale(1.3)}
 .note{margin:26px auto 0;max-width:1180px;padding:0 20px 40px;color:#9da7c4;font-size:13px;text-align:center}
 /* полоса прокрутки как на остальных страницах — иначе ширина окна разная и меню сдвигается */
 ::-webkit-scrollbar{height:16px;overflow:visible;width:16px}
@@ -181,7 +201,9 @@ a.t:hover,a.t:focus-visible{background:#324481}
     <section class="panel" aria-live="polite">
       <div class="hd"><h2 id="ptitle"></h2><span class="n" id="pcount"></span></div>
       <p class="about" id="pabout"></p>
+      <label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="psearch" placeholder="Найти игру по названию…" autocomplete="off" aria-label="Поиск игры"></label>
       <div class="grid" id="pgrid"></div>
+      <div class="pager" id="ppager" hidden><button type="button" class="pv" aria-label="Предыдущие">‹</button><span class="dots"></span><button type="button" class="nx" aria-label="Следующие">›</button></div>
     </section>
   </div>
 </main>
@@ -200,26 +222,68 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const plural = (n, a, b, c) => { const t = n % 10, h = n % 100; return t === 1 && h !== 11 ? a : (t >= 2 && t <= 4 && (h < 10 || h >= 20) ? b : c); };
 document.querySelectorAll('[data-c]').forEach(t => { const n = D[t.dataset.c].length; t.textContent = n + ' ' + plural(n, 'игра', 'игры', 'игр'); });
 function href(h){ return !h ? null : (/^[a-z]+:/.test(h) ? h : R + h); }
+const PER = 8;
+const norm = t => String(t || '').toLowerCase().replace(/ё/g, 'е');
+const latin = t => /^[A-Za-z]/.test(t) ? 0 : 1;
+const byTitle = (a, b) => latin(a.title) - latin(b.title) || a.title.localeCompare(b.title, 'ru', {sensitivity: 'base'});
+const grid = document.getElementById('pgrid'), pager = document.getElementById('ppager'), dots = pager.querySelector('.dots'),
+      prevB = pager.querySelector('.pv'), nextB = pager.querySelector('.nx'), q = document.getElementById('psearch');
+let cur = [], page = 0, curK = 'camp', inSearch = false;
+function card(c, i){
+  const u = href(c.href), ext = u && /^https?:/.test(u);
+  const t = u ? `<a class="t" href="${esc(u)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(c.title)}</a>` : `<span class="t">${esc(c.title)}</span>`;
+  const tag = inSearch ? `<span class="tg">${esc(L[c.k].t)}</span>` : '';
+  const d = c.k === 'bottom' ? (tag ? `<p class="d">${tag}</p>` : '') : `<p class="d${c.desc ? '' : ' none'}">${tag}${esc(c.desc || 'Описания нет')}</p>`;
+  return `<div class="card" style="animation-delay:${i * 35}ms">${t}${d}</div>`;
+}
+function render(dir){
+  const pages = Math.max(1, Math.ceil(cur.length / PER)); page = Math.min(Math.max(page, 0), pages - 1);
+  const part = cur.slice(page * PER, page * PER + PER);
+  grid.className = 'grid' + (dir ? ' go' + (dir > 0 ? 'R' : 'L') : '');
+  grid.innerHTML = part.length ? part.map(card).join('') : '<p class="nores">Ничего не нашлось. Попробуйте другое слово.</p>';
+  const cards = grid.querySelectorAll('.card');
+  // страховка: если браузер пропустил или заморозил анимацию, карточки всё равно становятся видимыми
+  clearTimeout(render.t); render.t = setTimeout(() => { grid.className = 'grid'; cards.forEach(c => { c.style.animation = 'none'; c.style.opacity = '1'; c.style.transform = 'none'; }); }, cards.length * 35 + 500);
+  cards.forEach(c => c.addEventListener('animationend', () => { c.style.animation = 'none'; }, {once: true}));
+  pager.hidden = pages < 2;
+  prevB.disabled = page === 0; nextB.disabled = page === pages - 1;
+  dots.innerHTML = Array.from({length: pages}, (_, i) => `<button type="button" class="${i === page ? 'on' : ''}" aria-label="Страница ${i + 1}"${i === page ? ' aria-current="true"' : ''}></button>`).join('');
+  dots.querySelector('.on') && (dots.dataset.n = (page + 1) + ' / ' + pages);
+}
+function go(p){ if (p === page) return; const d = p > page ? 1 : -1; page = p; render(d); const pn = document.querySelector('.panel'); if (pn.getBoundingClientRect().top < 0) pn.scrollIntoView({behavior: 'smooth', block: 'start'}); }
 function show(k){
+  curK = k; inSearch = false; if (q.value) q.value = '';
   document.querySelectorAll('.layer').forEach(g => { const on = g.dataset.k === k; g.classList.toggle('on', on); g.setAttribute('aria-pressed', on); });
-  // по алфавиту, ники латиницей — впереди
-  const lat = t => /^[A-Za-z]/.test(t) ? 0 : 1;
-  const list = D[k].slice().sort((a, b) => lat(a.title) - lat(b.title) || a.title.localeCompare(b.title, 'ru', {sensitivity: 'base'}));
+  cur = D[k].map(c => Object.assign({k}, c)).sort(byTitle); page = 0;
   document.querySelector('.panel').dataset.k = k;
   document.getElementById('ptitle').textContent = L[k].t;
-  document.getElementById('pcount').textContent = list.length + ' ' + plural(list.length, 'игра', 'игры', 'игр');
+  document.getElementById('pcount').textContent = cur.length + ' ' + plural(cur.length, 'игра', 'игры', 'игр');
   document.getElementById('pabout').textContent = L[k].a;
-  document.getElementById('pgrid').innerHTML = list.map((c, i) => {
-    const u = href(c.href), ext = u && /^https?:/.test(u);
-    const t = u ? `<a class="t" href="${esc(u)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(c.title)}</a>` : `<span class="t">${esc(c.title)}</span>`;
-    const d = k === 'bottom' ? '' : `<p class="d${c.desc ? '' : ' none'}">${esc(c.desc || 'Описания нет')}</p>`;   // на дне — без описания
-    return `<div class="card" style="animation-delay:${i * 35}ms">${t}${d}</div>`;
-  }).join('');
-  // страховка: если браузер пропустил или заморозил анимацию, карточки всё равно становятся видимыми
-  const grid = document.getElementById('pgrid'), cards = grid.querySelectorAll('.card');
-  clearTimeout(show.t); show.t = setTimeout(() => cards.forEach(c => { c.style.animation = 'none'; c.style.opacity = '1'; c.style.transform = 'none'; }), cards.length * 35 + 500);
-  cards.forEach(c => c.addEventListener('animationend', () => { c.style.animation = 'none'; }, {once: true}));
+  render(0);
 }
+function search(){
+  const v = norm(q.value.trim());
+  if (!v) { show(curK); return; }
+  inSearch = true;
+  document.querySelectorAll('.layer').forEach(g => { g.classList.remove('on'); g.setAttribute('aria-pressed', false); });
+  cur = Object.keys(D).flatMap(k => D[k].map(c => Object.assign({k}, c))).filter(c => norm(c.title).includes(v) || norm(c.desc).includes(v)).sort(byTitle);
+  page = 0;
+  document.querySelector('.panel').dataset.k = 'search';
+  document.getElementById('ptitle').textContent = 'Поиск';
+  document.getElementById('pcount').textContent = 'найдено ' + cur.length;
+  document.getElementById('pabout').textContent = 'По всем ярусам айсберга.';
+  render(0);
+}
+q.addEventListener('input', search);
+q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; show(curK); } });
+prevB.addEventListener('click', () => go(page - 1));
+nextB.addEventListener('click', () => go(page + 1));
+dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go([...dots.children].indexOf(b)); });
+// свайп пальцем
+let sx = null, sy = 0;
+grid.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive: true});
+grid.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) { const p = page + (dx < 0 ? 1 : -1); if (p >= 0 && p < Math.ceil(cur.length / PER)) go(p); } }, {passive: true});
 document.querySelectorAll('.layer').forEach(g => {
   g.addEventListener('click', () => { show(g.dataset.k); if (innerWidth <= 860) document.querySelector('.panel').scrollIntoView({behavior: 'smooth', block: 'start'}); });
   g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.dispatchEvent(new Event('click')); } });
