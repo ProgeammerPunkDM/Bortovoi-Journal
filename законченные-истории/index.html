@@ -42,11 +42,11 @@ a{color:inherit}
 .layer{cursor:pointer;outline:none}
 .layer .fill{transition:filter .25s, opacity .25s}
 .layer:hover .fill,.layer:focus-visible .fill{filter:brightness(1.12)}
-.layer.on .fill{filter:brightness(1.18) drop-shadow(0 0 10px rgba(255,255,255,.55))}
+.layer.on .fill{filter:brightness(1.18)}
 .layer .lbl{font:400 24px Oswald,Arial,sans-serif;text-anchor:middle;pointer-events:none;letter-spacing:.02em}
 .layer .cnt{font:300 16px Oswald,Arial,sans-serif;text-anchor:middle;pointer-events:none}
 .layer .ring{fill:none;stroke:#fff;stroke-width:3;opacity:0;transition:opacity .25s}
-.layer.on .ring{opacity:.9}
+.layer .ring,.layer.on .ring{display:none!important}
 .surface path{animation:drift 18s linear infinite}
 .surface path+path{animation-duration:28s;animation-direction:reverse}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-600px)}}
