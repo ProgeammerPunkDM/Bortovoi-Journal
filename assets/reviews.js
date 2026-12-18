@@ -55,7 +55,7 @@
   box.classList.add('bjr');
   box.innerHTML =
     '<div class="in">' +
-    '<h2>Отзывы</h2><p class="lead">Дай нам знать, что ты прочитал и это не оставило тебя равнодушным. Входить никуда не нужно.</p>' +
+    '<h2>Отзывы</h2>' +
     '<form novalidate>' +
     '<div><label>Вы участник штурвала?</label><div class="seg">' +
     '<label><input type="radio" name="member" value="Да" required> Да</label>' +
