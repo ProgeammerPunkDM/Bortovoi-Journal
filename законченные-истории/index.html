@@ -47,9 +47,9 @@ a{color:inherit}
 .layer .cnt{font:300 16px Oswald,Arial,sans-serif;text-anchor:middle;pointer-events:none}
 .layer .ring{fill:none;stroke:#fff;stroke-width:3;opacity:0;transition:opacity .25s}
 .layer.on .ring{opacity:.9}
-.surface path{animation:drift 9s linear infinite}
-.surface path+path{animation-duration:14s;animation-direction:reverse}
-@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-300px)}}
+.surface path{animation:drift 18s linear infinite}
+.surface path+path{animation-duration:28s;animation-direction:reverse}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-600px)}}
 .bub{fill:rgba(255,255,255,.35);animation:rise 7s linear infinite}
 @keyframes rise{from{transform:translateY(0);opacity:0}10%{opacity:1}to{transform:translateY(-520px);opacity:0}}
 .hint{text-align:center;font-size:14px;color:#d6dcf3;margin:4px 0 0}
@@ -181,8 +181,8 @@ a.t:hover,a.t:focus-visible{background:#324481}
 
         <!-- поверхность воды -->
         <g class="surface" pointer-events="none" opacity=".75">
-          <path d="M-300 190 Q-262 180 -225 190 T-150 190 T-75 190 T0 190 T75 190 T150 190 T225 190 T300 190 T375 190 T450 190 T525 190 T600 190 T675 190 T750 190 T825 190 T900 190" fill="none" stroke="#fff" stroke-width="3"/>
-          <path d="M-300 197 Q-250 190 -200 197 T-100 197 T0 197 T100 197 T200 197 T300 197 T400 197 T500 197 T600 197 T700 197 T800 197 T900 197" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+          <path d="M-3000 190 Q-2962.5 180 -2925 190 T-2850 190 T-2775 190 T-2700 190 T-2625 190 T-2550 190 T-2475 190 T-2400 190 T-2325 190 T-2250 190 T-2175 190 T-2100 190 T-2025 190 T-1950 190 T-1875 190 T-1800 190 T-1725 190 T-1650 190 T-1575 190 T-1500 190 T-1425 190 T-1350 190 T-1275 190 T-1200 190 T-1125 190 T-1050 190 T-975 190 T-900 190 T-825 190 T-750 190 T-675 190 T-600 190 T-525 190 T-450 190 T-375 190 T-300 190 T-225 190 T-150 190 T-75 190 T0 190 T75 190 T150 190 T225 190 T300 190 T375 190 T450 190 T525 190 T600 190 T675 190 T750 190 T825 190 T900 190 T975 190 T1050 190 T1125 190 T1200 190 T1275 190 T1350 190 T1425 190 T1500 190 T1575 190 T1650 190 T1725 190 T1800 190 T1875 190 T1950 190 T2025 190 T2100 190 T2175 190 T2250 190 T2325 190 T2400 190 T2475 190 T2550 190 T2625 190 T2700 190 T2775 190 T2850 190 T2925 190 T3000 190 T3075 190 T3150 190 T3225 190 T3300 190 T3375 190 T3450 190 T3525 190 T3600 190 T3675 190 T3750 190 T3825 190 T3900 190 T3975 190 T4050 190 T4125 190 T4200 190" fill="none" stroke="#fff" stroke-width="3"/>
+          <path d="M-3000 197 Q-2950 190 -2900 197 T-2800 197 T-2700 197 T-2600 197 T-2500 197 T-2400 197 T-2300 197 T-2200 197 T-2100 197 T-2000 197 T-1900 197 T-1800 197 T-1700 197 T-1600 197 T-1500 197 T-1400 197 T-1300 197 T-1200 197 T-1100 197 T-1000 197 T-900 197 T-800 197 T-700 197 T-600 197 T-500 197 T-400 197 T-300 197 T-200 197 T-100 197 T0 197 T100 197 T200 197 T300 197 T400 197 T500 197 T600 197 T700 197 T800 197 T900 197 T1000 197 T1100 197 T1200 197 T1300 197 T1400 197 T1500 197 T1600 197 T1700 197 T1800 197 T1900 197 T2000 197 T2100 197 T2200 197 T2300 197 T2400 197 T2500 197 T2600 197 T2700 197 T2800 197 T2900 197 T3000 197 T3100 197 T3200 197 T3300 197 T3400 197 T3500 197 T3600 197 T3700 197 T3800 197 T3900 197 T4000 197 T4100 197 T4200 197" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
         </g>
         <!-- пузырьки -->
         <g pointer-events="none">
