@@ -11,12 +11,13 @@
   els.forEach(function(e){ e._o = e.textContent; });
   function tick(){
     var e = els[Math.floor(Math.random() * els.length)]; if (!e) return;
-    var s = e._o.split(''), n = 1 + Math.floor(Math.random() * Math.max(2, s.length / 25));
+    var s = e._o.split(''), n = 1 + Math.floor(Math.random() * Math.max(2, s.length / (window.BJ_GL_FAST ? 8 : 25)));
     for (var k = 0; k < n; k++) { var i = Math.floor(Math.random() * s.length); if (/\S/.test(s[i])) s[i] = POOL[Math.floor(Math.random() * POOL.length)]; }
     e.textContent = s.join(''); if (Math.random() < .35) e.classList.add('bj-flick');
     setTimeout(function(){ e.textContent = e._o; e.classList.remove('bj-flick'); }, 70 + Math.random() * 220);
   }
-  if (!still && els.length) (function loop(){ tick(); if (Math.random() < .5) tick(); setTimeout(loop, 50 + Math.random() * 200); })();
+  var FAST = !!window.BJ_GL_FAST;
+  if (!still && els.length) (function loop(){ tick(); if (Math.random() < .5) tick(); if (FAST) { tick(); tick(); if (Math.random() < .6) tick(); } setTimeout(loop, FAST ? 20 + Math.random() * 70 : 50 + Math.random() * 200); })();
 
   /* 2. полосы помех */
   var PAL = {
@@ -29,7 +30,7 @@
   addEventListener('resize', function(){ cvs.forEach(fit); });
   function noise(c){
     var x = c.getContext('2d'), W = c.width, H = c.height, col = PAL[c.dataset.pal] || PAL.green;
-    if (c._burst <= 0 && Math.random() < .08) c._burst = 3 + Math.floor(Math.random() * 12);
+    if (c._burst <= 0 && Math.random() < (window.BJ_GL_FAST ? .22 : .08)) c._burst = 3 + Math.floor(Math.random() * 12);
     x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
     for (var s = 0; s < W * H * .012; s++) { x.fillStyle = Math.random() < .8 ? 'rgba(0,255,0,' + (.08 + Math.random() * .25) + ')' : 'rgba(255,255,255,.35)'; x.fillRect(Math.random() * W, Math.random() * H, 1, 1); }
     var n = c._burst > 0 ? 24 + Math.random() * 50 : 4 + Math.floor(Math.random() * 8);
