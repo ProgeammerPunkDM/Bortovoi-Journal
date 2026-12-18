@@ -93,6 +93,19 @@ a.t:hover,a.t:focus-visible{background:#324481}
 .pager .dots{display:flex;gap:8px}
 .pager .dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}
 .pager .dots button.on{background:#fff;transform:scale(1.3)}
+
+/* подкраска моря цветом выбранного яруса */
+.tint{position:absolute;inset:0;pointer-events:none;z-index:0}
+.tint i{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.tint i.camp{background:linear-gradient(180deg,transparent 0,transparent var(--h),#8aa3dc var(--h),#6c88c8 70%,#080b19 100%)}
+.sea[data-k="camp"] .tint i.camp{opacity:1}
+.tint i.shots{background:linear-gradient(180deg,transparent 0,transparent var(--h),#5a74b3 var(--h),#3f5794 70%,#080b19 100%)}
+.sea[data-k="shots"] .tint i.shots{opacity:1}
+.tint i.iceberg{background:linear-gradient(180deg,transparent 0,transparent var(--h),#37488a var(--h),#26346c 70%,#080b19 100%)}
+.sea[data-k="iceberg"] .tint i.iceberg{opacity:1}
+.tint i.bottom{background:linear-gradient(180deg,transparent 0,transparent var(--h),#1c2552 var(--h),#0d1330 70%,#080b19 100%)}
+.sea[data-k="bottom"] .tint i.bottom{opacity:1}
+.panel,.panel[data-k]{background:transparent!important;box-shadow:none!important}
 .note{margin:26px auto 0;max-width:1180px;padding:0 20px 40px;color:#9da7c4;font-size:13px;text-align:center}
 /* полоса прокрутки как на остальных страницах — иначе ширина окна разная и меню сдвигается */
 ::-webkit-scrollbar{height:16px;overflow:visible;width:16px}
@@ -138,7 +151,7 @@ a.t:hover,a.t:focus-visible{background:#324481}
   <div class="bar"></div>
 </header>
 
-<main class="sea"><div class="night"><div class="stars"></div></div>
+<main class="sea"><div class="tint" aria-hidden="true"><i class="camp"></i><i class="shots"></i><i class="iceberg"></i><i class="bottom"></i></div><div class="night"><div class="stars"></div></div>
   <div class="wrap">
     <div class="berg">
       <svg viewBox="0 0 600 900" role="group" aria-label="Айсберг законченных историй">
@@ -252,7 +265,7 @@ function show(k){
   curK = k; inSearch = false;
   document.querySelectorAll('.layer').forEach(g => { const on = g.dataset.k === k; g.classList.toggle('on', on); g.setAttribute('aria-pressed', on); });
   cur = D[k].map(c => Object.assign({k}, c)).sort(byTitle); page = 0;
-  document.querySelector('.panel').dataset.k = k;
+  document.querySelector('.panel').dataset.k = k; document.querySelector('.sea').dataset.k = k;
   document.getElementById('ptitle').textContent = L[k].t;
   document.getElementById('pcount').textContent = cur.length + ' ' + plural(cur.length, 'игра', 'игры', 'игр');
   document.getElementById('pabout').textContent = L[k].a;
