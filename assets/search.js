@@ -57,7 +57,8 @@
       : '<li class="no">Ничего не нашлось</li>';
     mark();
   }
-  function open(){ if (!ov) build(); ov.classList.add('on'); inp.value = ''; render(); setTimeout(function(){ inp.focus(); }, 30); document.documentElement.style.overflow = 'hidden'; }
+  function open(q){ if (!ov) build(); ov.classList.add('on'); inp.value = typeof q === 'string' ? q : ''; render(); inp.focus(); setTimeout(function(){ inp.focus(); var n = inp.value.length; try { inp.setSelectionRange(n, n); } catch(e){} }, 30); document.documentElement.style.overflow = 'hidden'; }
+  window.BJSearch = {open: open};
   function close(){ if (!ov) return; ov.classList.remove('on'); document.documentElement.style.overflow = ''; }
   document.addEventListener('keydown', function(e){ if ((e.key === '/' || (e.key === 'k' && (e.ctrlKey || e.metaKey))) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) { e.preventDefault(); open(); } });
   function mount(){
