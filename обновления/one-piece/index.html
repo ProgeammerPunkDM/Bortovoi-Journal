@@ -95,8 +95,7 @@ h2 svg{width:24px;height:24px;stroke:var(--pink);fill:none;stroke-width:1.8}
  .title{grid-template-columns:1fr;margin-top:24px}.side{max-width:240px;margin:0 auto;width:100%}
  .cast{grid-template-columns:1fr}.player{grid-template-columns:1fr}.text{padding:18px}}
 </style></head><body><div class="wrap"><header class="top"><div class="row"><a class="logo" href="../../">БОРТОВОЙ ЖУРНАЛ <b>НРИ</b></a>
-<label class="search">⌕ <input id="q" placeholder="Поиск по сериям…" aria-label="Поиск по сериям"></label>
-<a class="pill" href="../../текущие-игры/">Текущие игры</a></div>
+<label class="search">⌕ <input id="q" placeholder="Поиск игры по сайту…" aria-label="Поиск игры по сайту" autocomplete="off"></label></div>
 <nav class="tabs" aria-label="Разделы сайта"><a href="../../">Главная страница</a><a class="cur" href="../../текущие-игры/">Текущие игры</a><a href="../../законченные-истории/">Законченные истории</a><a href="../../морские-байки/">Морские байки</a></nav></header>
 <section class="title">
  <div class="side"><div class="poster"><img src="../../assets/0a3b67a80157f882.webp" alt="ONE PIECE"><span class="cnt">1 серия</span></div>
@@ -117,4 +116,4 @@ h2 svg{width:24px;height:24px;stroke:var(--pink);fill:none;stroke-width:1.8}
 <div class="eps"><div class="season">Арка острова Тунга</div><a class="ep" href="1-арка-острова-тунга/">1 серия<small>Завязка и Тунга</small></a></div></div>
 <section id="bj-reviews" data-page="обновления/one-piece/" data-title="one piece" aria-label="Отзывы"></section>
 <script src="../../assets/reviews.js" defer></script>
-<div class="foot">ONE PIECE · история экипажа «Бортового журнала» · мастер Nameless Noon</div></div><script>(function(){var q=document.getElementById('q');if(!q)return;q.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var v=q.value.trim().toLowerCase();var m=v.match(/\d+/);var a=[].slice.call(document.querySelectorAll('a.ep')).filter(function(x){return m?x.textContent.indexOf(m[0]+' серия')>-1:x.textContent.toLowerCase().indexOf(v)>-1;})[0];if(a)location.href=a.href;});})();</script></body></html>
+<div class="foot">ONE PIECE · история экипажа «Бортового журнала» · мастер Nameless Noon</div></div><script src="../../assets/search.js"></script><script>(function(){var q=document.getElementById('q');if(!q)return;q.readOnly=true;q.style.cursor='pointer';var l=q.closest('label')||q;l.style.cursor='pointer';function go(e){if(e)e.preventDefault();if(window.BJSearch)BJSearch.open('');}l.addEventListener('click',go);q.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key.length===1){go(e);}});})();</script><script src="../../assets/theme-color.js" defer></script></body></html>

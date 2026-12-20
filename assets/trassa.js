@@ -20,7 +20,7 @@
   '#bj-reel .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75) 100%)}',
   '#bj-reel .flash{position:absolute;inset:0;background:#fffbe9;opacity:0;pointer-events:none}',
   '#bj-reel .flash.go{animation:bjFl .22s ease-out 1}@keyframes bjFl{0%{opacity:.85}100%{opacity:0}}',
-  '#bj-reel .cnt{position:absolute;left:12px;top:10px;font:400 13px/1 "Courier New",monospace;letter-spacing:.12em;color:#f3ead0;text-shadow:0 0 4px #000;pointer-events:none}',
+  '#bj-reel .cnt{display:none!important;position:absolute;left:12px;top:10px;font:400 13px/1 "Courier New",monospace;letter-spacing:.12em;color:#f3ead0;text-shadow:0 0 4px #000;pointer-events:none}',
   '#bj-reel .ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}',
   '#bj-reel .ctl button.ar{width:40px;height:40px;border-radius:50%;border:1px solid #555;background:#141210;color:#eee;font:400 24px/1 Arial,sans-serif;cursor:pointer;padding:0 0 3px}',
   '#bj-reel .dots{display:flex;gap:8px}#bj-reel .dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#555;cursor:pointer}#bj-reel .dots button.on{background:#f3ead0}',
@@ -107,6 +107,8 @@
     });
     // светлый текст на белом облаке не читается — делаем его чёрным (цветные имена не трогаем)
     [].slice.call(sec.querySelectorAll('.bj-fate .body, .bj-fate .body *')).forEach(function(e){ var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(getComputedStyle(e).color); if (m && +m[1] > 200 && +m[2] > 200 && +m[3] > 200) e.style.setProperty('color', '#111', 'important'); });
+    /* облака не должны раздвигать страницу вбок (на телефоне появлялась белая полоса) */
+    sec.style.overflowX = 'hidden'; sec.style.overflowX = 'clip';
     var all = [].slice.call(sec.querySelectorAll('.bj-fate'));
     function open(w){ w.classList.add('in'); [].slice.call(w.querySelectorAll('.puff')).forEach(function(pf){ pf.style.transform = 'translate(' + pf.dataset.dx + 'px,' + pf.dataset.dy + 'px) scale(1.6)'; }); }
     if (still || !('IntersectionObserver' in window)) { all.forEach(open); return; }

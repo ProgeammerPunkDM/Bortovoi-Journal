@@ -78,3 +78,7 @@
 (function(){ if (window.__bjSearchLoad) return; window.__bjSearchLoad = true;
   var me = [].slice.call(document.scripts).filter(function(s){ return /assets\/nav-contrast\.js/.test(s.src); })[0];
   if (!me) return; var s = document.createElement('script'); s.src = me.src.replace(/nav-contrast\.js(\?.*)?$/, 'search.js'); document.head.appendChild(s); })();
+/* цвет панели браузера на телефоне */
+(function(){ if (window.__bjThemeLoad) return; window.__bjThemeLoad = true;
+  var me = [].slice.call(document.scripts).filter(function(s){ return /assets\/nav-contrast\.js/.test(s.src); })[0];
+  if (!me) return; var s = document.createElement('script'); s.src = me.src.replace(/nav-contrast\.js(\?.*)?$/, 'theme-color.js'); document.head.appendChild(s); })();

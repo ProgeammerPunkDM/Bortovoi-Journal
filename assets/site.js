@@ -121,8 +121,8 @@
       burger.classList.toggle('Mz8gvb', !open); burger.classList.toggle('YSH9J', !open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) { backdrop.className = 'pw1uU';
-        backdrop.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);z-index:1';
-        drawer.style.zIndex = 2; burger.style.zIndex = 3;
+        backdrop.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);z-index:9997';
+        drawer.style.zIndex = 9998; burger.style.zIndex = 9999;
         burger.parentNode.insertBefore(backdrop, burger); }
       else if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
     }
