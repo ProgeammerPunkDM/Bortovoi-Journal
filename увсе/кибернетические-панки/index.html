@@ -41,7 +41,7 @@ var im=[].slice.call(document.querySelectorAll('img.bj-sf'));if(!im.length)retur
 function wide(){var W=document.documentElement.clientWidth;im.forEach(function(e){e.style.marginLeft='0';e.style.width='';e.style.height='';e.style.maxWidth='';if(e.parentElement)e.parentElement.style.overflow='visible';var r=e.getBoundingClientRect();if(!r.width)return;var h=Math.max(r.height,Math.min(W*.42,r.height*1.25));e.style.objectFit='cover';e.style.height=h+'px';e.style.maxWidth='none';e.style.marginLeft=(-r.left)+'px';e.style.width=W+'px';});}
 var t;addEventListener('resize',function(e){if(e.isTrusted){clearTimeout(t);t=setTimeout(wide,150)}});im.forEach(function(e){if(!e.complete)e.addEventListener('load',wide)});wide();addEventListener('load',wide);})();</script><script id="bj-cp-lines">(function(){
 /* полоски под «Завязкой» и «Игроками» — на всю ширину экрана */
-var IDS=['h.6ee4228e4d03664_68','h.6ee4228e4d03664_72'];
+var IDS=['h.6ee4228e4d03664_68','h.6ee4228e4d03664_72','h.20155691ac89d205_41'];
 function fit(){var W=document.documentElement.clientWidth;IDS.forEach(function(id){var l=document.querySelector('section[id="'+id+'"] .iwQgFb');if(!l)return;
 var p=l.parentElement;for(var k=0;k<6&&p&&p.tagName!=='SECTION';k++){p.style.overflow='visible';p=p.parentElement}
 l.style.marginLeft='';l.style.width='';l.style.maxWidth='none';var lr=l.getBoundingClientRect();l.style.marginLeft=(-lr.left)+'px';l.style.width=W+'px';});}
