@@ -57,4 +57,14 @@ function loop(t){requestAnimationFrame(loop);if(!vis||t-last<40)return;last=t;dr
 function go(){size();draw(0);if(!red)requestAnimationFrame(loop)}
 if(img.complete)go();else img.addEventListener('load',go);addEventListener('resize',size);
 if('IntersectionObserver'in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(w);
-})();</script></body></html>
+})();</script><script id="bj-bobr-center">(function(){
+/* надпись в шапке — ровно по центру тёмного круга затмения (центр круга на картинке: 50.7% / 52.9%) */
+var S=document.querySelector('section[id="h.277ff186069bb148_1"]');if(!S)return;var B=S.querySelector('.IFuOkc'),IW=2400,IH=1600,CX=1217,CY=846;
+function fit(){var box=S.querySelector('.mYVXT .LS81yb')||S.querySelector('.mYVXT');if(!box||!B)return;box.style.transform='';
+var r=B.getBoundingClientRect(),cs=getComputedStyle(B),sz=cs.backgroundSize,k,m;
+if(/cover/.test(sz))k=Math.max(r.width/IW,r.height/IH);else if(m=sz.match(/auto\s+([\d.]+)%/))k=r.height*m[1]/100/IH;else if(m=sz.match(/([\d.]+)%\s+auto/))k=r.width*m[1]/100/IW;else k=Math.max(r.width/IW,r.height/IH);
+var iw=IW*k,ih=IH*k,ox=(r.width-iw)/2,oy=(r.height-ih)/2,cx=r.left+ox+CX*k,cy=r.top+oy+CY*k;
+var t=[].slice.call(S.querySelectorAll('h1, .tyJCtd p')).filter(function(e){return e.textContent.trim()&&e.getBoundingClientRect().height>0}).map(function(e){return e.getBoundingClientRect()});if(!t.length)return;
+var top=Math.min.apply(0,t.map(function(x){return x.top})),bot=Math.max.apply(0,t.map(function(x){return x.bottom}));
+box.style.transform='translate('+Math.round(cx-(r.left+r.width/2))+'px,'+Math.round(cy-(top+bot)/2)+'px)';}
+var q;function req(){clearTimeout(q);q=setTimeout(fit,100)}addEventListener('load',fit);addEventListener('resize',req);if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,800);fit();})();</script></body></html>
