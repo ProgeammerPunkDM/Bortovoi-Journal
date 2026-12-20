@@ -40,10 +40,9 @@ var t;addEventListener('resize',function(e){if(e.isTrusted){clearTimeout(t);t=se
 var im=[].slice.call(document.querySelectorAll('img.bj-sf'));if(!im.length)return;
 function wide(){var W=document.documentElement.clientWidth;im.forEach(function(e){e.style.marginLeft='0';e.style.width='';e.style.height='';e.style.maxWidth='';if(e.parentElement)e.parentElement.style.overflow='visible';var r=e.getBoundingClientRect();if(!r.width)return;var h=Math.max(r.height,Math.min(W*.42,r.height*1.25));e.style.objectFit='cover';e.style.height=h+'px';e.style.maxWidth='none';e.style.marginLeft=(-r.left)+'px';e.style.width=W+'px';});}
 var t;addEventListener('resize',function(e){if(e.isTrusted){clearTimeout(t);t=setTimeout(wide,150)}});im.forEach(function(e){if(!e.complete)e.addEventListener('load',wide)});wide();addEventListener('load',wide);})();</script><script id="bj-cp-lines">(function(){
-/* полоски под «Завязкой» и «Игроками» — ровно по ширине текста */
-var P=[['h.6ee4228e4d03664_68','h.11a4813a328c220b_13'],['h.6ee4228e4d03664_72','h.6ee4228e4d03664_16']];
-function fit(){P.forEach(function(p){var l=document.querySelector('section[id="'+p[0]+'"] .iwQgFb'),t=document.querySelector('section[id="'+p[1]+'"] .tyJCtd');if(!l||!t)return;
-l.style.marginLeft='';l.style.width='';var lr=l.getBoundingClientRect(),tr=t.getBoundingClientRect(),c=getComputedStyle(t),L=tr.left+parseFloat(c.paddingLeft),R=tr.right-parseFloat(c.paddingRight);
-if(p[1]==='h.6ee4228e4d03664_16'){var ts=[].slice.call(document.querySelectorAll('section[id="h.6ee4228e4d03664_16"] .tyJCtd, section[id="h.6ee4228e4d03664_27"] .tyJCtd')).map(function(x){var r=x.getBoundingClientRect(),k=getComputedStyle(x);return [r.left+parseFloat(k.paddingLeft),r.right-parseFloat(k.paddingRight),r.width]}).filter(function(a){return a[2]>0});if(ts.length){L=Math.min.apply(0,ts.map(function(a){return a[0]}));R=Math.max.apply(0,ts.map(function(a){return a[1]}))}}
-l.style.marginLeft=(L-lr.left)+'px';l.style.width=(R-L)+'px';});}
+/* полоски под «Завязкой» и «Игроками» — на всю ширину экрана */
+var IDS=['h.6ee4228e4d03664_68','h.6ee4228e4d03664_72'];
+function fit(){var W=document.documentElement.clientWidth;IDS.forEach(function(id){var l=document.querySelector('section[id="'+id+'"] .iwQgFb');if(!l)return;
+var p=l.parentElement;for(var k=0;k<6&&p&&p.tagName!=='SECTION';k++){p.style.overflow='visible';p=p.parentElement}
+l.style.marginLeft='';l.style.width='';l.style.maxWidth='none';var lr=l.getBoundingClientRect();l.style.marginLeft=(-lr.left)+'px';l.style.width=W+'px';});}
 var q;addEventListener('resize',function(){clearTimeout(q);q=setTimeout(fit,120)});addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);fit();})();</script></body></html>
