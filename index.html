@@ -124,6 +124,10 @@ img[data-rot]{transition:opacity .22s ease}
 .sfind input{font:inherit;font-size:16px;padding:8px 14px;border:1px solid #c9dbe3;border-radius:999px;width:min(320px,100%);min-height:44px}
 .sfind input:focus{outline:2px solid #48acf9;outline-offset:1px;border-color:#48acf9}
 .sfind span{color:#47606c;font-size:15px}
+/* случайная игра */
+.rndgame{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin:0 0 18px;padding:9px 22px 9px 16px;border:0;border-radius:8px;background:#0d3859;color:#fff;font:400 18px/1.2 Oswald,Arial,sans-serif;cursor:pointer}
+.rndgame:hover{background:#164d78}.rndgame:focus-visible{outline:2px solid #48acf9;outline-offset:2px}
+.rndgame svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8}.rndgame circle{fill:currentColor;stroke:none}
 /* отзывы в анкете мастера */
 .mtabs{display:flex;gap:8px;margin:0 0 6px}
 .mtabs button{min-height:44px;padding:8px 18px;border:1px solid #08263a;border-radius:999px;background:none;color:#08263a;font:400 16px/1.2 Oswald,Arial,sans-serif;cursor:pointer}
@@ -268,6 +272,7 @@ footer a:hover{color:#fff}
 <section id="masters" class="block">
   <div class="wrap">
     <h2 class="sec">Мастера:</h2>
+    <button type="button" class="rndgame" id="rndgame"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.3" cy="8.3" r="1.6"/><circle cx="15.7" cy="8.3" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8.3" cy="15.7" r="1.6"/><circle cx="15.7" cy="15.7" r="1.6"/></svg>Случайная игра</button>
     <div class="chips" id="mchips"></div>
     <div class="panel" id="mpanel" aria-live="polite"></div>
     <div class="chips" id="mformer" style="margin-top:6px"></div>
@@ -393,6 +398,10 @@ function sparkle(host){
     (m.former ? former : chips).appendChild(b);
   });
   var you = document.createElement('span'); you.className = 'you'; you.textContent = '+ тут можешь быть и ты'; chips.appendChild(you);
+  document.getElementById('rndgame').addEventListener('click', function(){
+    var p = Object.keys(D.games).map(function(k){ return D.games[k].href; }).filter(function(h){ return h && !/^https?:/.test(h); });
+    location.href = p[Math.floor(Math.random() * p.length)];
+  });
   var revP = null;
   function loadReviews(){
     if (revP) return revP;
@@ -409,7 +418,7 @@ function sparkle(host){
       function when(d){ var m = /(\d+)\.(\d+)\.(\d+)(?: (\d+):(\d+):(\d+))?/.exec(d || ''); return m ? +new Date(m[3], m[2] - 1, m[1], m[4] || 0, m[5] || 0, m[6] || 0) : 0; }
       return rows.filter(function(r){ return !(cH >= 0 && r[cH]) && r[cT]; }).map(function(r){
         var m = /\(([^()]*\/)\)\s*$/.exec(r[cG] || '');
-        return {page: m ? m[1] : '', name: r[cN], date: (r[cD] || '').split(' ')[0], at: when(r[cD]), text: r[cT], stars: r[cS]};
+        return {page: m ? m[1] : '', raw: String(r[cG]).toLowerCase(), name: r[cN], date: (r[cD] || '').split(' ')[0], at: when(r[cD]), text: r[cT], stars: r[cS]};
       }).sort(function(a, b){ return b.at - a.at; });
     });
     revP.catch(function(){ revP = null; });
@@ -464,7 +473,10 @@ function sparkle(host){
     }
     tabs.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b && b.dataset.v !== view) tab(b.dataset.v); });
     loadReviews().then(function(all){
-      revs = []; all.forEach(function(r){ gs.forEach(function(g){ if (g.href && r.page === g.href) revs.push({game: g, name: r.name, date: r.date, text: r.text, stars: r.stars}); }); });
+      revs = []; all.forEach(function(r){ gs.forEach(function(g){
+        // игра на два стола: у каждого мастера — отзывы только на его ветку (без пометки — ветка вампиров)
+        var br = (BRANCH[g.title] || {})[m.name]; if (br && (/ветка оборотней/.test(r.raw) ? 'ветка оборотней' : 'ветка вампиров') !== br) return;
+        if (g.href && r.page === g.href) revs.push({game: g, name: r.name, date: r.date, text: r.text, stars: r.stars}); }); });
       note = 'По играм этого мастера отзывов пока нет';
       tabs.querySelector('[data-v="r"]').textContent = 'Отзывы: ' + revs.length;
     }, function(){ note = 'Не получилось загрузить отзывы. Проверьте интернет и обновите страницу.'; }).then(function(){ if (view === 'r') tab('r'); });

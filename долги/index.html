@@ -43,6 +43,14 @@ ul.d .n{margin-top:4px}
 details{margin-top:34px}
 summary{min-height:44px;padding:8px 0;font-size:20px;cursor:pointer}
 details ul.d b{font-size:18px}details ul.d .w{color:#2f6b1f}
+h2{margin:34px 0 8px;font-weight:400;font-size:24px;line-height:1.3}
+h2 i{display:inline-block;width:14px;height:14px;margin-right:10px;border-radius:50%;background:var(--c)}
+h2 small{font-weight:300;font-size:17px;color:#47606c}
+.days{white-space:nowrap}
+.post p{margin:0 0 12px}
+.post textarea{display:block;width:100%;min-height:420px;padding:16px;border:1px solid #9bb3c0;border-radius:8px;font:400 16px/1.5 Carlito,Calibri,Arial,sans-serif;color:#212121;background:#f5fafc;resize:vertical}
+button.ed{margin-top:14px;border:0;min-height:48px;cursor:pointer}
+.ed.sec{background:none;color:#0d3859;border:1px solid #0d3859}.ed.sec:hover{background:#eef5f8}
 .msg{padding:18px 0;font-size:18px}
 .ed{display:inline-block;margin-top:34px;padding:11px 24px;border-radius:8px;background:#0d3859;color:#fff;font-weight:400;text-decoration:none}
 .ed:hover{background:#164d78}
@@ -58,9 +66,15 @@ details ul.d b{font-size:18px}details ul.d .w{color:#2f6b1f}
 <h1>Долги по играм</h1>
 <p class="sum" id="sum" aria-live="polite">Загружаю список…</p>
 <div class="who" id="who" hidden></div>
-<ul class="d" id="open"></ul>
+<div id="open"></div>
 <details id="dn" hidden><summary></summary><ul class="d" id="done"></ul></details>
-<a class="ed" id="ed" target="_blank" rel="noopener">Открыть таблицу</a>
+<section class="post" id="post" hidden>
+<h2>Пост для «Подслушано»</h2>
+<p>Собран из таблицы. Здесь можно дописать своё перед копированием.</p>
+<textarea id="txt" aria-label="Текст поста" spellcheck="false"></textarea>
+<button type="button" class="ed" id="cp">Скопировать пост</button>
+</section>
+<a class="ed sec" id="ed" target="_blank" rel="noopener">Открыть таблицу</a>
 </div></main>
 <script>
 (function(){
@@ -84,7 +98,33 @@ details ul.d b{font-size:18px}details ul.d .w{color:#2f6b1f}
     var m = /^(\d{1,2})\.(\d{1,2})\.(\d{2,4})$/.exec(d), y; if (m) { y = +m[3]; return +new Date(y < 100 ? 2000 + y : y, m[2] - 1, m[1]); }
     m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d); return m ? +new Date(m[1], m[2] - 1, m[3]) : 0;
   }
-  function ago(r){ if (!r.at) return ''; var n = Math.round((new Date().setHours(0, 0, 0, 0) - r.at) / 864e5); return n > 0 ? n + ' ' + plural(n, 'день', 'дня', 'дней') + ' без отчёта' : ''; }
+  // зоны по возрасту долга в неделях
+  var Z = [
+    {n: 'Зеленая зона', s: 'до 4 недель', c: '#2f8f3a', t: function(r){ return r.wk && r.wk < 5; }},
+    {n: 'Получение предупреждения', s: '5–7 недель', c: '#e0a100', t: function(r){ return r.wk >= 5 && r.wk < 8; }},
+    {n: 'Зона черной метки', s: 'от 8 недель', c: '#111', t: function(r){ return r.wk >= 8; }},
+    {n: 'Особое положение', s: 'есть заметка', c: '#7a4fb0', t: function(r){ return r.note; }},
+    {n: 'Без срока', s: 'в пост не попадут, пока нет верной даты игры', c: '#aab', t: function(){ return true; }}];
+  function zone(r){ if (r.note) return 3; for (var i = 0; i < 3; i++) if (Z[i].t(r)) return i; return 4; }
+  function days(at){ return Math.round((new Date().setHours(0, 0, 0, 0) - at) / 864e5); }
+  function isoWeek(){ var d = new Date(); d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7)); return Math.ceil(((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7); }
+  function post(){
+    var q = [[], [], [], [], []], o = '#Отчет по Бортовому журналу ' + isoWeek() + ' неделя\n', up = [], nw = [];
+    debts.forEach(function(r){ q[zone(r)].push(r); });
+    done.forEach(function(r){ if (r.sent && days(r.sent) >= 0 && days(r.sent) < 7) (r.isNew ? nw : up).push(r.game); });
+    o += '\nОбновления :  \n' + up.map(function(x){ return x + '\n'; }).join('') + '\nНовые страницы: \n' + nw.map(function(x){ return x + '\n'; }).join('') + '\nСписок ожидания:\n';
+    if (q[0].length) o += '\nЗеленая зона:\n' + q[0].map(function(r){ return r.game + ' ' + r.wk + ' нед\n'; }).join('');
+    [1, 2].forEach(function(k){ if (q[k].length) o += '\n\n' + Z[k].n + ':\n' + q[k].map(function(r){ return r.game + ' -- ' + r.wk + ' нед' + (r.writer ? '  ' + r.writer : '') + '\n'; }).join(''); });
+    if (q[3].length) o += '\n\nОсобое положение:\n' + q[3].map(function(r){ return r.game + ': ' + r.note + '\n'; }).join('');
+    $('txt').value = o; $('post').hidden = false;
+  }
+  $('cp').addEventListener('click', function(){
+    var t = $('txt'), b = this;
+    function ok(){ b.textContent = 'Скопировано'; setTimeout(function(){ b.textContent = 'Скопировать пост'; }, 2000); }
+    function old(){ t.focus(); t.select(); t.setSelectionRange(0, t.value.length); if (document.execCommand('copy')) ok(); else b.textContent = 'Выделено, скопируй вручную'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(ok, old); else old();
+  });
+  function ago(r){ if (!r.at) return r.date ? 'дату не удалось прочитать, нужна вида 23.12.2026' : 'нет даты игры'; var n = days(r.at); return n < 0 ? 'дата ещё не наступила, проверь год' : 'долг лежит ' + n + ' ' + plural(n, 'день', 'дня', 'дней') + ' (' + r.wk + ' нед)'; }
   var debts = [], done = [], who = '';
   function li(r, closed){
     var m = [r.master && 'Мастер: ' + r.master, r.date && 'Сыграли: ' + r.date, !closed && ago(r)].filter(Boolean).join(' · ');
@@ -97,23 +137,28 @@ details ul.d b{font-size:18px}details ul.d .w{color:#2f6b1f}
     $('sum').textContent = debts.length ? debts.length + ' ' + plural(debts.length, 'игра', 'игры', 'игр') + ' без отчёта' : 'Долгов нет, все отчёты сданы';
     $('who').hidden = ks.length < 2;
     $('who').innerHTML = [''].concat(ks).map(function(k){ return '<button type="button" data-k="' + esc(k) + '" aria-pressed="' + (k === who) + '">' + (k ? esc(k) + ': ' + cnt[k] : 'Все') + '</button>'; }).join('');
-    $('open').innerHTML = debts.filter(function(r){ return !who || (r.writer || 'Никто не взял') === who; }).map(function(r){ return li(r); }).join('');
+    var vis = debts.filter(function(r){ return !who || (r.writer || 'Никто не взял') === who; });
+    $('open').innerHTML = Z.map(function(z, i){ var a = vis.filter(function(r){ return zone(r) === i; });
+      return a.length ? '<h2 style="--c:' + z.c + '"><i></i>' + z.n + ' <small>' + z.s + '</small></h2><ul class="d">' + a.map(function(r){ return li(r); }).join('') + '</ul>' : ''; }).join('');
     $('dn').hidden = !done.length; $('dn').firstChild.textContent = 'Сданные отчёты: ' + done.length;
     $('done').innerHTML = done.map(function(r){ return li(r, true); }).join('');
   }
   $('who').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) { who = b.dataset.k; draw(); } });
-  fetch('https://docs.google.com/spreadsheets/d/' + ID + '/gviz/tq?tqx=out:csv&headers=1', {cache: 'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.text(); }).then(function(t){
-    if (/^\s*</.test(t)) throw 0;
+  function get(u){ return fetch('https://docs.google.com/spreadsheets/d/' + ID + u, {cache: 'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.text(); }).then(function(t){ if (/^\s*</.test(t)) throw 0; return t; }); }
+  // export отдаёт ячейки как есть; gviz — запасной путь (он теряет значения в столбцах, где даты вперемешку с текстом)
+  get('/export?format=csv').catch(function(){ return get('/gviz/tq?tqx=out:csv&headers=1'); }).then(function(t){
     var rows = csv(t), h = rows.shift() || [];
     function col(re){ for (var i = 0; i < h.length; i++) if (re.test(h[i])) return i; return -1; }
     var g = col(/^игра/i), m = col(/мастер/i), d = col(/дата/i), w = col(/пишет/i), s = col(/сдан/i), n = col(/заметк/i);
     rows.forEach(function(r){
       var v = function(i){ return (r[i] || '').trim(); }; if (!v(g)) return;
-      var o = {game: v(g), master: v(m), date: v(d), at: when(v(d)), writer: v(w), note: v(n)};
+      var o = {game: v(g), master: v(m), date: v(d), at: when(v(d)), writer: v(w), note: v(n)}, sd = /\d{1,2}\.\d{1,2}\.\d{2,4}|\d{4}-\d\d-\d\d/.exec(v(s));
+      o.wk = o.at && days(o.at) >= 0 ? Math.max(1, Math.floor(days(o.at) / 7)) : 0;
+      o.sent = sd ? when(sd[0]) : 0; o.isNew = /нов/i.test(v(s));
       (/^(|нет|-|—|0|false|ложь)$/i.test(v(s)) ? debts : done).push(o);
     });
     debts.sort(function(a, b){ return (a.at || Infinity) - (b.at || Infinity) || 0; });
-    draw();
+    draw(); post();
   }).catch(function(){ $('sum').textContent = 'Не получилось открыть список. Проверьте интернет и доступ к таблице: «Все, у кого есть ссылка» — «Читатель».'; });
 })();
 </script>

@@ -11,7 +11,10 @@
   if (!box) return;
   var page = box.getAttribute('data-page') || '';
   var title = box.getAttribute('data-title') || document.title;
-  var gameValue = title + ' (' + page + ')';
+  // Игра с несколькими столами: data-branches="ветка вампиров — ARTEMIO LAO|ветка оборотней — Чайка". Отзывы без ветки относятся к первой.
+  var BR = (box.getAttribute('data-branches') || '').split('|').filter(Boolean).map(function (x) { var p = x.split(' — '); return { key: p[0], master: p[1] || '' }; });
+  function gameValue(k) { return title + (BR.length ? ', ' + BR[k].key : '') + ' (' + page + ')'; }
+  function branchOf(g) { g = String(g).toLowerCase(); for (var i = 0; i < BR.length; i++) if (g.indexOf(BR[i].key.toLowerCase()) >= 0) return i; return 0; }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ''); }
@@ -48,6 +51,7 @@
     '.bjr .rv .tx{font-weight:300;font-size:16px;line-height:1.55;white-space:pre-wrap;color:#212121}',
     '.bjr .rv .tag{font-size:12px;color:#47606c;background:#eaf5f9;border-radius:999px;padding:2px 8px}',
     '.bjr .empty{color:#7b8f99;font-weight:300;font-size:15px;margin-top:18px}',
+    '.bjr .list h3{margin:14px 0 0;font:400 22px/1.3 Oswald,Arial,sans-serif;color:inherit}.bjr .list .none{font-weight:300;font-size:16px;opacity:.75}',
     '.bjr .hp{position:absolute;left:-5000px}'
   ].join('\n');
   document.head.appendChild(css);
@@ -60,6 +64,7 @@
     '<div><label>Вы участник штурвала?</label><div class="seg">' +
     '<label><input type="radio" name="member" value="Да" required> Да</label>' +
     '<label><input type="radio" name="member" value="Нет, зашел на сайт до вступления"> Нет, зашёл на сайт до вступления</label></div></div>' +
+    (BR.length ? '<div><label>На какую игру отзыв?</label><div class="seg">' + BR.map(function (b, k) { return '<label><input type="radio" name="branch" value="' + k + '"> ' + esc(b.key.charAt(0).toUpperCase() + b.key.slice(1)) + (b.master ? ', мастер ' + esc(b.master) : '') + '</label>'; }).join('') + '</div></div>' : '') +
     '<div><label for="bjr-name">Как к вам обращаться?</label><input id="bjr-name" type="text" maxlength="60" placeholder="Никнейм или «Аноним»" required></div>' +
     '<div><label for="bjr-text">Отзыв</label><textarea id="bjr-text" maxlength="4000" required></textarea></div>' +
     '<div><label id="bjr-stars-l">Сколько морских звёзд?</label><div class="stars" role="radiogroup" aria-labelledby="bjr-stars-l"></div></div>' +
@@ -82,13 +87,17 @@
   }
 
   function render(items) {
-    list.innerHTML = items.map(function (r) {
+    function card(r) {
       var n = parseInt(r.stars, 10) || 0;
       return '<li class="rv"><div class="hd"><span class="who">' + esc(r.name || 'Аноним') + '</span>' +
         (n ? '<span class="st" aria-label="' + n + ' из 10">' + '★'.repeat(n) + '</span><span class="sn">' + n + '/10</span>' : '') +
         (r.member && r.member !== 'Да' ? '<span class="tag">гость</span>' : '') +
         (r.date ? '<span class="dt">' + esc(r.date) + '</span>' : '') +
         '</div><div class="tx">' + esc(r.text) + '</div></li>';
+    }
+    list.innerHTML = !BR.length ? items.map(card).join('') : !items.length ? '' : BR.map(function (b, k) {
+      var own = items.filter(function (r) { return (r.branch || 0) === k; });
+      return '<li><h3>' + esc(b.key.charAt(0).toUpperCase() + b.key.slice(1)) + (b.master ? ', мастер ' + esc(b.master) : '') + '</h3></li>' + (own.map(card).join('') || '<li class="none">Отзывов пока нет</li>');
     }).join('');
     empty.hidden = items.length > 0 || !SHEET_ID;
   }
@@ -99,14 +108,15 @@
     if (form.website.value) return;                       // бот
     var member = (form.querySelector('input[name=member]:checked') || {}).value;
     var name = box.querySelector('#bjr-name').value.trim(), text = box.querySelector('#bjr-text').value.trim();
+    var bi = BR.length ? (form.querySelector('input[name=branch]:checked') || {}).value : 0;
     msg.className = 'msg';
-    if (!member || !name || !text || !stars) { msg.className = 'msg err'; msg.textContent = 'Заполните все поля и выберите число звёзд.'; return; }
+    if (!member || !name || !text || !stars || bi === undefined) { msg.className = 'msg err'; msg.textContent = 'Заполните все поля и выберите число звёзд.'; return; }
     var body = new URLSearchParams();
-    body.append(F.member, member); body.append(F.name, name); body.append(F.game, gameValue); body.append(F.text, text); body.append(F.stars, String(stars));
+    body.append(F.member, member); body.append(F.name, name); body.append(F.game, gameValue(+bi)); body.append(F.text, text); body.append(F.stars, String(stars));
     var btn = form.querySelector('.send'); btn.disabled = true; msg.textContent = 'Отправляю…';
     fetch(FORM, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
       msg.textContent = 'Спасибо! Отзыв отправлен.';
-      shown.unshift({ name: name, text: text, stars: stars, member: member, date: 'только что' }); render(shown);
+      shown.unshift({ name: name, text: text, stars: stars, member: member, date: 'только что', branch: +bi }); render(shown);
       form.reset(); stars = 0; paint();
     }).catch(function () {
       msg.className = 'msg err'; msg.textContent = 'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.';
@@ -140,7 +150,7 @@
           if (cHide >= 0 && r[cHide]) return false;
           return g.indexOf('(' + page + ')') >= 0;   // только отзывы из новой формы (старые уже стоят на страницах)
         }).map(function (r) {
-          return { date: (r[cDate] || '').split(' ')[0], member: r[cMem], name: r[cName], text: r[cText], stars: r[cStar] };
+          return { date: (r[cDate] || '').split(' ')[0], member: r[cMem], name: r[cName], text: r[cText], stars: r[cStar], branch: branchOf(r[cGame]) };
         }).reverse();
         shown = shown.concat(items); render(shown);
       })
