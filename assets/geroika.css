@@ -1,0 +1,24 @@
+/* Героика: страницы эпизодов в стиле главной (искры, чёрное полотно, оранжевые кнопки) */
+.M63kCb{background:#000 url(84ebf92fd67f899a.webp) 50% 100%/cover no-repeat!important;height:100lvh!important}
+.UtePc{position:relative;isolation:isolate;min-height:100vh;padding-bottom:40px;box-sizing:border-box}
+.UtePc:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:min(1360px,100%);transform:translateX(-50%);background:linear-gradient(90deg,rgba(4,2,1,0),rgba(4,2,1,.88) 7%,rgba(4,2,1,.88) 93%,rgba(4,2,1,0))}
+.UtePc section,.UtePc section .IFuOkc{background:transparent!important}
+.UtePc section:before{background:none!important}
+.UtePc .zfr3Q,.UtePc .zfr3Q *{color:#f6efe8!important}
+.UtePc h1.zfr3Q *,.UtePc h2.zfr3Q *,.UtePc h3.zfr3Q *{color:#fff!important}
+.UtePc section.LB7kq .zfr3Q{text-shadow:0 0 18px rgba(255,120,30,.9),0 0 46px rgba(255,70,0,.6)}
+.UtePc em,.UtePc em *,.UtePc [style*="italic"]{color:#ffc48f!important}
+.UtePc .iwQgFb{background-color:rgba(255,138,52,.6)!important;border-color:rgba(255,138,52,.6)!important}
+.UtePc .t3iYD{box-shadow:0 0 30px 3px rgba(255,110,20,.32),0 0 90px 14px rgba(255,60,0,.16)}
+.UtePc .axx72,.UtePc .U26fgb.L7IXhc{height:auto!important;max-height:none!important;overflow:visible!important}
+.UtePc .U26fgb.L7IXhc{background:none!important;box-shadow:none!important;border:0!important}
+.UtePc .L7IXhc a.FKF6mc{display:flex;align-items:center;justify-content:center;min-height:46px;height:auto!important;box-sizing:border-box;background:#000!important;border:0!important;box-shadow:inset 0 0 0 1px #ff8a34!important;border-radius:0!important;text-decoration:none;transition:background .2s}
+.UtePc .L7IXhc a.FKF6mc p{margin:0!important;font:400 18px/1.2 Oswald,Arial,sans-serif!important;text-transform:uppercase;color:#fff!important}
+.UtePc .L7IXhc a.FKF6mc:hover,.UtePc .L7IXhc a.FKF6mc:focus-visible{background:#ff8a34!important;outline:0}
+.UtePc .L7IXhc a.FKF6mc:hover p,.UtePc .L7IXhc a.FKF6mc:focus-visible p{color:#000!important}
+.UtePc .L7IXhc .wvnY3c{display:none}
+.UtePc svg{color:#ff8a34;fill:currentColor}
+@media(max-width:767px){.UtePc:before{background:rgba(4,2,1,.84)}}
+nav.plFg0c a:not(.bj-on-light),nav.plFg0c a:not(.bj-on-light) *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#s9iPrd:not(.bj-on-light){color:#fff!important}
+section[id="h.4e70c943bb8ee093_41"] .t3iYD{box-shadow:none}
