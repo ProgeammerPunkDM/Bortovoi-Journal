@@ -71,9 +71,6 @@ nav.plFg0c a:not(.bj-on-light),nav.plFg0c a:not(.bj-on-light) *,#s9iPrd:not(.bj-
 #bj-doc .pr .ph img{height:100%;object-fit:cover;object-position:50% 12%}
 #bj-doc .pr p{font-size:16px}
 #bj-doc .stamp{width:max-content;max-width:100%;margin:0 0 26px;padding:7px 16px 8px;border:4px double #a8221b;border-radius:5px;color:#a8221b;font:600 30px/1.12 Oswald,Arial,sans-serif;letter-spacing:.05em;text-align:center;text-transform:uppercase;transform:rotate(-4deg);-webkit-mask:url(stamp-ink.webp) center/100% 100%;mask:url(stamp-ink.webp) center/100% 100%}
-#bj-doc .cult{background:#e2d3b4;color:#8a0000}
-#bj-doc .cult .hd{font-weight:400;text-decoration:underline;text-underline-offset:5px}
-#bj-doc .cult p+.hd{margin-top:28px}
 
 /* ---------- увеличение фото ---------- */
 #bj-doc .zm{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;outline:0;background:none;overflow:hidden;cursor:zoom-out}
@@ -115,3 +112,22 @@ nav.plFg0c a:not(.bj-on-light),nav.plFg0c a:not(.bj-on-light) *,#s9iPrd:not(.bj-
 }
 #bj-doc .fd-men .ph,#bj-doc .np-men .ph,#bj-doc .pr .ph{position:relative}
 #bj-doc .fd-men .ph img,#bj-doc .np-men .ph img,#bj-doc .pr .ph img{position:absolute;inset:0;width:100%;height:100%}
+#bj-doc .np-full .ph,#bj-doc .np-full .blk{aspect-ratio:.8}
+#bj-doc .np-full .ph img{object-position:50% 50%}
+/* пергамент (Нови-Йичин) */
+#bj-doc .pg{width:min(900px,95vw);margin:44px auto 0}
+#bj-doc .pg-in{padding:64px 72px 70px;background:radial-gradient(120% 60px at 50% 0,rgba(84,44,10,.42),transparent),radial-gradient(120% 60px at 50% 100%,rgba(84,44,10,.42),transparent),linear-gradient(90deg,rgba(84,44,10,.42),transparent 38px calc(100% - 38px),rgba(84,44,10,.42)),url(parchment.webp) 0 0/768px;color:#7d0000;font-family:"Old Std BJ",Georgia,serif}
+#bj-doc .pg p{font-size:20px;line-height:1.5;overflow-wrap:break-word}
+#bj-doc .pg p+p{margin-top:13px}
+#bj-doc .pg p.hd{font-weight:700;font-size:25px;line-height:1.25}
+#bj-doc .pg p+.hd{margin-top:30px}
+/* закрыть документ сверху */
+#bj-doc .tx{position:fixed;z-index:20;top:calc(62px + env(safe-area-inset-top));right:max(12px,calc(50vw - 560px));display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0 0 3px;border:1px solid #d9bf8a;border-radius:50%;background:#000;color:#d9bf8a;font:400 30px/1 Arial,sans-serif;text-decoration:none}
+#bj-doc .tx:hover,#bj-doc .tx:focus-visible{background:#d9bf8a;color:#000}
+@media(max-width:700px){
+#bj-doc .pg{margin-top:34px}
+#bj-doc .pg-in{padding:38px 26px 44px;background-size:auto,auto,auto,520px}
+#bj-doc .pg p{font-size:18px;line-height:1.45}
+#bj-doc .pg p.hd{font-size:21px}
+#bj-doc .tx{top:calc(56px + env(safe-area-inset-top));right:8px}
+}
