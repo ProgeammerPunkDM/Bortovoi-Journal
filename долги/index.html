@@ -134,7 +134,7 @@ button.ed{margin-top:14px;border:0;min-height:48px;cursor:pointer}
   }
   $('sp').addEventListener('input', function(){ special(); try { localStorage.setItem(KEY, $('sp').value); } catch (e) {} });
   function post(){
-    var q = [[], [], [], [], []], o = '#Отчет по [Бортовому журналу](' + SITE + ') ' + bjWeek() + ' неделя\n' + bday() + '\n', up = [], nw = [];
+    var q = [[], [], [], [], []], o = '#Отчет по [Бортовому журналу](' + SITE + ') ' + bjWeek() + ' неделя\n', up = [], nw = [];
     debts.forEach(function(r){ q[zone(r)].push(r); });
     done.forEach(function(r){ if (r.sent && days(r.sent) >= 0 && days(r.sent) < 7) (r.isNew ? nw : up).push(r.game); });
     o += '\nОбновления :  \n' + up.map(function(x){ return x + '\n'; }).join('') + '\nНовые страницы: \n' + nw.map(function(x){ return x + '\n'; }).join('') + '\nСписок ожидания:\n';
