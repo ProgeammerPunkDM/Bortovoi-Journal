@@ -1,0 +1,117 @@
+/* Енный фронт: страницы миссий — газетные вырезки (.np) и отчёты в папках (.fd) */
+@font-face{font-family:"PT Mono BJ";src:url(fonts/PTMono-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:"PT Mono BJ";src:url(fonts/PTMono-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA;font-display:swap}
+@font-face{font-family:"PT Mono BJ";src:url(fonts/PTMono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:"Old Std BJ";src:url(fonts/OldStandard-400-normal-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:"Old Std BJ";src:url(fonts/OldStandard-400-normal-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:"Old Std BJ";font-weight:700;src:url(fonts/OldStandard-700-normal-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:"Old Std BJ";font-weight:700;src:url(fonts/OldStandard-700-normal-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:"Old Std BJ";font-style:italic;src:url(fonts/OldStandard-400-italic-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:"Old Std BJ";font-style:italic;src:url(fonts/OldStandard-400-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+nav.plFg0c a:not(.bj-on-light),nav.plFg0c a:not(.bj-on-light) *,#s9iPrd:not(.bj-on-light){color:#fff!important}
+#bj-doc{position:relative;background:#000;padding:96px 0 64px;overflow:hidden;color:#25221c}
+#bj-doc *{box-sizing:border-box}
+#bj-doc h1,#bj-doc h2,#bj-doc p,#bj-doc ul,#bj-doc figure{margin:0;padding:0}
+#bj-doc .rd{background:#000;color:#000}
+#bj-doc .blk{display:block;width:100%;background:#000}
+#bj-doc .ph{display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;background:none;font:inherit;color:inherit;cursor:zoom-in;-webkit-appearance:none;appearance:none}
+#bj-doc .ph img{display:block;width:100%;height:auto}
+#bj-doc .ph:focus-visible{outline:3px solid #234a7d;outline-offset:3px}
+#bj-doc .bk{display:flex;align-items:center;width:max-content;max-width:94vw;min-height:48px;margin:44px auto 0;padding:10px 26px;border:1px solid #d9bf8a;border-radius:4px;color:#d9bf8a;font:400 16px/1.3 "PT Mono BJ","Courier New",monospace;text-align:center;text-decoration:none}
+#bj-doc .bk:hover,#bj-doc .bk:focus-visible{background:#d9bf8a;color:#000}
+
+/* ---------- вырезки ---------- */
+#bj-doc .np{transform:rotate(var(--r));width:min(1040px,95vw);margin:0 auto;filter:drop-shadow(0 5px 9px rgba(120,120,120,.28))}
+#bj-doc .np+.np{margin-top:26px}
+#bj-doc .np-in{padding:44px 48px 48px;background:url(newsprint.webp) 0 0/640px;color:#1d1a15;font-family:"Old Std BJ",Georgia,serif}
+#bj-doc .np h1{padding-bottom:20px;border-bottom:4px double #1d1a15;font:700 clamp(33px,6.6vw,76px)/1.02 "Old Std BJ",Georgia,serif;letter-spacing:-.01em;text-align:center;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word;color:inherit}
+#bj-doc .np h2{padding-bottom:10px;margin-bottom:22px;border-bottom:1px solid #1d1a15;font:700 clamp(23px,3vw,32px)/1.15 "Old Std BJ",Georgia,serif;text-align:center;color:inherit}
+#bj-doc .np-lead{display:grid;grid-template-columns:1fr 1.25fr;gap:30px;align-items:center;padding:26px 0;border-bottom:1px solid #1d1a15}
+#bj-doc .np-lead p{font:700 23px/1.36 "Old Std BJ",Georgia,serif}
+#bj-doc .np-lead p+p{margin-top:14px;font-weight:400;font-style:italic}
+#bj-doc .np-big{padding:26px 0 0}
+#bj-doc .np-cols{columns:3 250px;column-gap:32px;column-rule:1px solid #8c816a;margin-top:26px}
+#bj-doc .np-cols p{font-size:18.5px;line-height:1.42;text-align:justify;text-indent:1.3em;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+#bj-doc .np-cols p.sub{margin-bottom:6px;font-weight:700;font-size:22px;text-align:left;text-indent:0}
+#bj-doc .np figure{position:relative;break-inside:avoid}
+#bj-doc .np-cols figure{margin:12px 0 14px}
+#bj-doc .np .ph{position:relative;border:1px solid #2a251c;isolation:isolate;background:#e3d8bd}
+#bj-doc .np .ph img{filter:grayscale(1) contrast(1.22) brightness(1.08);mix-blend-mode:multiply}
+#bj-doc .np .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(20,16,10,.5) .55px,transparent .95px) 0 0/3px 3px;opacity:.55;pointer-events:none}
+#bj-doc .np-men{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:22px;list-style:none}
+#bj-doc .np-men li{margin:0;padding:0;font:italic 400 19px/1.2 "Old Std BJ",Georgia,serif;text-align:center}
+#bj-doc .np-men .ph,#bj-doc .np-men .blk{aspect-ratio:.72;margin-bottom:9px}
+#bj-doc .np-men .ph img{height:100%;object-fit:cover;object-position:50% 15%}
+#bj-doc .np-small{width:min(860px,91vw)}
+
+/* ---------- отчёты в папке ---------- */
+#bj-doc .fd{width:min(980px,96vw);margin:0 auto;font-family:"PT Mono BJ","Courier New",monospace}
+#bj-doc .fd-tab{width:max-content;padding:9px 28px 7px;border-radius:9px 9px 0 0;background:#c9ab70;font-size:16px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
+#bj-doc .fd-in{padding:44px 16px 16px;border-radius:0 9px 9px 9px;background:#c9ab70}
+#bj-doc .sh{position:relative;padding:40px 52px 46px;background:#f3ecdb;box-shadow:0 2px 6px rgba(50,35,10,.4)}
+#bj-doc .sh+.sh{margin-top:20px}
+#bj-doc .sh.cl+.sh.cl,#bj-doc .sh+.sh.cl{margin-top:52px}
+#bj-doc .sh::after{content:"";display:block;clear:both}
+#bj-doc .fd h1{padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid #a99c80;font:400 clamp(23px,3.6vw,36px)/1.2 "PT Mono BJ","Courier New",monospace;text-transform:uppercase;overflow-wrap:break-word;color:inherit}
+#bj-doc .fd h2{margin-bottom:18px;font:400 20px/1.35 "PT Mono BJ","Courier New",monospace;text-transform:uppercase;overflow-wrap:break-word;color:inherit}
+#bj-doc .fd p{font-size:17px;line-height:1.6;overflow-wrap:break-word}
+#bj-doc .fd p+p{margin-top:14px}
+#bj-doc .fd p.hd{font-size:20px;line-height:1.4}
+#bj-doc .fd-men{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:18px;margin:22px 0 30px!important;list-style:none}
+#bj-doc .fd-men li{margin:0;padding:0;font-size:15px;line-height:1.3;text-align:center;overflow-wrap:break-word}
+#bj-doc .fd .ph,#bj-doc .fd-men .blk{border:7px solid #fffdf7;box-shadow:0 2px 6px rgba(50,35,10,.38)}
+#bj-doc .fd-men .ph,#bj-doc .fd-men .blk{aspect-ratio:.68;margin-bottom:10px}
+#bj-doc .fd-men .ph img{height:100%;object-fit:cover;object-position:50% 20%}
+#bj-doc .cp{position:relative;width:min(44%,330px);margin:-54px 0 18px 34px!important;float:right;transform:rotate(1.4deg)}
+#bj-doc .cp.wide{float:none;width:auto;max-width:640px;margin:-54px auto 30px!important;transform:rotate(-.8deg)}
+#bj-doc .cp svg{position:absolute;z-index:1;left:26px;top:-19px;width:34px;height:auto;filter:drop-shadow(2px 2px 1.5px rgba(0,0,0,.38));pointer-events:none}
+#bj-doc .cp figcaption{padding-top:10px;font-size:14px;line-height:1.4}
+#bj-doc .pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px}
+#bj-doc .pr .ph{aspect-ratio:1;margin-bottom:12px}
+#bj-doc .pr .ph img{height:100%;object-fit:cover;object-position:50% 12%}
+#bj-doc .pr p{font-size:16px}
+#bj-doc .stamp{width:max-content;max-width:100%;margin:0 0 26px;padding:7px 16px 8px;border:4px double #a8221b;border-radius:5px;color:#a8221b;font:600 30px/1.12 Oswald,Arial,sans-serif;letter-spacing:.05em;text-align:center;text-transform:uppercase;transform:rotate(-4deg);-webkit-mask:url(stamp-ink.webp) center/100% 100%;mask:url(stamp-ink.webp) center/100% 100%}
+#bj-doc .cult{background:#e2d3b4;color:#8a0000}
+#bj-doc .cult .hd{font-weight:400;text-decoration:underline;text-underline-offset:5px}
+#bj-doc .cult p+.hd{margin-top:28px}
+
+/* ---------- увеличение фото ---------- */
+#bj-doc .zm{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;outline:0;background:none;overflow:hidden;cursor:zoom-out}
+#bj-doc .zm[open]{display:flex;align-items:center;justify-content:center}
+#bj-doc .zm::backdrop{background:rgba(0,0,0,.93)}
+#bj-doc .zm button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:48px;height:48px;padding:0 0 4px;border:1px solid #d9bf8a;border-radius:50%;background:#000;color:#d9bf8a;font:400 30px/1 Arial,sans-serif;cursor:pointer}
+
+@media(max-width:700px){
+#bj-doc{padding:78px 0 48px}
+#bj-doc .np-in{padding:26px 18px 30px}
+#bj-doc .np h1{padding-bottom:14px}
+#bj-doc .np-lead{grid-template-columns:1fr;gap:18px;padding:18px 0}
+#bj-doc .np-lead p{font-size:20px}
+#bj-doc .np-big{padding-top:18px}
+#bj-doc .np-cols{margin-top:18px}
+#bj-doc .np-cols p{font-size:18px;text-align:left}
+#bj-doc .np:not(.np-small){transform:none}
+#bj-doc .np-men{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 14px}
+#bj-doc .np-men li{grid-column:span 3;font-size:17px}
+#bj-doc .np-men[style*="--n:5"] li{grid-column:span 2;font-size:16px}
+#bj-doc .np-men[style*="--n:5"] li:nth-child(4){grid-column:2/span 2}
+#bj-doc .fd-tab{font-size:14px;padding:8px 20px 6px}
+#bj-doc .fd-in{padding:34px 7px 7px}
+#bj-doc .sh{padding:24px 16px 28px}
+#bj-doc .fd p{font-size:15px;line-height:1.55}
+#bj-doc .fd p.hd{font-size:17px}
+#bj-doc .fd h2{font-size:17px}
+#bj-doc .fd-men{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 10px}
+#bj-doc .fd-men li{grid-column:span 2;font-size:13px}
+#bj-doc .fd-men[style*="--n:5"] li:nth-child(4){grid-column:2/span 2}
+#bj-doc .fd .ph,#bj-doc .fd-men .blk{border-width:5px}
+#bj-doc .sh+.sh.cl{margin-top:44px!important}
+#bj-doc .cp{float:none;width:78%;margin:-38px auto 24px!important}
+#bj-doc .cp.wide{margin:-38px 0 24px!important}
+#bj-doc .cp svg{left:16px;top:-13.4px;width:24px}
+#bj-doc .pr{gap:24px 14px}
+#bj-doc .pr p{font-size:13.5px;line-height:1.45}
+#bj-doc .stamp{font-size:23px;margin-bottom:20px}
+}
+#bj-doc .fd-men .ph,#bj-doc .np-men .ph,#bj-doc .pr .ph{position:relative}
+#bj-doc .fd-men .ph img,#bj-doc .np-men .ph img,#bj-doc .pr .ph img{position:absolute;inset:0;width:100%;height:100%}
