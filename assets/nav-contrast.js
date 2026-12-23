@@ -47,6 +47,9 @@
     for (var k = 0; k < list.length; k++) {
       var el = list[k]; if (hd && hd.contains(el) && el !== document.body) continue;
       if (el.closest('button,[role=button]')) continue;
+      if (el.closest('[data-nav-skip]')) continue;   // мелкие украшения с прозрачным фоном
+      var sp = el.closest('[data-nav-split]');       // блок: сверху тёмный, ниже указанной доли высоты светлый (берег моря)
+      if (sp) { var sr = sp.getBoundingClientRect(); return (y - sr.top) / sr.height > +sp.dataset.navSplit ? .8 : .1; }
       var es = getComputedStyle(el); if (es.visibility === 'hidden' || +es.opacity < .05) continue;
       if (el.tagName === 'IMG' || el.tagName === 'VIDEO' || el.tagName === 'CANVAS') return .3;   // фото — считаем тёмным
       var cs = es, pre = getComputedStyle(el, '::before');

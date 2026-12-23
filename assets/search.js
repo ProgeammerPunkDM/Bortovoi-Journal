@@ -69,7 +69,7 @@
     b.addEventListener('click', open); host.appendChild(b);
     // цвет как у пунктов меню (они темнеют на светлом фоне)
     var raf = 0;
-    function sync(){ raf = 0; var ref = innerWidth < 768 ? (document.getElementById('s9iPrd') || document.querySelector('.nav .burger')) : (document.querySelector('nav.plFg0c a:not([aria-current]), .nav ul a:not(.cur)'));
+    function sync(){ raf = 0; var ref = innerWidth < 768 ? (document.getElementById('s9iPrd') || document.querySelector('.nav .burger')) : ([].slice.call(document.querySelectorAll('nav.plFg0c a:not([aria-current]), .nav ul a:not(.cur)')).filter(function(a){ var r = a.getBoundingClientRect(); return r.width && r.top < 60; }).pop() || document.querySelector('nav.plFg0c a:not([aria-current]), .nav ul a:not(.cur)'));
       if (!ref) return; var light = ref.classList.contains('bj-on-light'); b.classList.toggle('lt', light); b.style.color = light ? '#111' : getComputedStyle(ref).color; }
     function req(){ if (!raf) raf = requestAnimationFrame(sync); }
     addEventListener('scroll', function(){ setTimeout(req, 300); }, {passive: true}); addEventListener('resize', req); addEventListener('load', function(){ setTimeout(req, 400); });
