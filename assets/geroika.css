@@ -22,3 +22,5 @@
 nav.plFg0c a:not(.bj-on-light),nav.plFg0c a:not(.bj-on-light) *{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 #s9iPrd:not(.bj-on-light){color:#fff!important}
 section[id="h.4e70c943bb8ee093_41"] .t3iYD{box-shadow:none}
+.UtePc .L7IXhc a[data-soon],.UtePc .L7IXhc a[data-soon]:hover{background:#000!important;box-shadow:inset 0 0 0 1px #6b3513!important;cursor:default;pointer-events:none}
+.UtePc .L7IXhc a[data-soon] p{color:#c9a88f!important;text-transform:none}
