@@ -50,6 +50,7 @@ h2 small{font-weight:300;font-size:17px;color:#47606c}
 .days{white-space:nowrap}
 .post p{margin:0 0 12px}
 .post textarea{display:block;width:100%;min-height:420px;padding:16px;border:1px solid #9bb3c0;border-radius:8px;font:400 16px/1.5 Carlito,Calibri,Arial,sans-serif;color:#212121;background:#f5fafc;resize:vertical}
+.post textarea.sp{min-height:150px;background:#fff}
 button.ed{margin-top:14px;border:0;min-height:48px;cursor:pointer}
 .ed.sec{background:none;color:#0d3859;border:1px solid #0d3859}.ed.sec:hover{background:#eef5f8}
 .msg{padding:18px 0;font-size:18px}
@@ -71,6 +72,9 @@ button.ed{margin-top:14px;border:0;min-height:48px;cursor:pointer}
 <div id="open"></div>
 <details id="dn" hidden><summary></summary><ul class="d" id="done"></ul></details>
 <section class="post" id="post" hidden>
+<h2><label for="sp">Особое положение</label></h2>
+<p>Одна игра на строку, например: «Фронт Африка: без финальной игры непонятно, от чьего лица писать». Текст сразу попадает в пост ниже и сохраняется на этом устройстве.</p>
+<textarea id="sp" class="sp" spellcheck="false"></textarea>
 <h2>Пост для «Подслушано»</h2>
 <p>Собран из таблицы. Здесь можно дописать своё перед копированием.</p>
 <textarea id="txt" aria-label="Текст поста" spellcheck="false"></textarea>
@@ -121,6 +125,14 @@ button.ed{margin-top:14px;border:0;min-height:48px;cursor:pointer}
   var SITE = 'https://progeammerpunkdm.github.io/Bortovoi-Journal/';
   // текст с ссылками вида [слова](адрес) → HTML, чтобы ссылка вставлялась и туда, где такая запись не понимается
   function rich(t){ return esc(t).replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>').replace(/\n/g, '<br>'); }
+  // «Особое положение»: заметки из таблицы + строки из своей рамки. Меняется только этот блок, правки в остальном посте остаются
+  var noted = [], KEY = 'bj-dolgi-special';
+  try { $('sp').value = localStorage.getItem(KEY) || ''; } catch (e) {}
+  function special(){
+    var a = noted.concat($('sp').value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean)), t = $('txt').value.replace(/\n*\nОсобое положение:(?:\n[^\n]+)*/, '').replace(/\n+$/, '\n');
+    $('txt').value = t + (a.length ? '\n\nОсобое положение:\n' + a.join('\n') + '\n' : '');
+  }
+  $('sp').addEventListener('input', function(){ special(); try { localStorage.setItem(KEY, $('sp').value); } catch (e) {} });
   function post(){
     var q = [[], [], [], [], []], o = '#Отчет по [Бортовому журналу](' + SITE + ') ' + bjWeek() + ' неделя\n' + bday() + '\n', up = [], nw = [];
     debts.forEach(function(r){ q[zone(r)].push(r); });
@@ -128,8 +140,8 @@ button.ed{margin-top:14px;border:0;min-height:48px;cursor:pointer}
     o += '\nОбновления :  \n' + up.map(function(x){ return x + '\n'; }).join('') + '\nНовые страницы: \n' + nw.map(function(x){ return x + '\n'; }).join('') + '\nСписок ожидания:\n';
     if (q[0].length) o += '\nЗеленая зона:\n' + q[0].map(function(r){ return r.game + ' ' + r.wk + ' нед\n'; }).join('');
     [1, 2].forEach(function(k){ if (q[k].length) o += '\n\n' + Z[k].n + ':\n' + q[k].map(function(r){ return r.game + ' -- ' + r.wk + ' нед' + (r.writer ? '  ' + r.writer : '') + '\n'; }).join(''); });
-    if (q[3].length) o += '\n\nОсобое положение:\n' + q[3].map(function(r){ return r.game + ': ' + r.note + '\n'; }).join('');
-    $('txt').value = o; $('post').hidden = false;
+    noted = q[3].map(function(r){ return r.game + ': ' + r.note; });
+    $('txt').value = o; special(); $('post').hidden = false;
   }
   $('cp').addEventListener('click', function(){
     var t = $('txt'), b = this;
