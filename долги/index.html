@@ -28,6 +28,7 @@ a{color:inherit}button{font:inherit;color:inherit}
 main{padding:104px 0 64px}
 h1{margin:0;font-weight:300;font-size:clamp(36px,6vw,58px);line-height:1.1;text-transform:uppercase}
 .sum{margin:10px 0 26px;font-size:20px}
+.bd{margin:-18px 0 26px;font-size:18px;color:#47606c}
 .who{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .who button{min-height:44px;padding:8px 16px;border:1px solid #0d3859;border-radius:999px;background:none;color:#0d3859;font-size:16px;cursor:pointer}
 .who button[aria-pressed="true"]{background:#0d3859;color:#fff}
@@ -65,6 +66,7 @@ button.ed{margin-top:14px;border:0;min-height:48px;cursor:pointer}
 <main><div class="wrap">
 <h1>Долги по играм</h1>
 <p class="sum" id="sum" aria-live="polite">Загружаю список…</p>
+<p class="bd" id="bd"></p>
 <div class="who" id="who" hidden></div>
 <div id="open"></div>
 <details id="dn" hidden><summary></summary><ul class="d" id="done"></ul></details>
@@ -109,8 +111,18 @@ button.ed{margin-top:14px;border:0;min-height:48px;cursor:pointer}
   function days(at){ return Math.round((new Date().setHours(0, 0, 0, 0) - at) / 864e5); }
   // номер недели журнала: первая неделя началась в понедельник 2 марта 2026
   function bjWeek(){ var d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 2, 2)) / 6048e5) + 1; }
+  // день рождения БЖ — 2 марта (первый — 2026)
+  function bday(){
+    var d = new Date(), t = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()), y = d.getFullYear(); if (Date.UTC(y, 2, 2) < t) y++;
+    var n = Math.round((Date.UTC(y, 2, 2) - t) / 864e5), a = y - 2026;
+    return n ? 'До дня рождения БЖ (2 марта): ' + n + ' ' + plural(n, 'день', 'дня', 'дней') : 'Сегодня день рождения БЖ! Журналу ' + a + ' ' + plural(a, 'год', 'года', 'лет');
+  }
+  $('bd').textContent = bday();
+  var SITE = 'https://progeammerpunkdm.github.io/Bortovoi-Journal/';
+  // текст с ссылками вида [слова](адрес) → HTML, чтобы ссылка вставлялась и туда, где такая запись не понимается
+  function rich(t){ return esc(t).replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>').replace(/\n/g, '<br>'); }
   function post(){
-    var q = [[], [], [], [], []], o = '#Отчет по Бортовому журналу ' + bjWeek() + ' неделя\n', up = [], nw = [];
+    var q = [[], [], [], [], []], o = '#Отчет по [Бортовому журналу](' + SITE + ') ' + bjWeek() + ' неделя\n' + bday() + '\n', up = [], nw = [];
     debts.forEach(function(r){ q[zone(r)].push(r); });
     done.forEach(function(r){ if (r.sent && days(r.sent) >= 0 && days(r.sent) < 7) (r.isNew ? nw : up).push(r.game); });
     o += '\nОбновления :  \n' + up.map(function(x){ return x + '\n'; }).join('') + '\nНовые страницы: \n' + nw.map(function(x){ return x + '\n'; }).join('') + '\nСписок ожидания:\n';
@@ -123,7 +135,8 @@ button.ed{margin-top:14px;border:0;min-height:48px;cursor:pointer}
     var t = $('txt'), b = this;
     function ok(){ b.textContent = 'Скопировано'; setTimeout(function(){ b.textContent = 'Скопировать пост'; }, 2000); }
     function old(){ t.focus(); t.select(); t.setSelectionRange(0, t.value.length); if (document.execCommand('copy')) ok(); else b.textContent = 'Выделено, скопируй вручную'; }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(ok, old); else old();
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) navigator.clipboard.write([new ClipboardItem({'text/plain': new Blob([t.value], {type: 'text/plain'}), 'text/html': new Blob([rich(t.value)], {type: 'text/html'})})]).then(ok, old);
+    else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(ok, old); else old();
   });
   function ago(r){ if (!r.at) return r.date ? 'дату не удалось прочитать, нужна вида 23.12.2026' : 'нет даты игры'; var n = days(r.at); return n < 0 ? 'дата ещё не наступила, проверь год' : 'долг лежит ' + n + ' ' + plural(n, 'день', 'дня', 'дней') + ' (' + r.wk + ' нед)'; }
   var debts = [], done = [], who = '';
