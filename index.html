@@ -124,6 +124,14 @@ img[data-rot]{transition:opacity .22s ease}
 .sfind input{font:inherit;font-size:16px;padding:8px 14px;border:1px solid #c9dbe3;border-radius:999px;width:min(320px,100%);min-height:44px}
 .sfind input:focus{outline:2px solid #48acf9;outline-offset:1px;border-color:#48acf9}
 .sfind span{color:#47606c;font-size:15px}
+/* отзывы в анкете мастера */
+.mtabs{display:flex;gap:8px;margin:0 0 6px}
+.mtabs button{min-height:44px;padding:8px 18px;border:1px solid #08263a;border-radius:999px;background:none;color:#08263a;font:400 16px/1.2 Oswald,Arial,sans-serif;cursor:pointer}
+.mtabs button[aria-pressed="true"]{background:#08263a;color:#fff}
+.mtabs button:focus-visible{outline:2px solid #48acf9;outline-offset:2px}
+.games.mg .rst{white-space:nowrap;font-size:16px;color:#08263a}
+.games.mg .rtx{margin-top:6px;font-size:17px;line-height:1.5;color:#08263a;white-space:pre-line;overflow-wrap:break-word}
+.games.mg .rno{font-size:17px;color:#08263a}
 /* --- системы --- */
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{border:1px solid transparent;background:none;cursor:pointer;padding:5px 8px;border-radius:4px;font-size:16px;min-height:34px}
@@ -385,7 +393,30 @@ function sparkle(host){
     (m.former ? former : chips).appendChild(b);
   });
   var you = document.createElement('span'); you.className = 'you'; you.textContent = '+ тут можешь быть и ты'; chips.appendChild(you);
+  var revP = null;
+  function loadReviews(){
+    if (revP) return revP;
+    revP = fetch('https://docs.google.com/spreadsheets/d/1fHhWI_Z-gSVcfU3qCijGNX1WKtaPeuHhk6LaiiJXQw8/gviz/tq?tqx=out:csv&headers=1').then(function(r){ if (!r.ok) throw 0; return r.text(); }).then(function(t){
+      var rows = [], row = [], f = '', q = false;
+      for (var i = 0; i < t.length; i++) { var c = t[i];
+        if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+        else if (c === '"') q = true; else if (c === ',') { row.push(f); f = ''; }
+        else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; } else if (c !== '\r') f += c; }
+      if (f || row.length) { row.push(f); rows.push(row); }
+      var head = rows.shift() || [];
+      function col(re){ for (var i = 0; i < head.length; i++) if (re.test(head[i])) return i; return -1; }
+      var cD = col(/отметка|timestamp|врем/i), cN = col(/обращат/i), cG = col(/игр/i), cT = col(/^отзыв/i), cS = col(/звезд|звёзд/i), cH = col(/скрыт|hide/i);
+      function when(d){ var m = /(\d+)\.(\d+)\.(\d+)(?: (\d+):(\d+):(\d+))?/.exec(d || ''); return m ? +new Date(m[3], m[2] - 1, m[1], m[4] || 0, m[5] || 0, m[6] || 0) : 0; }
+      return rows.filter(function(r){ return !(cH >= 0 && r[cH]) && r[cT]; }).map(function(r){
+        var m = /\(([^()]*\/)\)\s*$/.exec(r[cG] || '');
+        return {page: m ? m[1] : '', name: r[cN], date: (r[cD] || '').split(' ')[0], at: when(r[cD]), text: r[cT], stars: r[cS]};
+      }).sort(function(a, b){ return b.at - a.at; });
+    });
+    revP.catch(function(){ revP = null; });
+    return revP;
+  }
   function toggle(i, b){
+    panel.style.maxHeight = '';
     document.querySelectorAll('.chip[aria-expanded="true"]').forEach(function(x){ x.setAttribute('aria-expanded', 'false'); });
     if (cur === i) { panel.classList.remove('open'); cur = null; return; }
     cur = i; b.setAttribute('aria-expanded', 'true');
@@ -396,6 +427,7 @@ function sparkle(host){
     panel.innerHTML = '<div class="card dark"><div class="mhead">' + avatar(m, 'ava') +
       '<div><h3>' + esc(m.emoji) + ' ' + esc(m.name) + roleBadge(m) + (m.former ? ' <small style="font-size:15px;color:#777">(бывший мастер)</small>' : '') + '</h3>' +
       '<div class="counts">' + gs.length + ' ' + plural(gs.length, 'игра', 'игры', 'игр') + ': ' + counts + '</div></div></div>' +
+      '<div class="mtabs"><button type="button" data-v="g" aria-pressed="true">Игры</button><button type="button" data-v="r" aria-pressed="false">Отзывы</button></div>' +
       '<ul class="games mg"></ul><div class="mpager" hidden><button type="button" class="pv" aria-label="Предыдущие">‹</button><span class="dots"></span><button type="button" class="nx" aria-label="Следующие">›</button></div></div>';
     function li(g){
         var br = (BRANCH[g.title] || {})[m.name];
@@ -403,20 +435,39 @@ function sparkle(host){
           (g.blurb ? '<div class="b">(' + esc(g.blurb) + ')</div>' : '') +
           (g.systems.length ? '<div class="m">Система: ' + g.systems.map(sysName).join(', ') + '</div>' : '') + '</li>';
       }
-    var PER = 5, pg = 0, pages = Math.ceil(gs.length / PER), ul = panel.querySelector('.mg'), pgr = panel.querySelector('.mpager'), dts = pgr.querySelector('.dots');
+    var src = gs, view = 'g', PER = 5, pg = 0, pages = Math.ceil(gs.length / PER), ul = panel.querySelector('.mg'), pgr = panel.querySelector('.mpager'), dts = pgr.querySelector('.dots');
     function draw(dir){
       ul.className = 'games mg' + (dir ? ' go' + (dir > 0 ? 'R' : 'L') : '');
-      ul.innerHTML = gs.slice(pg * PER, pg * PER + PER).map(li).join('');
+      ul.innerHTML = src.slice(pg * PER, pg * PER + PER).map(view === 'r' ? rli : li).join('') || (view === 'r' ? '<li class="rno">' + note + '</li>' : '');
       var items = ul.querySelectorAll('li');
       items.forEach(function(x, k){ x.style.animationDelay = (k * 45) + 'ms'; x.addEventListener('animationend', function(){ x.style.animation = 'none'; }, {once: true}); });
       // страховка: если анимация не сработала, всё равно показать
       clearTimeout(draw.t); draw.t = setTimeout(function(){ items.forEach(function(x){ x.style.animation = 'none'; x.style.opacity = 1; x.style.transform = 'none'; }); }, items.length * 45 + 700);
-      if (pages > 1 && !ul.style.minHeight) ul.style.minHeight = ul.offsetHeight + 'px';  // высота не прыгает при листании
+      if (view === 'g' && pages > 1 && !ul.style.minHeight) ul.style.minHeight = ul.offsetHeight + 'px';  // высота не прыгает при листании
       ul.style.alignContent = 'start';
       pgr.hidden = pages < 2;
       pgr.querySelector('.pv').disabled = pg === 0; pgr.querySelector('.nx').disabled = pg === pages - 1;
       dts.innerHTML = Array.from({length: pages}, function(_, k){ return '<button type="button" class="' + (k === pg ? 'on' : '') + '" aria-label="Страница ' + (k + 1) + '"></button>'; }).join('');
     }
+    // отзывы по играм мастера (та же таблица, что и на страницах игр)
+    var revs = null, note = 'Загружаю отзывы…', tabs = panel.querySelector('.mtabs');
+    function rli(r){
+      var n = parseInt(r.stars, 10) || 0;
+      return '<li><div class="t">' + gameTitle(r.game) + (n ? ' <span class="rst" aria-label="' + n + ' из 10">★ ' + n + '/10</span>' : '') + '</div>' +
+        '<div class="m">' + esc(r.name || 'Аноним') + (r.date ? ', ' + esc(r.date) : '') + '</div><div class="rtx">' + esc(r.text) + '</div></li>';
+    }
+    function tab(v){
+      view = v; src = v === 'r' ? revs || [] : gs; PER = v === 'r' ? 3 : 5; pg = 0; pages = Math.ceil(src.length / PER);
+      ul.style.minHeight = ''; panel.style.maxHeight = v === 'r' ? 'none' : '';
+      tabs.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === v); });
+      draw(0);
+    }
+    tabs.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b && b.dataset.v !== view) tab(b.dataset.v); });
+    loadReviews().then(function(all){
+      revs = []; all.forEach(function(r){ gs.forEach(function(g){ if (g.href && r.page === g.href) revs.push({game: g, name: r.name, date: r.date, text: r.text, stars: r.stars}); }); });
+      note = 'По играм этого мастера отзывов пока нет';
+      tabs.querySelector('[data-v="r"]').textContent = 'Отзывы: ' + revs.length;
+    }, function(){ note = 'Не получилось загрузить отзывы. Проверьте интернет и обновите страницу.'; }).then(function(){ if (view === 'r') tab('r'); });
     function goP(p){ if (p < 0 || p >= pages || p === pg) return; var d = p > pg ? 1 : -1; pg = p; draw(d); }
     pgr.querySelector('.pv').addEventListener('click', function(e){ e.stopPropagation(); goP(pg - 1); });
     pgr.querySelector('.nx').addEventListener('click', function(e){ e.stopPropagation(); goP(pg + 1); });

@@ -23,6 +23,7 @@
   '#bj-sov li b{display:block;font:400 17px/1.25 Comfortaa,"Trebuchet MS",Arial,sans-serif;color:#1a2147}' +
   '#bj-sov li i{font-style:normal;display:inline-block;margin:4px 8px 0 0;padding:0 8px;border-radius:9px;background:#e3e8f7;color:#243162;font-size:12px;line-height:19px}' +
   '#bj-sov li span{font:300 14px/1.4 Oswald,Arial,sans-serif;color:#555}' +
+  '#bj-sov li a.rnd{display:flex;align-items:center;gap:12px;min-height:44px;box-sizing:border-box;border-bottom:1px solid #e6e8ef;border-radius:8px 8px 0 0}#bj-sov li a.rnd svg{flex:none;width:24px;height:24px;fill:none;stroke:#243162;stroke-width:1.8;stroke-linejoin:round}#bj-sov li a.rnd circle{fill:#243162;stroke:none}' +
   '#bj-sov .no{padding:16px 14px;color:#777;font-size:16px;text-align:center}' +
   '@media(prefers-reduced-motion:no-preference){#bj-sov.on .box{animation:bjSIn .18s ease-out}}@keyframes bjSIn{from{opacity:0;transform:translateY(-10px)}}';
   var st = document.createElement('style'); st.id = 'bj-search-css'; st.textContent = css; document.head.appendChild(st);
@@ -46,15 +47,21 @@
     });
   }
   function mark(){ var as = list.querySelectorAll('a'); as.forEach(function(a, i){ a.classList.toggle('sel', i === sel); }); if (as[sel]) as[sel].scrollIntoView({block: 'nearest'}); }
+  // «Читать случайную историю»: любая игра на этом сайте, кроме открытой сейчас
+  function rnd(){
+    var here = decodeURI(location.href.split(/[?#]/)[0]).replace(/index\.html$/, ''), p = G.filter(function(g){ return g.h && !/^https?:/.test(g.h) && here.indexOf('/' + g.h) < 0; });
+    return url(p[Math.floor(Math.random() * p.length)].h);
+  }
+  var DICE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.3" cy="8.3" r="1.6"/><circle cx="15.7" cy="8.3" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8.3" cy="15.7" r="1.6"/><circle cx="15.7" cy="15.7" r="1.6"/></svg>';
   function url(h){ return !h ? null : (/^https?:/.test(h) ? h : BASE + h); }
   function render(){
     var v = norm(inp.value.trim()); sel = 0;
     var r = !v ? G.slice() : G.filter(function(g){ return norm(g.t).indexOf(v) > -1 || norm(g.d).indexOf(v) > -1; });
     if (v) r.sort(function(a, b){ var x = norm(a.t).indexOf(v), y = norm(b.t).indexOf(v); x = x < 0 ? 999 : x; y = y < 0 ? 999 : y; return x - y || a.t.localeCompare(b.t, 'ru'); });
     else r.sort(function(a, b){ return a.t.localeCompare(b.t, 'ru'); });
-    list.innerHTML = r.length ? r.map(function(g){ var u = url(g.h);
+    list.innerHTML = (v ? '' : '<li><a class="rnd" href="' + esc(rnd()) + '">' + DICE + '<b>Читать случайную историю</b></a></li>') + (r.length ? r.map(function(g){ var u = url(g.h);
       return '<li><a href="' + esc(u || '#') + '"' + (u && /^https?:/.test(g.h) ? ' target="_blank" rel="noopener"' : '') + '><b>' + esc(g.t) + '</b><i>' + esc(g.s) + '</i><span>' + esc(g.d) + '</span></a></li>'; }).join('')
-      : '<li class="no">Ничего не нашлось</li>';
+      : '<li class="no">Ничего не нашлось</li>');
     mark();
   }
   function open(q){ if (!ov) build(); ov.classList.add('on'); inp.value = typeof q === 'string' ? q : ''; render(); inp.focus(); setTimeout(function(){ inp.focus(); var n = inp.value.length; try { inp.setSelectionRange(n, n); } catch(e){} }, 30); document.documentElement.style.overflow = 'hidden'; }
