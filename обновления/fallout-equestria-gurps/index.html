@@ -163,7 +163,7 @@ const pages={
  prolog:()=>['Давным-давно в волшебной стране Эквестрии...',body(DATA.prolog)],
  dela:()=>['Выдающиеся пони пустошей',DATA.p1.map((x,i)=>row('delo-'+(i+1),x.n)).join('')+
    `<h2>Выдающиеся пони жители пустошей 2</h2>`+DATA.p2.map((x,i)=>row('delo-'+(DATA.p1.length+i+1),x.n)).join('')],
- radio:()=>['Записи',MAIN.map((x,i)=>(x===DATA.cola?'<hr>':'')+row('radio-'+(i+1),x.n)).join('')],
+ radio:()=>['Записи','<h2>Радиостанция</h2>'+MAIN.map((x,i)=>(x===DATA.cola?'<hr>':'')+row('radio-'+(i+1),x.n)).join('')],
  vegas:()=>['Радиотрансляции Лас-Пегаса',VEGAS.map((x,i)=>row('vegas-'+(i+1),x.n)).join('')],
  lost:()=>[DATA.lost.n,body(DATA.lost.b)+grid('lost',lost.slice(0,LA))+`<h2>${esc(DATA.lost.h)}</h2>`+grid('lost',lost.slice(LA,LA+3),LA)+'<hr><br>'+grid('lost',lost.slice(LA+3),LA+3)],
  foto:()=>['Фотоальбом',grid('foto',foto)+row('mini','ААААААААААААААААААААА')],
