@@ -107,9 +107,10 @@ button.ed{margin-top:14px;border:0;min-height:48px;cursor:pointer}
     {n: 'Без срока', s: 'в пост не попадут, пока нет верной даты игры', c: '#aab', t: function(){ return true; }}];
   function zone(r){ if (r.note) return 3; for (var i = 0; i < 3; i++) if (Z[i].t(r)) return i; return 4; }
   function days(at){ return Math.round((new Date().setHours(0, 0, 0, 0) - at) / 864e5); }
-  function isoWeek(){ var d = new Date(); d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7)); return Math.ceil(((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7); }
+  // номер недели журнала: первая неделя началась в понедельник 2 марта 2026
+  function bjWeek(){ var d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 2, 2)) / 6048e5) + 1; }
   function post(){
-    var q = [[], [], [], [], []], o = '#Отчет по Бортовому журналу ' + isoWeek() + ' неделя\n', up = [], nw = [];
+    var q = [[], [], [], [], []], o = '#Отчет по Бортовому журналу ' + bjWeek() + ' неделя\n', up = [], nw = [];
     debts.forEach(function(r){ q[zone(r)].push(r); });
     done.forEach(function(r){ if (r.sent && days(r.sent) >= 0 && days(r.sent) < 7) (r.isNew ? nw : up).push(r.game); });
     o += '\nОбновления :  \n' + up.map(function(x){ return x + '\n'; }).join('') + '\nНовые страницы: \n' + nw.map(function(x){ return x + '\n'; }).join('') + '\nСписок ожидания:\n';
