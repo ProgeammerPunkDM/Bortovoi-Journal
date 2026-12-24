@@ -42,8 +42,8 @@
   function gradLum(bi){   // только сплошные градиенты; узоры с прозрачными участками (звёзды, блики) пропускаем
     if (/transparent/.test(bi)) return null; var cs = bi.match(/rgba?\([^)]+\)/g); if (!cs) return null; var t = 0, n = 0;
     for (var i = 0; i < cs.length; i++) { var c = parse(cs[i]); if (!c || c.a < .9) return null; t += lum(c); n++; } return n ? t / n : null; }
-  function bgAt(x, y){
-    var hd = header(); root.classList.add('bj-hit'); var list = document.elementsFromPoint(x, y); root.classList.remove('bj-hit');
+  function bgAt(x, y, list){
+    var hd = header();
     for (var k = 0; k < list.length; k++) {
       var el = list[k]; if (hd && hd.contains(el) && el !== document.body) continue;
       if (el.closest('button,[role=button]')) continue;
@@ -64,15 +64,24 @@
   function check(){
     pending = false; var n = nav(); if (!n) return;
     var pts = [].slice.call(n.querySelectorAll('a')).concat([].slice.call(document.querySelectorAll('#s9iPrd,.nav .burger')));
+    var todo = [];
     pts.forEach(function(a){
       var r = a.getBoundingClientRect(); if (!r.width || !r.height || r.bottom < 0 || r.top > 120) return;
-      if (a.tagName === 'A' && !a.classList.contains('bj-on-light')) { var bg = parse(getComputedStyle(a).backgroundColor); if (bg && bg.a > .5) { a.classList.add('bj-nav-cur'); return; } }   // активный пункт со своей подложкой
       if (a.classList.contains('bj-nav-cur')) return;
-      a.classList.toggle('bj-on-light', bgAt(r.left + r.width / 2, r.top + r.height / 2) > THRESHOLD);
+      if (a.tagName === 'A' && !a.classList.contains('bj-on-light')) { var bg = parse(getComputedStyle(a).backgroundColor); if (bg && bg.a > .5) { todo.push({a: a, cur: true}); return; } }   // активный пункт с собственной подложкой не трогаем
+      todo.push({a: a, x: r.left + r.width / 2, y: r.top + r.height / 2});
     });
+    // класс bj-hit пересчитывает стили всей страницы, поэтому включаем его один раз на все кнопки
+    root.classList.add('bj-hit');
+    todo.forEach(function(o){ if (!o.cur) o.list = document.elementsFromPoint(o.x, o.y); });
+    root.classList.remove('bj-hit');
+    todo.forEach(function(o){ if (!o.cur) o.light = bgAt(o.x, o.y, o.list) > THRESHOLD; });
+    todo.forEach(function(o){ if (o.cur) o.a.classList.add('bj-nav-cur'); else o.a.classList.toggle('bj-on-light', o.light); });
   }
-  var pending = false;
-  function schedule(){ if (!pending) { pending = true; requestAnimationFrame(check); } }
+  // не чаще раза в 150 мс; последняя проверка всегда выполняется после остановки прокрутки
+  var pending = false, lastRun = 0;
+  function schedule(){ if (pending) return; pending = true;
+    setTimeout(function(){ requestAnimationFrame(function(){ lastRun = Date.now(); check(); }); }, Math.max(0, 150 - (Date.now() - lastRun))); }
   addEventListener('scroll', schedule, {passive: true}); addEventListener('resize', schedule); addEventListener('load', schedule);
   document.addEventListener('click', function(){ setTimeout(schedule, 60); setTimeout(schedule, 500); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule); else schedule();
