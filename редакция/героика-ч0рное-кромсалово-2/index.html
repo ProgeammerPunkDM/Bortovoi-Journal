@@ -27,7 +27,7 @@ html #bj-ger .soon:not(.on) img{filter:brightness(.42) saturate(.7)!important}
 #bj-ger .p:not(.soon):hover .pb,#bj-ger .p:focus-visible .pb{transform:scale(1.035)}
 #bj-ger .p:not(.soon):hover img,#bj-ger .p:focus-visible img,#bj-ger .p.on img{box-shadow:0 0 34px 5px rgba(255,120,30,.6),0 0 90px 20px rgba(255,60,0,.25)}
 #bj-ger .p:focus-visible{outline:0}#bj-ger .p:focus-visible b{text-decoration:underline}
-#bj-fire{position:absolute;z-index:0;pointer-events:none;left:-45%;top:-40%;width:190%;height:185%;transition:opacity .45s ease;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 9%,#000 23%,#000 77%,rgba(0,0,0,.35) 91%,transparent),linear-gradient(180deg,transparent 0,rgba(0,0,0,.4) 9%,#000 21%,#000 77%,rgba(0,0,0,.35) 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 9%,#000 23%,#000 77%,rgba(0,0,0,.35) 91%,transparent),linear-gradient(180deg,transparent 0,rgba(0,0,0,.4) 9%,#000 21%,#000 77%,rgba(0,0,0,.35) 90%,transparent);mask-composite:intersect}
+#bj-fire{position:absolute;z-index:0;opacity:0;pointer-events:none;left:-45%;top:-40%;width:190%;height:185%;transition:opacity .45s ease;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 9%,#000 23%,#000 77%,rgba(0,0,0,.35) 91%,transparent),linear-gradient(180deg,transparent 0,rgba(0,0,0,.4) 9%,#000 21%,#000 77%,rgba(0,0,0,.35) 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 9%,#000 23%,#000 77%,rgba(0,0,0,.35) 91%,transparent),linear-gradient(180deg,transparent 0,rgba(0,0,0,.4) 9%,#000 21%,#000 77%,rgba(0,0,0,.35) 90%,transparent);mask-composite:intersect}
 #bj-ger .view{display:none}
 html:not(.gjs) #bj-ger .view{display:block}
 /* выбран сезон: постеры сжимаются в ряд */
@@ -128,7 +128,8 @@ html:not([data-g]) #bj-ger .p b{font-size:22px;margin-top:10px;line-height:1.15}
 
 <script id="bj-ger-js">(function(){
 var d=document.documentElement,g=document.getElementById('bj-ger'),ps=[].slice.call(g.querySelectorAll('.p')),fire=document.getElementById('bj-fire'),T=0,cur=null,first=true;
-var FT=0;function flame(p){var b=p.querySelector('.pb');if(!fire)return;clearTimeout(FT);if(fire.parentNode===b||first){if(fire.parentNode!==b)b.appendChild(fire);fire.style.opacity=1;return}
+var FT=0;function flame(p){var b=p.querySelector('.pb');if(!fire)return;clearTimeout(FT);if(fire.parentNode===b){fire.style.opacity=1;return}
+ if(fire.style.opacity!=='1'){b.appendChild(fire);dispatchEvent(new Event('resize'));fire.style.opacity=1;return}
  fire.style.opacity=0;FT=setTimeout(function(){b.appendChild(fire);dispatchEvent(new Event('resize'));setTimeout(function(){fire.style.opacity=1},60)},420)}
 function stop(){clearTimeout(T);if(cur)[].forEach.call(cur.querySelectorAll('.sl'),function(x){x.classList.remove('on')});cur=null}
 /* титры: тёмный экран → появление → пауза → тёмный экран → следующий */
@@ -139,7 +140,8 @@ function play(k){var s=[].slice.call(k.querySelectorAll('.sl')),i=0;cur=k;
 function go(){var h=location.hash.slice(1);if(!/^(sezon-1|sezon-2|dop)$/.test(h))h='';
  stop();if(h)d.dataset.g=h;else d.removeAttribute('data-g');
  ps.forEach(function(p){var on=p.dataset.v===h;p.classList.toggle('on',on);if(on)p.setAttribute('aria-current','true');else p.removeAttribute('aria-current')});
- flame(ps.filter(function(p){return p.dataset.v===h})[0]||ps[0]);
+ var lit=ps.filter(function(p){return h?p.dataset.v===h:!first&&!p.classList.contains('soon')&&p.matches(':hover')})[0];
+ if(lit)flame(lit);else if(fire){clearTimeout(FT);fire.style.opacity=0} // без наведения и без выбранного сезона огня нет
  if(!first)scrollTo(0,0);first=false;
  var k=h&&g.querySelector('.view[data-v="'+h+'"] .kino');if(k)play(k);
  dispatchEvent(new Event('resize'))}
