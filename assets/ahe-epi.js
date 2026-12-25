@@ -31,22 +31,21 @@
     '#ahe-ep .sheet .mYVXT{padding-top:0!important;padding-bottom:0!important}' +
     '#ahe-ep .sheet .tyJCtd,#ahe-ep .sheet .tyJCtd *{color:#1d1810!important}' +
     '#ahe-ep .sheet img{box-shadow:0 4px 14px rgba(40,25,5,.45)}' +
-    '#ahe-ep .pg{position:absolute;right:18px;bottom:10px;font:italic 14px Georgia,serif;color:#5b4a2c}' +
+    '#ahe-ep .ahe-nm,#ahe-ep .ahe-nm *{font-size:32px!important;line-height:1.3!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:7px!important}' +
     '#ahe-ep .nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}' +
     '#ahe-ep .nav button{all:unset;cursor:pointer;padding:10px 18px;color:#e9dcc0;border:1px solid rgba(201,170,110,.55);font:400 16px Oswald,Arial,sans-serif;letter-spacing:.04em;border-radius:2px}' +
     '#ahe-ep .nav button[disabled]{opacity:.3;cursor:default}' +
-    '#ahe-ep .nav span{color:#c9b89a;font:300 15px Oswald,Arial,sans-serif}' +
     '.ahe-spacer{display:none!important}' +
     '#ahe-ep .sheet.ahe-dark{box-shadow:0 18px 40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08)}' +
-    '#ahe-ep .sheet.ahe-dark .tyJCtd,#ahe-ep .sheet.ahe-dark .tyJCtd *{color:#ebe6dc!important}#ahe-ep .sheet.ahe-dark .pg{color:#b9b2a5}' +
+    '#ahe-ep .sheet.ahe-dark .tyJCtd,#ahe-ep .sheet.ahe-dark .tyJCtd *{color:#ebe6dc!important}' +
     '@media (prefers-reduced-motion:reduce){#ahe-ep .sheet.in-next,#ahe-ep .sheet.in-prev{animation:none}}';
   document.head.appendChild(st);
 
   var box = document.createElement('div'); box.id = 'ahe-ep';
   box.innerHTML = '<div class="tabs" role="tablist" aria-label="Эпилоги персонажей"></div><div class="stage"></div>' +
-    '<div class="nav"><button type="button" class="pv">‹ Предыдущий лист</button><span></span><button type="button" class="nx">Следующий лист ›</button></div>';
+    '<div class="nav"><button type="button" class="pv">‹ Предыдущий лист</button><button type="button" class="nx">Следующий лист ›</button></div>';
   after.parentNode.insertBefore(box, after.nextSibling);
-  var tabs = box.querySelector('.tabs'), stage = box.querySelector('.stage'), cnt = box.querySelector('.nav span');
+  var tabs = box.querySelector('.tabs'), stage = box.querySelector('.stage');
   var pv = box.querySelector('.pv'), nx = box.querySelector('.nx'), sheets = [], cur = 0;
 
   // всё, что лежало между эпилогами (пустые разделители), прячем
@@ -58,8 +57,13 @@
     var sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'tabpanel');
     g.forEach(function(s){ sh.appendChild(s); });
     var hd = [].filter.call(g[0].querySelectorAll('h1,h2,h3,h4,p'), function(e){ return e.textContent.trim(); })[0];
-    var m = /^\s*\d+\.\s*([^\s,.]+)/.exec((hd ? hd.textContent : '').replace(/\u00a0/g, ' ')); var name = m ? m[1] : 'Лист ' + (i + 1);
-    var pg = document.createElement('div'); pg.className = 'pg'; pg.textContent = 'лист ' + (i + 1) + ' из ' + groups.length; sh.appendChild(pg);
+    // «1. Ангелина» → «Ангелина»: номер убираем, имя крупнее и с подчёркиванием
+    var name = 'Лист';
+    if (hd) {
+      var pre = (/^[\s\u00a0]*\d+\.[\s\u00a0]*/.exec(hd.textContent) || [''])[0].length, w = document.createTreeWalker(hd, NodeFilter.SHOW_TEXT), tn;
+      while (pre > 0 && (tn = w.nextNode())) { var cut = Math.min(pre, tn.data.length); tn.data = tn.data.slice(cut); pre -= cut; }
+      hd.classList.add('ahe-nm'); name = hd.textContent.trim().split(/[\s\u00a0,.]+/)[0];
+    }
     if (g.some(function(x){ return dark.indexOf(x) > -1; })) { sh.classList.add('ahe-dark');
       /* тёмно-серый лист с той же текстурой: обесцветить и затемнить */
       sh.style.background = 'linear-gradient(#5d5d60,#5d5d60),linear-gradient(#808080,#808080),#3a3a3c' + (bg ? ' url(' + bg + ') center/cover' : '');
@@ -76,7 +80,7 @@
     if (!noAnim && i !== cur) { void sheets[i].offsetWidth; sheets[i].classList.add(dir); }
     [].forEach.call(tabs.children, function(b, k){ b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
     var moved = i !== cur; cur = i;
-    pv.disabled = i === 0; nx.disabled = i === sheets.length - 1; cnt.textContent = (i + 1) + ' / ' + sheets.length;
+    pv.disabled = i === 0; nx.disabled = i === sheets.length - 1;
     if (moved && !noAnim) { var r = box.getBoundingClientRect(); if (r.top < 0) box.scrollIntoView({behavior: 'smooth', block: 'start'}); }
   }
   pv.addEventListener('click', function(){ show(cur - 1); });

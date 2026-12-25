@@ -12,6 +12,7 @@
   var page = box.getAttribute('data-page') || '';
   var title = box.getAttribute('data-title') || document.title;
   // Игра с несколькими столами: data-branches="ветка вампиров — ARTEMIO LAO|ветка оборотней — Чайка". Отзывы без ветки относятся к первой.
+  // Стол один, а мастеров несколько: data-branches="мастер ARTEMIO LAO|мастер Несквик с пивом".
   var BR = (box.getAttribute('data-branches') || '').split('|').filter(Boolean).map(function (x) { var p = x.split(' — '); return { key: p[0], master: p[1] || '' }; });
   function gameValue(k) { return title + (BR.length ? ', ' + BR[k].key : '') + ' (' + page + ')'; }
   function branchOf(g) { g = String(g).toLowerCase(); for (var i = 0; i < BR.length; i++) if (g.indexOf(BR[i].key.toLowerCase()) >= 0) return i; return 0; }
@@ -46,8 +47,10 @@
     '.bjr .rv .hd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:6px}',
     '.bjr .rv .who{font-size:17px;font-weight:400;color:#0d3859}',
     '.bjr .rv .st{color:#f2b01e;font-size:15px;letter-spacing:1px}',
+    '.bjr .rv .st i{font-style:normal}',
     '.bjr .rv .sn{font-size:15px;color:#0d3859;margin-left:-6px}',
     '.bjr .rv .dt{font-size:13px;color:#7b8f99;margin-left:auto}',
+    '@media(min-width:1024px){.bjr .rv .tx{font-size:24px!important;line-height:1.45!important}}',
     '.bjr .rv .tx{font-weight:300;font-size:16px;line-height:1.55;white-space:pre-wrap;color:#212121}',
     '.bjr .rv .tag{font-size:12px;color:#47606c;background:#eaf5f9;border-radius:999px;padding:2px 8px}',
     '.bjr .empty{color:#7b8f99;font-weight:300;font-size:15px;margin-top:18px}',
@@ -64,7 +67,7 @@
     '<div><label>Вы участник штурвала?</label><div class="seg">' +
     '<label><input type="radio" name="member" value="Да" required> Да</label>' +
     '<label><input type="radio" name="member" value="Нет, зашел на сайт до вступления"> Нет, зашёл на сайт до вступления</label></div></div>' +
-    (BR.length ? '<div><label>На какую игру отзыв?</label><div class="seg">' + BR.map(function (b, k) { return '<label><input type="radio" name="branch" value="' + k + '"> ' + esc(b.key.charAt(0).toUpperCase() + b.key.slice(1)) + (b.master ? ', мастер ' + esc(b.master) : '') + '</label>'; }).join('') + '</div></div>' : '') +
+    (BR.length ? '<div><label>Какому мастеру отзыв?</label><div class="seg">' + BR.map(function (b, k) { return '<label><input type="radio" name="branch" value="' + k + '"> ' + esc(b.key.charAt(0).toUpperCase() + b.key.slice(1)) + (b.master ? ', мастер ' + esc(b.master) : '') + '</label>'; }).join('') + '</div></div>' : '') +
     '<div><label for="bjr-name">Как к вам обращаться?</label><input id="bjr-name" type="text" maxlength="60" placeholder="Никнейм или «Аноним»" required></div>' +
     '<div><label for="bjr-text">Отзыв</label><textarea id="bjr-text" maxlength="4000" required></textarea></div>' +
     '<div><label id="bjr-stars-l">Сколько морских звёзд?</label><div class="stars" role="radiogroup" aria-labelledby="bjr-stars-l"></div></div>' +
@@ -90,7 +93,7 @@
     function card(r) {
       var n = parseInt(r.stars, 10) || 0;
       return '<li class="rv"><div class="hd"><span class="who">' + esc(r.name || 'Аноним') + '</span>' +
-        (n ? '<span class="st" aria-label="' + n + ' из 10">' + '★'.repeat(n) + '</span><span class="sn">' + n + '/10</span>' : '') +
+        (n ? '<span class="st" aria-label="' + n + ' из 10">' + '<i>★</i>'.repeat(n) + '</span><span class="sn">' + n + '/10</span>' : '') +
         (r.member && r.member !== 'Да' ? '<span class="tag">гость</span>' : '') +
         (r.date ? '<span class="dt">' + esc(r.date) + '</span>' : '') +
         '</div><div class="tx">' + esc(r.text) + '</div></li>';

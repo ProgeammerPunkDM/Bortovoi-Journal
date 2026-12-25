@@ -1,0 +1,50 @@
+/* Размер текста на компьютере: не мельче образца со страницы «Узники Симулякра» (24px).
+   Широкие шрифты (PT Mono, PT Sans, Courier, Montserrat, Old Standard) при 24px выглядят заметно крупнее Oswald, для них 20–21px.
+   На телефоне ничего не меняется. */
+@media(min-width:1024px){
+/* страницы, перенесённые с Google Sites: обычный абзац */
+.tyJCtd :is(p,li).zfr3Q span.C9DxTc:not(.jgG6ef,.puwcIf,.Rn3Z1b,.CGqCRe,.afVDVd){font-size:24px!important}
+#bj-dets figcaption{font-size:20px!important}
+/* Блу Орхиден */
+html .car article.cc p{font-size:20px!important;line-height:1.45!important}
+html #bj-diary .page p{font-size:26px!important}
+/* Отари, Project Moon, Гемтаун, Спящее море, Стальной патруль */
+html .ot .ot-f p{font-size:24px!important;line-height:1.5!important}
+html #bj-report .paper :is(p,li){font-size:21px!important}
+html #gem-story .st p{font-size:24px!important;line-height:1.5!important}
+html .tc .tx p{font-size:19px!important;line-height:1.38!important}
+html #sm-cast .sm-d p{font-size:24px!important}
+html #bj-sp .blk p:not(.tail):not(.corrupt p){font-size:24px!important;line-height:1.5!important}
+html #bj-sp .mem p:not(.tail){font-size:20px!important}
+/* Frowntear, ONE PIECE, Y2K */
+html #ft :is(.ft-log,.ft-intro) p{font-size:24px!important;line-height:1.5!important}
+html .wrap :is(.text p,.text .hl li,.desc p){font-size:20px!important;line-height:1.6!important}
+html .wrap .cast .ch div{font-size:16px!important}
+html #y2k-gal .yx p{font-size:24px!important;line-height:1.5!important}
+html #y2k-gal p.yh{font-size:22px!important}
+/* Енный фронт */
+html .ds-folder .ds-text p{font-size:20px!important;line-height:1.55!important}
+html .ds-folder .ds-own p{font-size:18px!important}
+html .fd .fd-in article.sh p:not(.hd),html .fd .pr p{font-size:20px!important;line-height:1.6!important}
+html #bj-doc .pg-in p{font-size:22px!important}
+html .np .np-cols p{font-size:21px!important;line-height:1.5!important}
+/* Кикославия */
+html .doc .sheet :is(.intercept p,.log dd,p.intro){font-size:19px!important;line-height:1.6!important}
+html .doc .sheet .hand{font-size:25px!important}
+/* Пограничный мир */
+html .pg section :is(p,li){font-size:20px!important;line-height:1.5!important}
+html .win .ld .pad :is(p,li),html .win details .pad p{font-size:19px!important;line-height:1.55!important}
+html .pg .scan .paper p{font-size:25px!important}
+html #w-readme .body .pad p{font-size:18px!important}
+html .win.big{width:min(1000px,94vw)}
+/* Героика, Эдельвейс, Сокровище судьбы */
+html #bj-ger .cd p{font-size:22px!important;line-height:1.5!important}
+html .ed-flip .tx p{font-size:20px!important}
+html section.yaqOZd:not(.LB7kq) .tyJCtd p:not(.sk-h):not(.bj-sn) span.C9DxTc:not(.jgG6ef,.puwcIf,.Rn3Z1b,.CGqCRe,.afVDVd){font-size:24px!important;line-height:1.5}
+/* Умирают мужики: газета */
+html body .um-paper .um-np p,html body .um-paper .um-np p span{font-size:21px!important}
+/* описания под кнопками и на карточках айсберга */
+html .bj-card p.bj-desc{font-size:20px!important;line-height:1.4!important}
+html #pgrid .card p.d{font-size:20px!important;line-height:1.4!important}
+html #pabout{font-size:21px!important}
+}

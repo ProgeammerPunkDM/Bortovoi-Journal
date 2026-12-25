@@ -109,6 +109,11 @@
   var burger = document.getElementById('s9iPrd');
   var drawer = document.getElementById('yuynLe');
   if (burger && drawer) {
+    // панель светлая на всех страницах: пункты и крестик всегда тёмные, что бы ни задала страница
+    var mst = document.createElement('style');
+    mst.textContent = '#yuynLe a:not([aria-current]),#yuynLe a:not([aria-current]) *{color:#1f1f1f!important;text-shadow:none!important}' +
+      '#s9iPrd[aria-expanded="true"],#s9iPrd[aria-expanded="true"] svg{color:#1f1f1f!important;fill:#1f1f1f!important;filter:none!important}';
+    document.head.appendChild(mst);
     var wrap = document.querySelector('.fktJzd');
     burger.classList.remove('oNsfjf'); burger.classList.add('Mz8gvb','YSH9J');
     drawer.style.display = 'none';
