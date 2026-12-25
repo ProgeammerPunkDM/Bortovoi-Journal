@@ -14,8 +14,8 @@ html #bj-report .paper :is(p,li){font-size:21px!important}
 html #gem-story .st p{font-size:24px!important;line-height:1.5!important}
 html .tc .tx p{font-size:19px!important;line-height:1.38!important}
 html #sm-cast .sm-d p{font-size:24px!important}
-html #bj-sp .blk p:not(.tail):not(.corrupt p){font-size:24px!important;line-height:1.5!important}
-html #bj-sp .mem p:not(.tail){font-size:20px!important}
+html #bj-sp .blk p:not(.tail):not(.corrupt p):not(.mem p){font-size:24px!important;line-height:1.5!important}
+/* описания героев Стального патруля намеренно мельче: 15px, как на самой странице */
 /* Frowntear, ONE PIECE, Y2K */
 html #ft :is(.ft-log,.ft-intro) p{font-size:24px!important;line-height:1.5!important}
 html .wrap :is(.text p,.text .hl li,.desc p){font-size:20px!important;line-height:1.6!important}
