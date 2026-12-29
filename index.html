@@ -163,7 +163,7 @@ img[data-rot]{transition:opacity .22s ease}
 @keyframes mgIn{from{opacity:0;transform:translateY(10px) scale(.97)}}
 @keyframes mgR{from{opacity:0;transform:translateX(48px) rotate(1.5deg)}}
 @keyframes mgL{from{opacity:0;transform:translateX(-48px) rotate(-1.5deg)}}
-.mfilt{margin:10px 0 2px}.mfilt[hidden]{display:none}.mfilt .frow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.mfilt button{min-height:36px;padding:5px 13px;border:1px solid rgba(8,38,58,.45);border-radius:999px;background:none;color:#08263a;font:300 15px/1.2 Oswald,Arial,sans-serif;cursor:pointer}.mfilt button[aria-pressed="true"]{background:#08263a;border-color:#08263a;color:#fff}.mfilt button:disabled{opacity:.35;cursor:default}.mfilt button:focus-visible{outline:2px solid #48acf9;outline-offset:2px}
+.mfilt{margin:10px 0 2px}.mfilt[hidden],.mfilt .fbox[hidden]{display:none}.mfilt .fbtn{margin-bottom:6px}.mfilt .fbtn:after{content:" ▾"}.mfilt .fbtn[aria-expanded="true"]:after{content:" ▴"}.mfilt .frow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.mfilt button{min-height:36px;padding:5px 13px;border:1px solid rgba(8,38,58,.45);border-radius:999px;background:none;color:#08263a;font:300 15px/1.2 Oswald,Arial,sans-serif;cursor:pointer}.mfilt button[aria-pressed="true"]{background:#08263a;border-color:#08263a;color:#fff}.mfilt button:disabled{opacity:.35;cursor:default}.mfilt button:focus-visible{outline:2px solid #48acf9;outline-offset:2px}
 .mpager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
 .mpager[hidden]{display:none}
 .mpager .pv,.mpager .nx{width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#08263a;font:400 26px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(8,38,58,.25);padding:0 0 4px;transition:transform .2s}
@@ -446,7 +446,7 @@ function sparkle(host){
       '<div><h3>' + esc(m.emoji) + ' ' + esc(m.name) + roleBadge(m) + (m.former ? ' <small style="font-size:15px;color:#777">(бывший мастер)</small>' : '') + '</h3>' +
       '<div class="counts">' + gs.length + ' ' + plural(gs.length, 'игра', 'игры', 'игр') + ': ' + counts + '</div></div></div>' +
       '<div class="mtabs"><button type="button" data-v="g" aria-pressed="true">Игры</button><button type="button" data-v="r" aria-pressed="false">Отзывы</button></div>' +
-      '<div class="mfilt">' + frow('t', [['n', 'N-шоты'], ['c', 'Кампании']]) + frow('s', [['идёт', 'Идущие'], ['заморожена', 'Замороженные'], ['закончена', 'Законченные']]) + '</div>' +
+      '<div class="mfilt"><button type="button" class="fbtn" aria-expanded="false">Фильтр<span></span></button><div class="fbox" hidden>' + frow('t', [['n', 'N-шоты'], ['c', 'Кампании']]) + frow('s', [['идёт', 'Идущие'], ['заморожена', 'Замороженные'], ['закончена', 'Законченные']]) + '</div></div>' +
       '<ul class="games mg"></ul><div class="mpager" hidden><button type="button" class="pv" aria-label="Предыдущие">‹</button><span class="dots"></span><button type="button" class="nx" aria-label="Следующие">›</button></div></div>';
     function li(g){
         var br = (BRANCH[g.title] || {})[m.name];
@@ -480,7 +480,8 @@ function sparkle(host){
       ul.style.minHeight = ''; panel.style.maxHeight = v === 'r' ? 'none' : '';
       tabs.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === v); });
       filt.hidden = v === 'r';
-      filt.querySelectorAll('button').forEach(function(b){
+      var on = (flt.t ? 1 : 0) + (flt.s ? 1 : 0); filt.querySelector('.fbtn span').textContent = on ? ': ' + on : '';
+      filt.querySelectorAll('.frow button').forEach(function(b){
         var f = {t: flt.t, s: flt.s}, k = b.dataset.k, on = flt[k] === b.dataset.f; f[k] = b.dataset.f;
         var n = gs.filter(function(g){ return fit(g, f); }).length;
         b.setAttribute('aria-pressed', on); b.disabled = !n && !on;
@@ -488,7 +489,9 @@ function sparkle(host){
       draw(0);
     }
     var filt = panel.querySelector('.mfilt');
-    filt.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; var k = b.dataset.k; flt[k] = flt[k] === b.dataset.f ? '' : b.dataset.f; tab('g'); });
+    filt.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return;
+      if (b.className === 'fbtn') { var box = filt.querySelector('.fbox'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', !box.hidden); panel.style.maxHeight = 'none'; return; }
+      var k = b.dataset.k; flt[k] = flt[k] === b.dataset.f ? '' : b.dataset.f; tab('g'); });
     tab('g');
     tabs.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b && b.dataset.v !== view) tab(b.dataset.v); });
     loadReviews().then(function(all){
