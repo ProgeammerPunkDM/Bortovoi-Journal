@@ -163,6 +163,7 @@ img[data-rot]{transition:opacity .22s ease}
 @keyframes mgIn{from{opacity:0;transform:translateY(10px) scale(.97)}}
 @keyframes mgR{from{opacity:0;transform:translateX(48px) rotate(1.5deg)}}
 @keyframes mgL{from{opacity:0;transform:translateX(-48px) rotate(-1.5deg)}}
+.mfilt{margin:10px 0 2px}.mfilt[hidden]{display:none}.mfilt .frow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.mfilt button{min-height:36px;padding:5px 13px;border:1px solid rgba(8,38,58,.45);border-radius:999px;background:none;color:#08263a;font:300 15px/1.2 Oswald,Arial,sans-serif;cursor:pointer}.mfilt button[aria-pressed="true"]{background:#08263a;border-color:#08263a;color:#fff}.mfilt button:disabled{opacity:.35;cursor:default}.mfilt button:focus-visible{outline:2px solid #48acf9;outline-offset:2px}
 .mpager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
 .mpager[hidden]{display:none}
 .mpager .pv,.mpager .nx{width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#08263a;font:400 26px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(8,38,58,.25);padding:0 0 4px;transition:transform .2s}
@@ -316,6 +317,8 @@ footer a:hover{color:#fff}
 var D = window.BJ_DATA;
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function stKey(g){ return g.pause ? 'pause' : ({'идёт':'go','закончена':'done','заморожена':'frozen'})[g.status]; }
+/* тип игры для фильтров в анкете: n — N-шот, c — кампания; без пометки — не указан */
+var GTYPE = {"g0":"c","g1":"n","g2":"c","g3":"c","g5":"n","g6":"c","g8":"n","g9":"n","g10":"n","g11":"c","g16":"c","g17":"c","g18":"n","g19":"n","g21":"n","g24":"c","g26":"n","g28":"n","g29":"c","g30":"n","g31":"n","g32":"n","g33":"c","g34":"c","g35":"c","g36":"n","g37":"c","g38":"n","g39":"n","g40":"n","g41":"n","g42":"c","g43":"n","g45":"n","g46":"n","g47":"n","g49":"c","g50":"c","g51":"n","g52":"c","g53":"n","g54":"n","g55":"n","g56":"n","g58":"n","g59":"n","g60":"n","g61":"n","g62":"n","g63":"c","g65":"c"};
 function stLabel(g){ return g.pause ? 'на паузе' : ({'закончена':'закончено','заморожена':'заморожено'})[g.status] || g.status; }
 function stPill(g){ return '<span class="st ' + stKey(g) + '">' + stLabel(g) + '</span>'; }
 function gameTitle(g){
@@ -435,10 +438,15 @@ function sparkle(host){
     var BRANCH = {'Хроники Маями': {'ARTEMIO LAO': 'ветка вампиров', 'Чайка': 'ветка оборотней'}, 'Пограничный Мир': {'ARTEMIO LAO': 'мастер ARTEMIO LAO', 'Несквик с пивом': 'мастер Несквик с пивом'}};   // первая — для отзывов без пометки
     gs.forEach(function(g){ cnt[stLabel(g)] = (cnt[stLabel(g)] || 0) + 1; });
     var counts = Object.keys(cnt).map(function(k){ return cnt[k] + ' ' + k; }).join(' · ');
+    var flt = {t: '', s: ''};
+    function typeOf(g){ return GTYPE[m.games.filter(function(id){ return D.games[id] === g; })[0]] || ''; }
+    function fit(g, f){ return (!f.t || typeOf(g) === f.t) && (!f.s || g.status === f.s); }
+    function frow(k, list){ return '<div class="frow">' + list.map(function(x){ return '<button type="button" data-k="' + k + '" data-f="' + x[0] + '" aria-pressed="false">' + x[1] + '</button>'; }).join('') + '</div>'; }
     panel.innerHTML = '<div class="card dark"><div class="mhead">' + avatar(m, 'ava') +
       '<div><h3>' + esc(m.emoji) + ' ' + esc(m.name) + roleBadge(m) + (m.former ? ' <small style="font-size:15px;color:#777">(бывший мастер)</small>' : '') + '</h3>' +
       '<div class="counts">' + gs.length + ' ' + plural(gs.length, 'игра', 'игры', 'игр') + ': ' + counts + '</div></div></div>' +
       '<div class="mtabs"><button type="button" data-v="g" aria-pressed="true">Игры</button><button type="button" data-v="r" aria-pressed="false">Отзывы</button></div>' +
+      '<div class="mfilt">' + frow('t', [['n', 'N-шоты'], ['c', 'Кампании']]) + frow('s', [['идёт', 'Идущие'], ['заморожена', 'Замороженные'], ['закончена', 'Законченные']]) + '</div>' +
       '<ul class="games mg"></ul><div class="mpager" hidden><button type="button" class="pv" aria-label="Предыдущие">‹</button><span class="dots"></span><button type="button" class="nx" aria-label="Следующие">›</button></div></div>';
     function li(g){
         var br = (BRANCH[g.title] || {})[m.name];
@@ -468,11 +476,20 @@ function sparkle(host){
         '<div class="m">' + esc(r.name || 'Аноним') + (r.date ? ', ' + esc(r.date) : '') + '</div><div class="rtx">' + esc(r.text) + '</div></li>';
     }
     function tab(v){
-      view = v; src = v === 'r' ? revs || [] : gs; PER = v === 'r' ? 4 : 5; pg = 0; pages = Math.ceil(src.length / PER);
+      view = v; src = v === 'r' ? revs || [] : gs.filter(function(g){ return fit(g, flt); }); PER = v === 'r' ? 4 : 5; pg = 0; pages = Math.ceil(src.length / PER);
       ul.style.minHeight = ''; panel.style.maxHeight = v === 'r' ? 'none' : '';
       tabs.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === v); });
+      filt.hidden = v === 'r';
+      filt.querySelectorAll('button').forEach(function(b){
+        var f = {t: flt.t, s: flt.s}, k = b.dataset.k, on = flt[k] === b.dataset.f; f[k] = b.dataset.f;
+        var n = gs.filter(function(g){ return fit(g, f); }).length;
+        b.setAttribute('aria-pressed', on); b.disabled = !n && !on;
+      });
       draw(0);
     }
+    var filt = panel.querySelector('.mfilt');
+    filt.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; var k = b.dataset.k; flt[k] = flt[k] === b.dataset.f ? '' : b.dataset.f; tab('g'); });
+    tab('g');
     tabs.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b && b.dataset.v !== view) tab(b.dataset.v); });
     loadReviews().then(function(all){
       revs = []; all.forEach(function(r){ gs.forEach(function(g){
