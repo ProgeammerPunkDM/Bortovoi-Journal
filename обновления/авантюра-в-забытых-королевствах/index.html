@@ -712,13 +712,22 @@
   #bj-reviews.bjr input[type=text], #bj-reviews.bjr textarea { background: rgba(251,245,228,.7); color: var(--ink); border: 1px solid #8a6a2a; border-radius: 2px; font-family: inherit; }
   #bj-reviews.bjr .seg label { background: #fbf5e4; color: var(--ink); border-color: var(--ink-soft); }
   #bj-reviews.bjr .seg input { accent-color: var(--rubric); }
-  /* Звёзды, нарисованные от руки */
-  #bj-reviews.bjr .stars button { font-size: 0; width: 34px; min-width: 34px; height: 44px; padding: 0; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16.3 3.2 L19.8 11.6 L28.9 12.3 L22 18.1 L24.2 27.2 L15.9 22.4 L8.1 27.4 L10.2 18.3 L3.1 12.6 L12.4 11.4 Z' fill='none' stroke='%234a3320' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/32px no-repeat; transition: transform .15s; }
-  #bj-reviews.bjr .stars button:nth-child(even) { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M15.8 2.9 L20.3 11.2 L29.2 12.8 L21.6 18.4 L23.5 27.6 L16.4 22.9 L7.6 26.9 L10.6 18.6 L3.4 12.1 L12.1 11.9 Z' fill='none' stroke='%234a3320' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>"); transform: rotate(-4deg); }
-  #bj-reviews.bjr .stars button:nth-child(3n) { transform: rotate(5deg); }
-  #bj-reviews.bjr .stars button.on { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16.3 3.2 L19.8 11.6 L28.9 12.3 L22 18.1 L24.2 27.2 L15.9 22.4 L8.1 27.4 L10.2 18.3 L3.1 12.6 L12.4 11.4 Z' fill='%23e3b341' stroke='%234a3320' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/><path d='M12 14 L20 13 M11 17 L21 17 M13 21 L19 20' stroke='%238a5a12' stroke-width='.9' stroke-linecap='round' fill='none'/></svg>"); }
-  #bj-reviews.bjr .stars button.on:nth-child(even) { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M15.8 2.9 L20.3 11.2 L29.2 12.8 L21.6 18.4 L23.5 27.6 L16.4 22.9 L7.6 26.9 L10.6 18.6 L3.4 12.1 L12.1 11.9 Z' fill='%23e3b341' stroke='%234a3320' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/><path d='M12 14 L20 13 M11 17 L21 17 M13 21 L19 20' stroke='%238a5a12' stroke-width='.9' stroke-linecap='round' fill='none'/></svg>"); }
-  #bj-reviews.bjr .stars button:hover { transform: scale(1.15) rotate(-6deg); }
+  /* Звёзды: пятиконечные, одним росчерком, брошенные набок */
+  #bj-reviews.bjr .stars button { --r: 70deg; font-size: 0; width: 36px; min-width: 36px; height: 44px; padding: 0; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M15.1 2.0 L23.5 25.5 L3.8 11.8 L27.7 12.3 L8.0 26.6 L16.7 0.3' fill='none' stroke='%23a39a88' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/32px no-repeat; transform: rotate(var(--r)); transition: transform .15s; }
+  #bj-reviews.bjr .stars button:nth-child(even) { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M15.4 2.0 L23.4 26.2 L4.3 12.5 L28.5 12.1 L8.2 26.1 L17.0 0.4' fill='none' stroke='%23a39a88' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
+  #bj-reviews.bjr .stars button.on { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M15.1 2.0 L23.5 25.5 L3.8 11.8 L27.7 12.3 L8.0 26.6 L16.7 0.3' fill='none' stroke='%23b07a12' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
+  #bj-reviews.bjr .stars button.on:nth-child(even) { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M15.4 2.0 L23.4 26.2 L4.3 12.5 L28.5 12.1 L8.2 26.1 L17.0 0.4' fill='none' stroke='%23b07a12' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
+  #bj-reviews.bjr .stars button:nth-child(1) { --r: 68deg; }
+  #bj-reviews.bjr .stars button:nth-child(2) { --r: -74deg; }
+  #bj-reviews.bjr .stars button:nth-child(3) { --r: 112deg; }
+  #bj-reviews.bjr .stars button:nth-child(4) { --r: -96deg; }
+  #bj-reviews.bjr .stars button:nth-child(5) { --r: 81deg; }
+  #bj-reviews.bjr .stars button:nth-child(6) { --r: -58deg; }
+  #bj-reviews.bjr .stars button:nth-child(7) { --r: 125deg; }
+  #bj-reviews.bjr .stars button:nth-child(8) { --r: -103deg; }
+  #bj-reviews.bjr .stars button:nth-child(9) { --r: 62deg; }
+  #bj-reviews.bjr .stars button:nth-child(10) { --r: -88deg; }
+  #bj-reviews.bjr .stars button:hover { transform: rotate(var(--r)) scale(1.18); }
   #bj-reviews.bjr .stars .val { font-family: "Marck Script", "Bad Script", cursive; font-size: 1.3rem; color: var(--rubric); }
   @media (max-width: 480px) { #bj-reviews.bjr .stars button { width: 28px; min-width: 28px; background-size: 27px; } }
   #bj-reviews.bjr .rv .st { color: #b8862b; }
