@@ -79,7 +79,7 @@
   function close(){ if (!ov) return; ov.classList.remove('on'); document.documentElement.style.overflow = ''; }
   document.addEventListener('keydown', function(e){ if ((e.key === '/' || (e.key === 'k' && (e.ctrlKey || e.metaKey))) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) { e.preventDefault(); open(); } });
   function mount(){
-    var host = document.querySelector('.VLoccc') || document.querySelector('nav.nav') || document.querySelector('.nav');
+    var host = document.querySelector('.VLoccc') || document.querySelector('nav.nav') || document.querySelector('.nav') || document.querySelector('nav.bj-nav');
     if (!host || document.getElementById('bj-sbtn')) return;
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
     var b = document.createElement('button'); b.id = 'bj-sbtn'; b.type = 'button'; b.setAttribute('aria-label', 'Поиск игры'); b.innerHTML = ICON;
