@@ -1,0 +1,159 @@
+@import url(fonts.css);
+
+:root{--bg:#0b0a09;--panel:#141210;--gold:#c9a86a;--gold-dim:#6e5c3a;--ember:#e0702a;--blood:#8e2a22;--hollow:#6f8a9a;--text:#d6ccba;--muted:#8a8172;--line:#2a241b}
+*{box-sizing:border-box}
+img{max-width:100%;height:auto}
+html{background:var(--bg)}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#2a1d12 0%,var(--bg) 640px) no-repeat,var(--bg);color:var(--text);font:19px/1.65 'Cormorant Garamond',Georgia,serif;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--gold);text-decoration:none}
+a:hover{color:#f0c98a}
+
+/* Меню */
+.camp-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 28px;padding:16px 20px;border-bottom:1px solid var(--line);background:rgba(10,9,8,.7);font-family:'Cormorant SC',serif;letter-spacing:.18em;font-size:16px}
+.camp-nav a{color:var(--muted);padding:4px 0;border-bottom:1px solid transparent}
+.camp-nav a:hover{color:var(--gold)}
+.camp-nav a.on{color:var(--gold);border-bottom-color:var(--ember)}
+
+main{flex:1}
+.wrap{max-width:860px;margin:0 auto;padding:44px 22px 60px}
+.wrap.wide{max-width:1000px}
+.wrap.narrow{max-width:780px}
+
+h1,h2{font-family:'Cormorant SC',Georgia,serif;color:var(--gold);font-weight:500;letter-spacing:.12em;margin:0}
+h1{text-align:center;font-size:clamp(32px,7vw,58px);line-height:1.12;text-shadow:0 0 24px rgba(224,112,42,.25)}
+h2{font-size:24px;margin:36px 0 12px}
+.center h2,h2.center{text-align:center}
+.sub{text-align:center;color:var(--muted);letter-spacing:.3em;font-size:14px;text-transform:uppercase;margin:10px 0 0}
+p{margin:0 0 14px}
+.rule{display:flex;align-items:center;gap:14px;color:var(--gold-dim);margin:28px 0;font-size:12px}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+.ember{color:var(--ember)}
+
+.fire{display:block;margin:0 auto 18px;width:64px;height:64px;animation:flick 3s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.85;filter:drop-shadow(0 0 6px #e0702a)}50%{opacity:1;filter:drop-shadow(0 0 16px #f39a4a)}}
+
+.epi{text-align:center;font-style:italic;color:#bfb29a;max-width:600px;margin:0 auto}
+.epi span{display:block;font-style:normal;color:var(--muted);font-size:15px;margin-top:6px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:8px}
+.cell{background:var(--panel);border:1px solid var(--line);padding:14px 16px}
+.cell b{display:block;font-family:'Cormorant SC',serif;color:var(--gold);font-weight:500;letter-spacing:.1em;font-size:14px}
+
+/* Персонажи */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:32px}
+.card{background:linear-gradient(180deg,#1a1713,#100e0c);border:1px solid #2e271d;padding:22px;position:relative}
+.card::before{content:"";position:absolute;inset:5px;border:1px solid #221d16;pointer-events:none}
+.card .top{display:flex;gap:16px;align-items:center}
+.sigil{flex:0 0 72px;height:72px;border-radius:50%;border:1px solid var(--gold-dim);display:grid;place-items:center;font-family:'Cormorant SC',serif;font-size:34px;color:var(--gold);background:radial-gradient(circle,#2a1f14,#0d0b09);overflow:hidden}
+.sigil img{width:100%;height:100%;object-fit:cover}
+.name{font-family:'Cormorant SC',serif;color:var(--gold);font-size:24px;letter-spacing:.06em;line-height:1.1}
+.cls{color:var(--muted);font-size:15px;font-style:italic}
+.status{display:inline-block;margin-top:6px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:2px 8px;border:1px solid}
+.alive{color:var(--ember);border-color:#6b3818}
+.hollowed{color:var(--hollow);border-color:#3b4a53}
+.card hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.stats div{background:#0c0b0a;border:1px solid #241f18;padding:6px 0}
+.stats b{display:block;font-family:'Cormorant SC',serif;color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.12em}
+.stats span{font-size:20px;color:var(--text)}
+.meta{font-size:16px;margin-top:12px}
+.meta b{color:var(--gold);font-weight:600}
+.quote{margin-top:12px;font-style:italic;color:#a99d86;font-size:16px;border-left:2px solid var(--gold-dim);padding-left:10px}
+
+/* Хроники: оглавление */
+.toc{list-style:none;padding:0;margin:32px 0 0}
+.toc li{border:1px solid var(--line);background:var(--panel);margin-bottom:10px}
+.toc a{display:flex;gap:18px;align-items:baseline;padding:14px 18px;color:var(--text)}
+.toc a:hover{background:#1c1813}
+.toc .n{font-family:'Cormorant SC',serif;color:var(--gold-dim);font-size:15px;letter-spacing:.15em;min-width:68px}
+.toc .t{font-family:'Cormorant SC',serif;color:var(--gold);font-size:21px;letter-spacing:.05em;flex:1}
+.toc .d{color:var(--muted);font-size:15px;white-space:nowrap}
+
+/* Запись сессии */
+.num{text-align:center;color:var(--muted);letter-spacing:.4em;font-size:13px;text-transform:uppercase}
+.where{text-align:center;color:#a99d86;font-style:italic;margin-top:6px}
+.wrap.narrow h1{margin-top:8px}
+p.first::first-letter{font-family:'Cormorant SC',serif;float:left;font-size:64px;line-height:.85;color:var(--gold);padding:6px 10px 0 0}
+.item{background:var(--panel);border:1px solid var(--line);padding:14px 18px;margin-bottom:10px}
+.item b{font-family:'Cormorant SC',serif;color:var(--gold);font-weight:500;letter-spacing:.06em;font-size:19px}
+.item i{display:block;color:#a99d86;font-size:16px;margin-top:4px}
+.boss{border-color:#4a1d18;background:linear-gradient(90deg,#1c0f0d,var(--panel))}
+.boss b{color:#d9806e}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:10px}
+.tally div{background:var(--panel);border:1px solid var(--line);padding:12px 6px}
+.tally b{display:block;font-family:'Cormorant SC',serif;color:var(--muted);font-weight:500;font-size:13px;letter-spacing:.14em}
+.tally span{font-size:28px;color:var(--gold)}
+.tally .d span{color:var(--blood)}
+.end{text-align:center;font-family:'Cormorant SC',serif;letter-spacing:.35em;font-size:22px;color:var(--ember);margin-top:40px;text-shadow:0 0 18px rgba(224,112,42,.45);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 28px rgba(243,154,74,.7)}}
+.pager{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-top:40px;font-family:'Cormorant SC',serif;letter-spacing:.08em;font-size:16px;white-space:nowrap}
+.pager a:last-child{text-align:right}
+.pager .off{visibility:hidden}
+
+footer{text-align:center;color:#5a5348;font-size:14px;letter-spacing:.2em;padding:22px;border-top:1px solid var(--line)}
+
+@media (max-width:520px){
+  body{font-size:18px}
+  .camp-nav{gap:4px 18px;font-size:15px}
+  .toc a{flex-wrap:wrap;gap:2px 14px}
+  .toc .t{flex-basis:100%;order:3}
+}
+
+/* Персонажи: портрет, имя, описание */
+.heroes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:36px}
+.hero{background:linear-gradient(180deg,#1a1713,#100e0c);border:1px solid #2e271d;padding:28px 24px 22px;text-align:center;position:relative}
+.hero::before{content:"";position:absolute;inset:5px;border:1px solid #221d16;pointer-events:none}
+.hero img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:1px solid var(--gold-dim);box-shadow:0 0 0 4px #0d0b09,0 0 0 5px #3a3020,0 0 28px rgba(224,112,42,.18);display:block;margin:0 auto 18px}
+.hero .name{font-family:'Cormorant SC',serif;color:var(--gold);font-size:28px;letter-spacing:.1em;margin-bottom:10px}
+.hero p{font-style:italic;color:#bfb29a;margin:0;font-size:18px}
+
+/* Иллюстрации в тексте записи */
+.illus{margin:6px 0 14px;text-align:center}
+.illus img{width:100%;display:block}
+.illus figcaption{font-family:'Cormorant SC',serif;color:var(--gold-dim);letter-spacing:.2em;font-size:14px;margin-top:-6px}
+.illus.right{float:right;width:46%;margin-left:22px;shape-outside:ellipse(50% 50%)}
+.illus.left{float:left;width:46%;margin-right:22px;shape-outside:ellipse(50% 50%)}
+.wrap.narrow h2{clear:both}
+@media (max-width:620px){.illus.right,.illus.left{float:none;width:88%;margin:10px auto 18px}}
+
+/* Затушенный костёр: пепел с тлеющим отблеском */
+.end.out{color:#7d766c;text-shadow:0 0 6px rgba(0,0,0,.6);animation:smoulder 6s ease-in-out infinite}
+@keyframes smoulder{0%,70%,100%{text-shadow:0 0 6px rgba(0,0,0,.6);color:#7d766c}82%{text-shadow:0 0 10px rgba(224,112,42,.35),0 2px 14px rgba(224,112,42,.2);color:#8f8276}}
+
+/* Общее меню «Бортового журнала» */
+body{padding-top:55px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:55px;background:rgba(10,9,8,.94);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;justify-content:flex-end;padding:12px 54px 0 0}
+.nav .brand{display:none}
+.nav ul{display:flex;gap:14px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:0 10px;font:400 16px/30px Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:#fff}
+.nav ul a:hover{color:#fff;background:#2a2620}
+.nav ul a.cur{background:#1f1f1f;color:#fff}
+.nav .burger{display:none}
+@media (max-width:820px){
+  .nav .in{padding:0;justify-content:flex-start}
+  .nav .burger{display:block;width:48px;height:55px;border:0;padding:11px;background:none;color:#fff;cursor:pointer}
+  .nav ul{display:none;position:absolute;top:55px;left:8px;flex-direction:column;gap:2px;background:#fff;padding:8px;border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+  .nav.open ul{display:flex}
+  .nav ul a,.nav ul a:hover{color:#111}
+  .nav ul a:hover{background:#eee}
+  .nav ul a.cur{color:#fff;background:#111}
+}
+
+/* Отзывы в стиле кампании */
+#bj-reviews.bjr{background:transparent;font-family:'Cormorant Garamond',Georgia,serif;border-top:1px solid var(--line)}
+#bj-reviews.bjr h2{font-family:'Cormorant SC',serif;color:var(--gold);text-align:center}
+#bj-reviews.bjr .lead{color:var(--muted);text-align:center}
+#bj-reviews.bjr form,#bj-reviews.bjr .rv{background:var(--panel);border:1px solid var(--line);border-radius:0}
+#bj-reviews.bjr label,#bj-reviews.bjr .rv .who,#bj-reviews.bjr .rv .sn{color:var(--gold)}
+#bj-reviews.bjr input[type=text],#bj-reviews.bjr textarea{background:#0c0b0a;color:var(--text);border:1px solid #3a3328;border-radius:0;font-family:inherit}
+#bj-reviews.bjr .seg label{background:#0c0b0a;color:var(--text);border-color:#3a3328}
+#bj-reviews.bjr .seg input{accent-color:var(--ember)}
+#bj-reviews.bjr .stars button{color:#4a4336}
+#bj-reviews.bjr .stars button.on,#bj-reviews.bjr .rv .st{color:#e0a24a}
+#bj-reviews.bjr .stars .val,#bj-reviews.bjr .rv .dt,#bj-reviews.bjr .empty,#bj-reviews.bjr .rv .tag{color:var(--muted)}
+#bj-reviews.bjr .rv .tx{color:var(--text)}
+#bj-reviews.bjr .send{background:#000;color:#fff;border:1px solid var(--gold-dim);border-radius:0;font-family:'Cormorant SC',serif;letter-spacing:.15em}
+#bj-reviews.bjr .msg{color:#a9c48f}#bj-reviews.bjr .msg.err{color:#e08a7a}
+.pager .off{display:none}
+.pager a:nth-child(2){grid-column:2}
