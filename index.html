@@ -163,7 +163,7 @@ img[data-rot]{transition:opacity .22s ease}
 @keyframes mgIn{from{opacity:0;transform:translateY(10px) scale(.97)}}
 @keyframes mgR{from{opacity:0;transform:translateX(48px) rotate(1.5deg)}}
 @keyframes mgL{from{opacity:0;transform:translateX(-48px) rotate(-1.5deg)}}
-.mfilt{margin:10px 0 2px}.mfilt[hidden],.mfilt .fbox[hidden]{display:none}.mfilt .fbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:40px;margin-bottom:6px}.mfilt .fbtn:after{content:" ▾"}.mfilt .fbtn[aria-expanded="true"]:after{content:" ▴"}.mfilt .frow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.mfilt button{min-height:36px;padding:5px 13px;border:1px solid rgba(8,38,58,.45);border-radius:999px;background:none;color:#08263a;font:300 15px/1.2 Oswald,Arial,sans-serif;cursor:pointer}.mfilt button[aria-pressed="true"]{background:#08263a;border-color:#08263a;color:#fff}.mfilt button:disabled{opacity:.35;cursor:default}.mfilt button:focus-visible{outline:2px solid #48acf9;outline-offset:2px}
+.mfilt{margin:10px 0 2px}.mfilt[hidden],.mfilt .fbox[hidden]{display:none}.mtabs .fbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:46px;padding-left:12px;padding-right:12px}.mtabs .fbtn[hidden]{display:none}.mtabs .fbtn:after{content:" ▾"}.mtabs .fbtn[aria-expanded="true"]:after{content:" ▴"}.mfilt .frow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.mfilt button{min-height:36px;padding:5px 13px;border:1px solid rgba(8,38,58,.45);border-radius:999px;background:none;color:#08263a;font:300 15px/1.2 Oswald,Arial,sans-serif;cursor:pointer}.mfilt button[aria-pressed="true"]{background:#08263a;border-color:#08263a;color:#fff}.mfilt button:disabled{opacity:.35;cursor:default}.mfilt button:focus-visible{outline:2px solid #48acf9;outline-offset:2px}
 .mpager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
 .mpager[hidden]{display:none}
 .mpager .pv,.mpager .nx{width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#08263a;font:400 26px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(8,38,58,.25);padding:0 0 4px;transition:transform .2s}
@@ -445,8 +445,8 @@ function sparkle(host){
     panel.innerHTML = '<div class="card dark"><div class="mhead">' + avatar(m, 'ava') +
       '<div><h3>' + esc(m.emoji) + ' ' + esc(m.name) + roleBadge(m) + (m.former ? ' <small style="font-size:15px;color:#777">(бывший мастер)</small>' : '') + '</h3>' +
       '<div class="counts">' + gs.length + ' ' + plural(gs.length, 'игра', 'игры', 'игр') + ': ' + counts + '</div></div></div>' +
-      '<div class="mtabs"><button type="button" data-v="g" aria-pressed="true">Игры</button><button type="button" data-v="r" aria-pressed="false">Отзывы</button></div>' +
-      '<div class="mfilt"><button type="button" class="fbtn" aria-expanded="false" aria-label="Фильтр" title="Фильтр"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M3 4h18l-7 8.5V20l-4-2v-5.500z"/></svg><span></span></button><div class="fbox" hidden>' + frow('t', [['n', 'N-шоты'], ['c', 'Кампании']]) + frow('s', [['идёт', 'Идущие'], ['заморожена', 'Замороженные'], ['закончена', 'Законченные']]) + '</div></div>' +
+      '<div class="mtabs"><button type="button" data-v="g" aria-pressed="true">Игры</button><button type="button" class="fbtn" aria-expanded="false" aria-label="Фильтр" title="Фильтр"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M3 4h18l-7 8.5V20l-4-2v-5.500z"/></svg><span></span></button><button type="button" data-v="r" aria-pressed="false">Отзывы</button></div>' +
+      '<div class="mfilt"><div class="fbox" hidden>' + frow('t', [['n', 'N-шоты'], ['c', 'Кампании']]) + frow('s', [['идёт', 'Идущие'], ['заморожена', 'Замороженные'], ['закончена', 'Законченные']]) + '</div></div>' +
       '<ul class="games mg"></ul><div class="mpager" hidden><button type="button" class="pv" aria-label="Предыдущие">‹</button><span class="dots"></span><button type="button" class="nx" aria-label="Следующие">›</button></div></div>';
     function li(g){
         var br = (BRANCH[g.title] || {})[m.name];
@@ -478,9 +478,9 @@ function sparkle(host){
     function tab(v){
       view = v; src = v === 'r' ? revs || [] : gs.filter(function(g){ return fit(g, flt); }); PER = v === 'r' ? 4 : 5; pg = 0; pages = Math.ceil(src.length / PER);
       ul.style.minHeight = ''; panel.style.maxHeight = v === 'r' ? 'none' : '';
-      tabs.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === v); });
-      filt.hidden = v === 'r';
-      var on = (flt.t ? 1 : 0) + (flt.s ? 1 : 0); filt.querySelector('.fbtn span').textContent = on || '';
+      tabs.querySelectorAll('[data-v]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === v); });
+      filt.hidden = fbtn.hidden = v === 'r';
+      var on = (flt.t ? 1 : 0) + (flt.s ? 1 : 0); fbtn.querySelector('span').textContent = on || '';
       filt.querySelectorAll('.frow button').forEach(function(b){
         var f = {t: flt.t, s: flt.s}, k = b.dataset.k, on = flt[k] === b.dataset.f; f[k] = b.dataset.f;
         var n = gs.filter(function(g){ return fit(g, f); }).length;
@@ -488,12 +488,12 @@ function sparkle(host){
       });
       draw(0);
     }
-    var filt = panel.querySelector('.mfilt');
+    var filt = panel.querySelector('.mfilt'); var fbtn = tabs.querySelector('.fbtn');
     filt.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return;
-      if (b.className === 'fbtn') { var box = filt.querySelector('.fbox'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', !box.hidden); panel.style.maxHeight = 'none'; return; }
       var k = b.dataset.k; flt[k] = flt[k] === b.dataset.f ? '' : b.dataset.f; tab('g'); });
     tab('g');
-    tabs.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b && b.dataset.v !== view) tab(b.dataset.v); });
+    tabs.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b && b.dataset.v && b.dataset.v !== view) tab(b.dataset.v); });
+    fbtn.addEventListener('click', function(){ var box = filt.querySelector('.fbox'); box.hidden = !box.hidden; fbtn.setAttribute('aria-expanded', !box.hidden); panel.style.maxHeight = 'none'; });
     loadReviews().then(function(all){
       revs = []; all.forEach(function(r){ gs.forEach(function(g){
         // игра с несколькими мастерами: у каждого — отзывы только на его стол
