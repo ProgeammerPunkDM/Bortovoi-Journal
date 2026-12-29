@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en-US" itemscope itemtype="http://schema.org/WebPage"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="referrer" content="origin"><link rel="icon" href="../../assets/9b560e9ed862881a.ico"><meta property="og:title" content="Невероятные приключения в деревне"><meta property="og:type" content="website"><meta property="og:url" content="https://sites.google.com/view/arhiveeeeeechaikiiiii/%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD%D1%87%D0%B5%D0%BD%D0%BE/%D0%BD%D0%B5%D0%B2%D0%B5%D1%80%D0%BE%D1%8F%D1%82%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F-%D0%B2-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2"><meta property="og:description" content="Что ещё нужно детям для хороших каникул?
+<!DOCTYPE html><html lang="ru" itemscope itemtype="http://schema.org/WebPage"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="referrer" content="origin"><link rel="icon" href="../../assets/9b560e9ed862881a.ico"><meta property="og:title" content="Невероятные приключения в деревне"><meta property="og:type" content="website"><meta property="og:url" content="https://sites.google.com/view/arhiveeeeeechaikiiiii/%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD%D1%87%D0%B5%D0%BD%D0%BE/%D0%BD%D0%B5%D0%B2%D0%B5%D1%80%D0%BE%D1%8F%D1%82%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F-%D0%B2-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2"><meta property="og:description" content="Что ещё нужно детям для хороших каникул?
 Правильно.
 Заброшенный дом, недавно умерший хозяин и слухи о том, что его замучила нечисть.
 Повесть о чаще лесной
@@ -147,6 +147,7 @@ section[id="h.2489c8584a5114_108"],section[id="h.2489c8584a5114_108"] .IFuOkc{ba
 #bj-reviews.bjr .msg{color:#8fd18f}#bj-reviews.bjr .msg.err{color:#ff8080}
 </style><style id="bj-book-fix">
 #bj-book-sec{overflow-x:hidden;overflow-x:clip}
+@media (pointer:coarse){#bj-book .pages{filter:none}#bj-book .pg{box-shadow:0 12px 24px rgba(0,0,0,.45)}#bj-book .leaf3{will-change:transform}}
 #bj-book .flow .hero figure{margin:.7em 0 0!important}
 #bj-book .flow .hero .hn{margin-top:0}
 </style>
@@ -329,7 +330,8 @@ function show(n){flow.style.transform='translateX('+(-n*step)+'px)';nums(n);try{
 /* страница-копия: бумага + нужная колонка текста */
 function page(col,side,blank){var d=document.createElement('div');d.className='pg '+side+' face';
  if(!blank){var w=document.createElement('div');w.className='fvp';w.style.cssText='position:absolute;left:'+pad+'px;top:'+pt+'px;width:'+cw+'px;height:'+ch+'px;overflow:hidden';
-  var f=flow.cloneNode(true);f.style.width=cw+'px';f.style.transform='translateX('+(-col*PW)+'px)';f.style.transition='none';w.appendChild(f);d.appendChild(w);
+  var f=flow.cloneNode(true);[].forEach.call(f.querySelectorAll('img'),function(i){i.decoding='sync'}); // без мигания картинок при перевороте
+  f.style.width=cw+'px';f.style.transform='translateX('+(-col*PW)+'px)';f.style.transition='none';w.appendChild(f);d.appendChild(w);
   var nb=document.createElement('div');nb.className='fnum';nb.textContent='— '+(col+1)+' —';d.appendChild(nb);}
  return d;}
 function place(el,left){el.style.left=left+'px';el.style.right='auto';el.style.top='0';el.style.width=PW+'px';el.style.height=PH+'px';el.style.position='absolute';return el;}
@@ -361,7 +363,10 @@ var sx=null,sy=0;B.addEventListener('touchstart',function(e){if(e.target.closest
 B.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){dx<0?next():prev()}},{passive:true});
 try{spread=+localStorage.getItem(KEY)||0}catch(e){}
 var t;function relay(){if(anim)anim.finish();clearTimeout(t);t=setTimeout(lay,150)}
-lay();addEventListener('resize',relay);
+lay();
+/* на телефоне адресная строка прячется при прокрутке и меняет только высоту окна: книгу из-за этого не пересобираем */
+var lastW=innerWidth,touch=matchMedia('(pointer: coarse)').matches;
+addEventListener('resize',function(){if(touch&&innerWidth===lastW)return;lastW=innerWidth;relay()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lay);addEventListener('load',lay);
 [].forEach.call(flow.querySelectorAll('img'),function(im){if(!im.complete)im.addEventListener('load',relay)});
 })();
