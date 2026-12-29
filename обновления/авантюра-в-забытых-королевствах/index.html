@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Книга Авантюр: Авантюра в Забытых Королевствах</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alice&family=Amatic+SC:wght@700&family=Bebas+Neue&family=Cormorant+Garamond:wght@500;600&family=Cormorant+SC:wght@600&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=Forum&family=Lobster&family=Lora:wght@700&family=Marck+Script&family=Marmelad&family=Neucha&family=Oswald:wght@400;500;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Philosopher:wght@700&family=Roboto+Condensed:wght@400;700&family=Ruslan+Display&family=Russo+One&family=Underdog&family=Yeseva+One&family=Playfair+Display+SC:wght@700;900&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-h: 560px;            /* МЕНЯТЬ при желании: высота страницы книги */
+    --desk: #3b2f2a;
+    --paper: #efe4cc;
+    --paper-edge: #d9c9a6;
+    --ink: #2a2118;
+    --ink-soft: #6b5a45;
+    --rubric: #8a2b21;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--desk);
+    padding: 20px 12px 16px;
+    font-family: "Oswald", Arial, sans-serif;
+    color: var(--ink);
+  }
+.text .pic { margin: 16px 0; text-align: center; }
+.text .pic img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--ink-soft);
+  outline: 3px solid var(--paper);
+  outline-offset: -5px;
+}
+.text .pic figcaption {
+  margin-top: 6px;
+  font-style: italic;
+  font-size: .95rem;
+  color: var(--ink-soft);
+}
+.text .pic-left, .text .pic-right {
+  width: 38%;
+  height: auto;
+  border: 1px solid var(--ink-soft);
+}
+.text .pic-left  { float: left;  margin: 4px 16px 8px 0; }
+.text .pic-right { float: right; margin: 4px 0 8px 16px; }
+@media (max-width: 480px) {
+  .text .pic-left, .text .pic-right { float: none; display: block; width: 100%; margin: 12px 0; }
+}
+  .book { max-width: 640px; margin: 0 auto; }
+
+  .stack {
+    position: relative;
+    height: var(--page-h);
+    perspective: 1800px;
+    border-radius: 2px 6px 6px 2px;
+    box-shadow:
+      3px 2px 0 #e6d8b8,
+      5px 4px 0 #d2c19c,
+      7px 6px 0 #c2b088,
+      0 14px 28px rgba(0,0,0,.45);
+  }
+  .leaf {
+    display: none;
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    padding: 40px 44px 28px 56px;
+    border-radius: 2px 6px 6px 2px;
+    transform-origin: left center;
+    background:
+      linear-gradient(90deg, rgba(60,40,20,.28) 0, rgba(60,40,20,.08) 14px, transparent 38px),
+      var(--paper);
+    scrollbar-width: thin;
+    scrollbar-color: var(--paper-edge) transparent;
+  }
+  .leaf.on { display: block; }
+  .leaf.flip-out { animation: flipOut .55s ease-in forwards; }
+  .leaf.flip-in  { animation: flipIn .55s ease-out forwards; }
+  @keyframes flipOut {
+    from { transform: rotateY(0); filter: brightness(1); }
+    to   { transform: rotateY(-105deg); filter: brightness(.65); }
+  }
+  @keyframes flipIn {
+    from { transform: rotateY(-105deg); filter: brightness(.65); }
+    to   { transform: rotateY(0); filter: brightness(1); }
+  }
+
+  h1 {
+    margin: 0 0 6px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+  .kicker {
+    margin: 0 0 6px;
+    text-align: center;
+    font-style: italic;
+    color: var(--rubric);
+    font-size: 1.05rem;
+  }
+  .date, .sub {
+    margin: 0 0 20px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: .98rem;
+  }
+  .sub { font-style: italic; }
+  .rule {
+    border: 0; height: 1px; margin: 0 auto 22px; width: 56%;
+    background: linear-gradient(90deg, transparent, var(--ink-soft), transparent);
+  }
+
+  /* Текст рассказа */
+  .text p {
+    margin: 0;
+    font-size: 1.14rem;
+    line-height: 1.62;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    text-indent: 1.4em;
+  }
+  .text > p:first-child { text-indent: 0; }
+  .text > p:first-child::first-letter {
+    float: left;
+    font-size: 3.5rem;
+    line-height: .82;
+    padding: 6px 8px 0 0;
+    color: var(--rubric);
+    font-weight: 700;
+  }
+  .text h2 {
+    margin: 22px 0 8px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--rubric);
+    text-align: center;
+  }
+  .text h2 + p { text-indent: 0; }
+  .text blockquote {
+    margin: 14px 18px;
+    font-style: italic;
+    color: var(--ink-soft);
+    border-left: 2px solid var(--rubric);
+    padding-left: 14px;
+  }
+
+  /* Оглавление */
+  .toc { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 0; }
+  .toc button {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 0;
+    cursor: pointer;
+    font-size: 1.15rem;
+  }
+  .toc .dots { flex: 1; border-bottom: 1px dotted var(--ink-soft); transform: translateY(-4px); }
+  .toc .pg { color: var(--ink-soft); font-style: italic; }
+  .toc button:hover .t, .toc button:focus-visible .t { color: var(--rubric); }
+  .toc button:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
+
+  /* Карточки персонажей */
+  .card { display: flex; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--paper-edge); }
+  .card:last-child { border-bottom: 0; }
+  .portrait {
+    flex: 0 0 104px;
+    height: 132px;
+    border: 1px solid var(--ink-soft);
+    outline: 3px solid var(--paper);
+    outline-offset: -5px;
+    background-color: #d8c7a0;
+    background-size: cover;
+    background-position: center top;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.6rem; font-weight: 500; color: var(--ink-soft);
+  }
+  .info { flex: 1; min-width: 0; }
+  .info h2 { margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
+  .who { margin: 2px 0 8px; font-style: italic; color: var(--rubric); font-size: 1.02rem; }
+  .info p { margin: 0 0 8px; font-size: 1.08rem; line-height: 1.55; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  .info .hooks { font-size: .98rem; color: var(--ink-soft); line-height: 1.45; }
+  .hooks b { color: var(--ink); font-weight: 700; }
+  .sheet a { color: var(--rubric); text-decoration: none; border-bottom: 1px solid var(--rubric); font-size: .98rem; }
+
+  /* Нижняя панель */
+  .booknav {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 18px;
+    color: #e9dcc0;
+    font-size: 1.05rem;
+  }
+  .booknav button {
+    all: unset;
+    cursor: pointer;
+    padding: 6px 4px;
+    color: #f1c9a8;
+    border-bottom: 1px solid transparent;
+  }
+  .booknav button:hover:not(:disabled), .booknav button:focus-visible { border-bottom-color: #f1c9a8; }
+  .booknav button:disabled { visibility: hidden; cursor: default; }
+  .booknav .num { font-style: italic; }
+
+  @media (max-width: 480px) {
+    :root { --page-h: 520px; }
+    .leaf { padding: 28px 20px 22px 30px; }
+    h1 { font-size: 1.6rem; }
+    .text p { font-size: 1.05rem; }
+    .card { gap: 12px; }
+    .portrait { flex-basis: 76px; height: 100px; font-size: 2rem; }
+    .info h2 { font-size: 1.2rem; }
+    .info p { font-size: 1.02rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .leaf.flip-out, .leaf.flip-in { animation: none; }
+  }
+
+  /* ===== ШРИФТ ЗАГОЛОВКОВ ===== */
+  h1, h2, .kicker, .toc .t { font-family: "Oswald", Arial, sans-serif; }
+
+  /* ===== ОБЛОЖКА И БУМАГА ===== */
+  :root { --page-h: 536px; }          /* высота страницы; вместе с обложкой ~560 px */
+
+  .cover {
+    position: relative;
+    overflow: hidden;
+    padding: 12px 12px 12px 24px;     /* толщина обложки: сверху, справа, снизу, слева (корешок) */
+    border-radius: 6px 12px 12px 6px;
+    background:
+      radial-gradient(ellipse at 25% 15%, rgba(255,255,255,.10), transparent 60%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .45 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      linear-gradient(135deg, #7a2f25, #4b1b16);
+    box-shadow:
+      inset 0 0 0 1px rgba(255,214,150,.22),
+      inset 0 0 16px rgba(0,0,0,.55),
+      0 18px 32px rgba(0,0,0,.55);
+  }
+  /* корешок */
+  .cover::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 18px;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.5), rgba(255,255,255,.14) 38%, rgba(0,0,0,.25) 68%, rgba(0,0,0,.45));
+  }
+  /* тиснёная рамка по краю обложки */
+  .cover::after {
+    content: "";
+    position: absolute;
+    top: 4px; right: 4px; bottom: 4px; left: 22px;
+    border: 1px solid rgba(214,172,96,.5);
+    border-radius: 3px 8px 8px 3px;
+    pointer-events: none;
+  }
+
+  /* блок страниц: срез справа и снизу */
+  .stack { box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+  .stack::before {
+    content: "";
+    position: absolute;
+    top: 4px; bottom: -6px; right: -8px;
+    width: 8px;
+    background: repeating-linear-gradient(90deg, #f6edd6 0 1px, #c8b58a 1px 2px);
+    border-radius: 0 3px 3px 0;
+    z-index: -1;
+  }
+  .stack::after {
+    content: "";
+    position: absolute;
+    left: 6px; right: -8px; bottom: -8px;
+    height: 8px;
+    background: repeating-linear-gradient(180deg, #f6edd6 0 1px, #c8b58a 1px 2px);
+    border-radius: 0 0 3px 3px;
+    z-index: -1;
+  }
+
+  /* сама бумага: волокна, потемнение к краям, жёлтые края, тень корешка */
+  .leaf {
+    background:
+      linear-gradient(90deg, rgba(60,40,20,.38) 0, rgba(60,40,20,.14) 16px, transparent 48px),
+      linear-gradient(270deg, rgba(120,90,50,.20) 0, transparent 24px),
+      radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(150,110,60,.24) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      #f2e7ce;
+    box-shadow: inset 0 0 32px rgba(140,100,50,.20);
+  }
+
+  @media (max-width: 480px) {
+    :root { --page-h: 500px; }
+    .cover { padding: 8px 8px 8px 16px; }
+    .cover::before { width: 12px; }
+    .cover::after { top: 3px; right: 3px; bottom: 3px; left: 14px; }
+    .stack::before { right: -5px; width: 5px; }
+    .stack::after { right: -5px; bottom: -5px; height: 5px; }
+  }
+
+  /* ===== СТРАНИЦА СО СТИХОМ ===== */
+  /* Страница со стихом: цветочные побеги по бокам нарисованы кодом, картинки не нужны */
+  .poem-frame {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    min-height: 260px;
+  }
+  .flora {
+    flex: 0 0 40px;
+    background-repeat: repeat-y;
+    background-position: center top;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='120' viewBox='0 0 40 120'><path d='M20 0 C8 20 32 40 20 60 C8 80 32 100 20 120' stroke='%234f6b3a' stroke-width='2' fill='none'/><path d='M20 28 C30 22 36 24 38 28 C32 32 26 32 20 28Z' fill='%236b8a4a'/><path d='M20 92 C10 86 4 88 2 92 C8 96 14 96 20 92Z' fill='%236b8a4a'/><g transform='translate(20 60)'><ellipse rx='4' ry='8' cy='-8' fill='%23b5473a'/><ellipse rx='4' ry='8' cy='-8' fill='%23b5473a' transform='rotate(72)'/><ellipse rx='4' ry='8' cy='-8' fill='%23b5473a' transform='rotate(144)'/><ellipse rx='4' ry='8' cy='-8' fill='%23b5473a' transform='rotate(216)'/><ellipse rx='4' ry='8' cy='-8' fill='%23b5473a' transform='rotate(288)'/><circle r='3.2' fill='%23c9a24a'/></g></svg>");
+    opacity: .92;
+  }
+  .flora-r { transform: scaleX(-1); }      /* правая полоса — зеркало левой */
+  .verses { flex: 1; min-width: 0; text-align: center; }
+  .verses p {
+    margin: 0 0 1.3em;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    font-style: italic;
+  }
+  @media (max-width: 480px) {
+    .flora { flex-basis: 26px; background-size: 26px auto; }
+    .verses p { font-size: 1.08rem; }
+  }
+
+  /* ===== ДНЕВНИК-СВИТОК: книга закрывается и откладывается в сторону ===== */
+  .stage { position: relative; }
+  .cover {
+    transition: transform .7s cubic-bezier(.5,0,.2,1), opacity .7s ease, filter .7s ease;
+    transform-origin: center center;
+  }
+  .stack { transition: opacity .4s ease; }
+  .stage.away .stack { opacity: 0; pointer-events: none; }
+  .stage.away .cover {
+    transform: translateX(-66%) scale(.68) rotate(-6deg);
+    opacity: .8;
+    filter: brightness(.8);
+    cursor: pointer;
+  }
+  /* надпись на закрытой книге (меняйте текст в блоке cover-label) */
+  .cover-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 12%;
+    font-family: "Oswald", Arial, sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: .06em;
+    color: #d9b868;
+    text-shadow: 0 1px 2px rgba(0,0,0,.6);
+    opacity: 0;
+    transition: opacity .5s ease;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .stage.away .cover-label {
+    opacity: 1;
+    transform: translateX(-66%) scale(.68) rotate(-6deg);
+  }
+
+  .scroll-view {
+    position: absolute;
+    top: 14px; bottom: 14px;
+    left: 16%; right: 0;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .scrollpage {
+    --ln: 32px;                        /* высота строки: от неё считаются линии и текст */
+    display: none;
+    position: absolute;
+    inset: 0;
+    flex-direction: column;
+    pointer-events: auto;
+  }
+  /* свиток разворачивается: верхний валик на месте, нижний опускается и открывает пергамент */
+  .scrollpage.on { display: flex; animation: unroll .95s cubic-bezier(.3,.1,.2,1) both; }
+  .scrollpage.on.roll-up { animation: rollup .5s ease-in both; }
+  .scrollpage.opening .scroll-body,
+  .scrollpage.roll-up .scroll-body { overflow-y: hidden; }   /* без мелькающей полосы прокрутки */
+  @keyframes unroll { from { bottom: 94%; } to { bottom: 0; } }
+  @keyframes rollup { from { bottom: 0; } to { bottom: 94%; } }
+
+  /* деревянные валики сверху и снизу с золотыми наконечниками */
+  .rod {
+    flex: 0 0 18px;
+    position: relative;
+    z-index: 2;
+    margin: 0 -4px;
+    border-radius: 9px;
+    background:
+      linear-gradient(90deg, #d4af5f 0 10px, transparent 10px calc(100% - 10px), #d4af5f calc(100% - 10px)),
+      linear-gradient(180deg, #a77543, #5e3a1c 55%, #3f2512);
+    box-shadow: 0 3px 6px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+
+  /* пергамент: между валиками прокручивается */
+  .scroll-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin: -2px 6px;
+    padding: 30px 24px 18px;
+    background:
+      radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(120,80,30,.30) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .28  0 0 0 0 .1  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      #e9d6a4;
+    box-shadow: inset 0 0 34px rgba(110,70,20,.5), 0 0 16px rgba(120,160,255,.3);
+    font-family: "Marck Script", "Bad Script", cursive;
+    color: #2b1d12;
+    scrollbar-width: thin;
+    scrollbar-color: #b89a62 transparent;
+  }
+  .scroll-body h1 {
+    font-family: "Marck Script", "Bad Script", cursive;
+    font-weight: 400;
+    font-size: 2.4rem;
+    color: var(--rubric);
+  }
+  .scroll-body .sub {
+    font-family: "Marck Script", "Bad Script", cursive;
+    font-size: 1.15rem;
+    color: #6b4a22;
+  }
+  .scroll-body .rule { background: linear-gradient(90deg, transparent, #8a6a2a, transparent); }
+
+  /* линованная область с записями */
+  .scroll-body .entries {
+    padding: 0 4px var(--ln);
+    font-size: 1.2rem;
+    line-height: var(--ln);            /* и для текста вне тегов p */
+    background: repeating-linear-gradient(180deg, transparent 0 calc(var(--ln) - 1px), rgba(90,55,20,.28) calc(var(--ln) - 1px) var(--ln));
+  }
+  .scroll-body .entries p {
+    margin: 0;
+    line-height: var(--ln);
+    text-indent: 1.2em;
+    text-align: left;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  .scroll-body .entries h2 {
+    margin: 0;
+    font-family: "Marck Script", "Bad Script", cursive;
+    font-weight: 400;
+    font-size: 1.45rem;
+    line-height: var(--ln);
+    color: var(--rubric);
+    text-align: left;
+  }
+  .scroll-body .entry { margin-bottom: var(--ln); }
+  .scroll-body .sigil {
+    height: var(--ln);
+    line-height: var(--ln);
+    text-align: center;
+    color: #8a6a2a;
+    letter-spacing: .7em;
+    margin-bottom: var(--ln);
+  }
+  @media (max-width: 480px) {
+    .scroll-view { left: 10%; top: 8px; bottom: 8px; }
+    .scroll-body { padding: 22px 14px 14px; }
+    .scroll-body h1 { font-size: 2rem; }
+    .scroll-body .entries { font-size: 1.08rem; }
+    .scroll-body .entries h2 { font-size: 1.3rem; }
+    .cover-label { font-size: 1.3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cover, .stack, .cover-label { transition: none; }
+    .scrollpage.on, .scrollpage.on.roll-up { animation: none; }
+  }
+  /* ===== ШРИФТЫ СОДЕРЖАНИЯ: ровно три ===== */
+  :root {
+    --toc-tech:     "EB Garamond", Georgia, serif;           /* технические страницы */
+    --toc-story:    "Alice", "EB Garamond", Georgia, serif;  /* истории (варианты ниже) */
+    --toc-personal: "Marck Script", "Bad Script", cursive;   /* дневники, стихи, приложения */
+  }
+  /* Шрифт историй в содержании: замените значение --toc-story выше на один из вариантов.
+       "Alice"          спокойный книжный (сейчас)
+       "Ruslan Display" сказочный, старинный
+       "Oswald"         плотный, приключенческий
+       "Lobster"        живой, весёлый
+     Подпись и запасной шрифт оставьте, как в строке, например: "Oswald", Arial, sans-serif */
+
+  #toc h1, #toc .sub, .toc-group, .toc .pg { font-family: var(--toc-tech); }
+  #toc h1 { font-weight: 500; }
+  .toc li.toc-tech .t     { font-family: var(--toc-tech);     font-size: 1.15rem; }
+  .toc li.toc-story .t    { font-family: var(--toc-story);    font-size: 1.2rem; }
+  .toc li.toc-personal .t { font-family: var(--toc-personal); font-size: 1.25rem; }
+
+ 
+
+
+  /* ===== ЗАГОЛОВОК ГРУППЫ В СОДЕРЖАНИИ («Приложения») ===== */
+  .toc-group {
+    margin: 16px 0 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--paper-edge);
+    text-align: center;
+    font-style: italic;
+    color: var(--rubric);
+    letter-spacing: .04em;
+  }
+.toc li.toc-tech .t { color: #9c4f47; }
+.toc li.toc-tech button:hover .t,
+.toc li.toc-tech button:focus-visible .t { color: var(--rubric); }
+/* ===== ОБЛОЖКА: кожа, золотое тиснение, прошивка ===== */
+  .leaf.front {
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.6) 0, rgba(0,0,0,.1) 7px, rgba(255,255,255,.10) 11px, transparent 26px),
+      linear-gradient(115deg, rgba(255,255,255,.10) 0%, transparent 35%, transparent 65%, rgba(0,0,0,.18) 100%),
+      radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0,0,0,.5) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .28 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>"),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='p' x='0' y='0' width='100%' height='100%'><feTurbulence type='turbulence' baseFrequency='.11' numOctaves='2' seed='7' stitchTiles='stitch' result='n'/><feDiffuseLighting in='n' lighting-color='rgb(120,40,32)' surfaceScale='2.6' diffuseConstant='1.1'><feDistantLight azimuth='225' elevation='58'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"),
+      #5b1a17;
+    box-shadow: inset 0 0 46px rgba(0,0,0,.6);
+  }
+  .leaf.front.on { display: flex; }
+ 
+  /* золотое тиснение рамкой и «шов» по краю */
+  .leaf.front::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 2px solid;
+    border-image: linear-gradient(135deg, #7a5a1c, #f3d98b 30%, #a67a28 55%, #f6e3a0 80%, #7a5a1c) 1;
+    filter: drop-shadow(0 1px 0 rgba(0,0,0,.6));
+    pointer-events: none;
+  }
+  .leaf.front::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1.5px dashed rgba(236,208,142,.5);
+    border-radius: 3px 7px 7px 3px;
+    pointer-events: none;
+  }
+ 
+  .front-inner { position: relative; z-index: 1; width: 100%; margin: auto; padding: 0 12%; text-align: center; }
+ 
+  /* золотая фольга: градиент внутри букв, лёгкая выдавленность и медленный блик */
+  .gold {
+    background: linear-gradient(100deg, #6e4f16 0%, #e9c96a 14%, #a67a28 28%, #fff0b0 42%, #b58a30 56%, #f1d37e 72%, #7a5818 86%, #d8b45a 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: drop-shadow(-1px -1px 0 rgba(0,0,0,.65)) drop-shadow(1px 1px 0 rgba(255,222,140,.28));
+    animation: foil 8s ease-in-out infinite alternate;
+  }
+  @keyframes foil { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+ 
+  .front .orn { margin: 0 0 18px; font-size: 1.1rem; letter-spacing: .5em; }
+  .front .title {
+    margin: 0;
+    font-family: "Playfair Display SC", "Cormorant SC", Georgia, serif;
+    font-weight: 700;
+    font-size: 2.9rem;
+    line-height: 1.12;
+    letter-spacing: .03em;
+  }
+  .front .gline {
+    width: 46%; height: 2px; margin: 22px auto 16px;
+    background: linear-gradient(90deg, transparent, #e9c96a, transparent);
+    filter: drop-shadow(0 1px 0 rgba(0,0,0,.6));
+  }
+  .front .subtitle {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.4rem;
+    letter-spacing: .06em;
+  }
+  .front .hint { margin: 34px 0 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: .98rem; opacity: .75; }
+ 
+  @media (max-width: 480px) {
+    .leaf.front::before { inset: 12px; }
+    .leaf.front::after  { inset: 6px; }
+    .front-inner { padding: 0 9%; }
+    .front .title { font-size: 2.05rem; }
+    .front .subtitle { font-size: 1.15rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gold { animation: none; } }
+/* ===== БАНК ШРИФТОВ ИСТОРИЙ =====
+     Настроение задаёт data-vibe у страницы, вариант шрифта заголовка data-font="1|2|3" (без него вариант 1).
+     everyday — обыденные (закупки, социалка)   combat — боевые   horror — страшные, подземелья
+     epic — эпические, большие ставки           kind — добрые, тёплые */
+ 
+  .leaf[data-vibe] h1,
+  .leaf[data-vibe] .kicker,
+  .leaf[data-vibe] .text h2,
+  .leaf[data-vibe] .text > p:first-child::first-letter {
+    font-family: var(--vh);
+    font-weight: var(--hw, 400);
+  }
+  .leaf[data-vibe] h1 { font-size: var(--hs, 2rem); color: var(--hc, inherit); }
+  .leaf[data-vibe] .text p,
+  .leaf[data-vibe] .text blockquote { font-family: var(--vb); font-size: var(--bs, 1.14rem); }
+ 
+  /* --- обыденные --- */
+  .leaf[data-vibe="everyday"] { --vb: "PT Serif", Georgia, serif; --bs: 1.06rem; --hc: #2a2118;
+                                --vh: "PT Serif", Georgia, serif; --hw: 700; --hs: 1.8rem; }
+  .leaf[data-vibe="everyday"][data-font="2"] { --vh: "Lora", Georgia, serif; --hs: 1.9rem; }
+  .leaf[data-vibe="everyday"][data-font="3"] { --vh: "Philosopher", Georgia, serif; --hs: 2rem; }
+ 
+  /* --- боевые --- */
+  .leaf[data-vibe="combat"] { --vb: "Roboto Condensed", Arial, sans-serif; --bs: 1.12rem; --hc: #3a1410;
+                              --vh: "Russo One", Arial, sans-serif; --hw: 400; --hs: 1.6rem; }
+  .leaf[data-vibe="combat"][data-font="2"] { --vh: "Oswald", Arial, sans-serif; --hw: 700; --hs: 1.9rem; }
+  .leaf[data-vibe="combat"][data-font="3"] { --vh: "Bebas Neue", Arial, sans-serif; --hw: 400; --hs: 2.3rem; }
+  .leaf[data-vibe="combat"] h1 { text-transform: uppercase; letter-spacing: .06em; }
+ 
+  /* --- страшные --- */
+  .leaf[data-vibe="horror"] { --vb: "Alice", Georgia, serif; --bs: 1.12rem; --hc: #4a1410;
+                              --vh: "Ruslan Display", Georgia, serif; --hw: 400; --hs: 2.1rem; }
+  .leaf[data-vibe="horror"][data-font="2"] { --vh: "Amatic SC", cursive; --hw: 700; --hs: 2.7rem; }
+  .leaf[data-vibe="horror"][data-font="3"] { --vh: "Underdog", cursive; --hw: 400; --hs: 1.9rem; }
+  .leaf[data-vibe="horror"] h1 { text-shadow: 1px 1px 0 rgba(138,43,33,.5); }
+ 
+  /* --- эпические --- */
+  .leaf[data-vibe="epic"] { --vb: "Cormorant Garamond", Georgia, serif; --bs: 1.3rem; --hc: #5a2a14;
+                            --vh: "Forum", Georgia, serif; --hw: 400; --hs: 2.1rem; }
+  .leaf[data-vibe="epic"][data-font="2"] { --vh: "Cormorant SC", Georgia, serif; --hw: 600; --hs: 2.4rem; }
+  .leaf[data-vibe="epic"][data-font="3"] { --vh: "Yeseva One", Georgia, serif; --hw: 400; --hs: 1.9rem; }
+  .leaf[data-vibe="epic"] h1 { letter-spacing: .05em; text-shadow: 0 1px 0 rgba(201,162,74,.6); }
+ 
+  /* --- добрые --- */
+  .leaf[data-vibe="kind"] { --vb: "PT Serif", Georgia, serif; --bs: 1.06rem; --hc: #6a3b17;
+                            --vh: "Marmelad", Georgia, sans-serif; --hw: 400; --hs: 2rem; }
+  .leaf[data-vibe="kind"][data-font="2"] { --vh: "Neucha", cursive; --hs: 2.3rem; }
+  .leaf[data-vibe="kind"][data-font="3"] { --vh: "Lobster", cursive; --hs: 2.1rem; }
+ 
+  .leaf[data-vibe] .text h2 { font-size: 1.25rem; }
+  @media (max-width: 480px) {
+    .leaf[data-vibe] h1 { font-size: calc(var(--hs, 2rem) * .85); }
+  }
+.leaf[data-vibe] .text p, .leaf[data-vibe] .text blockquote { font-family: var(--vh); }
+.portrait { cursor: zoom-in; }
+.lightbox { display: none; position: fixed; inset: 0; z-index: 50; padding: 16px; align-items: center; justify-content: center; background: rgba(20,12,8,.88); cursor: zoom-out; }
+.lightbox.on { display: flex; }
+.lightbox img { max-width: 100%; max-height: 100%; border: 2px solid #d4af5f; box-shadow: 0 8px 30px rgba(0,0,0,.6); }
+</style>
+<style id="bj-page">
+  /* страница занимает весь экран, фон стола до самого низа */
+  html { background: #3b2f2a; }
+  body { min-height: 100vh; }
+
+  /* Меню «Бортового журнала» сверху */
+  body { padding-top: 75px; }
+  .nav{position:fixed;top:0;left:0;right:0;z-index:60;height:55px;background:rgba(10,9,8,.94);border-bottom:1px solid #2a241b}
+  .nav .in{display:flex;justify-content:flex-start;padding:0}
+  .nav .brand{display:none}
+  .nav .burger{display:block;width:48px;height:55px;border:0;padding:11px;background:none;color:#fff;cursor:pointer}
+  .nav ul{display:none;position:absolute;top:55px;left:8px;flex-direction:column;gap:2px;background:#fff;margin:0;list-style:none;padding:8px;border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+  .nav.open ul{display:flex}
+  .nav ul a{display:block;padding:0 10px;font:400 16px/30px Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:#111;text-decoration:none}
+  .nav ul a:hover{background:#eee}
+  .nav ul a.cur{color:#fff;background:#111}
+  .site-end { margin: 28px 0 0; }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Разделы сайта"><div class="in">
+  <a class="brand" href="../../">Бортовой журнал</a>
+  <button class="burger" type="button" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <ul>
+    <li><a href="../../">Главная страница</a></li>
+    <li><a class="cur" href="../../текущие-игры/">Текущие игры</a></li>
+    <li><a href="../../законченные-истории/">Законченные истории</a></li>
+    <li><a href="../../морские-байки/">Морские байки</a></li>
+  </ul>
+</div></nav>
+<div class="book">
+  <div class="stage">
+  <div class="cover">
+  <div class="stack" id="stack">
+
+<section class="leaf front on" id="front" data-title="Обложка">
+  <div class="front-inner">
+    <div class="orn gold">✦ ✦ ✦</div>
+    <!-- МЕНЯТЬ: Авантюра в Забытых Королевствах (<br> переносит строку) -->
+    <h1 class="gold title">Книга<br>Aвантюр</h1>
+    <div class="gline"></div>
+    <!-- МЕНЯТЬ: подзаголовок -->
+    <p class="gold subtitle">Хроники приключений</p>
+    <p class="gold hint">нажмите, чтобы открыть</p>
+  </div>
+</section>
+
+    <!-- ========== СОДЕРЖАНИЕ (создаётся само, не трогайте) ========== -->
+    <section class="leaf" id="toc" data-title="Содержание">
+      <h1>Содержание</h1>
+      <p class="sub">Нажмите на строку, чтобы открыть страницу</p>
+      <hr class="rule">
+      <ul class="toc" id="tocList"></ul>
+    </section>
+
+    <!-- ========== ПРЕДИСЛОВИЕ ========== -->
+    <!-- МЕНЯТЬ: название в оглавлении (data-title), заголовок и текст -->
+    <section class="leaf" data-title="Предисловие" data-toc="tech">
+      <h1>Предисловие</h1>
+      <p class="sub"></p>
+      <hr class="rule">
+      <div class="text">
+        <p>В мире, где происходят сотни историй про предателей, тиранов, бесчестных ублюдков, что наживаются на чужих страданиях, действительно по истине легендарными становятся те,  которые повествуют о героизме, мужестве, рисках и отчаянных подвигах. 
+Эта же легенда начинается в центре тропы Улдун, в городе Гринест, который пережил на своём веку нападения культа драконов и был разграблен и почти сожжён. </p>
+      </div>
+    </section>
+
+    <!-- ========== ДЕЙСТВУЮЩИЕ ЛИЦА ========== -->
+    <section class="leaf" data-title="Действующие лица" data-toc="tech">
+
+      <h1>Действующие лица</h1>
+      <p class="sub"></p>
+      <hr class="rule">
+
+    <!-- ===== КАРТОЧКА ПЕРСОНАЖА (копируйте этот блок целиком) ===== -->
+    <section class="card">
+      <!-- МЕНЯТЬ: в скобках url(...) — публичная ссылка на портрет.
+           Нет картинки — оставьте style пустым, будет видна буква из имени. -->
+      <div class="portrait" style="background-image:url('https://i.imgur.com/nWSMSYO.jpeg')"></div>
+      <div class="info">
+        <h2>Тайяр</h2>
+        <!-- МЕНЯТЬ: кто это и кто играет. Для GURPS удобно: концепт или занятие, а потом игрок -->
+        <p class="who"></p>
+        <!-- МЕНЯТЬ: что знают о персонаже другие, 2–4 предложения -->
+        <p>воин из далёкой южной страны с особо важным поручением. Выполнит он его или замерзнет?</p>
+        <!-- МЕНЯТЬ: связи и цели, о которых можно писать открыто -->
+        <!-- МЕНЯТЬ: ссылка на лист персонажа. Не нужна — удалите всю строку -->
+              </div>
+    </section>
+    <!-- ===== КОНЕЦ КАРТОЧКИ ===== -->
+
+    <section class="card">
+      <div class="portrait" style="background-image:url('https://i.imgur.com/mq70it8.jpeg')"></div>
+      <div class="info">
+        <h2>Страж</h2>
+        <p class="who"></p>
+        <p>Автомотон, что странствует по миру, исполняя последнюю волю хозяина найти определенное место. Начало цитаты "место, где кончается жизнь, где магия течёт в ничто и растворяется в нигде, где нет эха, но слышится вопль тех, кого забыли, где покоятся неупокоенные." Конец цитаты.</p>
+              </div>
+    </section>
+
+    <section class="card">
+      <div class="portrait" style="background-image:url('https://i.imgur.com/WaLM0TS.jpeg')"></div>
+      <div class="info">
+        <h2>Кораай Оквегамма</h2>
+        <p class="who"></p>
+        <p>человеческая девушка 18-и лет. Беженка из гор Амна, пережившая нападение орды гоблинов и орков на своё королевство, а также успевшая пережить нападение культа дракона на Гринест. её основные обязанности - работа скаутом в Гринесте. Она и её семья помогают в восстановлении города, чем заслужили хороший авторитет и неплохое финансовое положение. Кораай мечтает построить свой собственный постоялый двор, тем самым продолжив дело своей семьи и обретя покой.</p>
+      </div>
+    </section>
+  <!-- ===== КАРТОЧКА ПЕРСОНАЖА (копируйте этот блок целиком) ===== -->
+    <section class="card">
+      <!-- МЕНЯТЬ: в скобках url(...) — публичная ссылка на портрет.
+           Нет картинки — оставьте style пустым, будет видна буква из имени. -->
+      <div class="portrait" style="background-image:url('https://i.imgur.com/LGCqF1w.jpeg')"></div>
+      <div class="info">
+        <h2>Либер де Ведденский</h2>
+        <!-- МЕНЯТЬ: кто это и кто играет. Для GURPS удобно: концепт или занятие, а потом игрок -->
+        <p class="who"></p>
+        <!-- МЕНЯТЬ: что знают о персонаже другие, 2–4 предложения -->
+        <p>тот, кто заведует библиотекой.Возраст 18~55 людских годовов. Род деятельности - потомственный  библиотекарь. Самый обычный, скучный, унылый, ничем не примечательный человек, что путешествует в поисках знаний об окружающем мире и людях, что его населяют. Характер ассоциальной тряпки.</p>
+        <!-- МЕНЯТЬ: связи и цели, о которых можно писать открыто -->
+        <!-- МЕНЯТЬ: ссылка на лист персонажа. Не нужна — удалите всю строку -->
+              </div>
+    </section>
+    <!-- ===== КОНЕЦ КАРТОЧКИ ===== -->
+<!-- ===== КАРТОЧКА ПЕРСОНАЖА (копируйте этот блок целиком) ===== -->
+    <section class="card">
+      <!-- МЕНЯТЬ: в скобках url(...) — публичная ссылка на портрет.
+           Нет картинки — оставьте style пустым, будет видна буква из имени. -->
+      <div class="portrait" style="background-image:url('https://i.imgur.com/ssYQ4nN.jpeg')"></div>
+      <div class="info">
+        <h2>Кобьян Де Хряк</h2>
+        <!-- МЕНЯТЬ: кто это и кто играет. Для GURPS удобно: концепт или занятие, а потом игрок -->
+        <p class="who"></p>
+        <!-- МЕНЯТЬ: что знают о персонаже другие, 2–4 предложения -->
+        <p>Кобан наслаждался своим прибыванием кобаном, нюхал старые осенние листья и нежился в них когда получил наглый пинок в бок, от чего стукнувшись макушкой об дуб обрёл самосознание. Долгое время он скитался не понимая как применить новообретённый дар. В момент отчаянья он услыхал в окно таверны песню о том как мир ждёт героя и понял это его судьба, он украл из бани при таверне одежду и герб какого то аристократа и так на свет родился Кобьян де Хряк, для друзей просто Кобан.</p> 
+
+<p>В роли вольного аристократа он уже провёл пару лет и совсем забыл свои свиные манеры, точно точно, он совсем культурный.</p>
+        <!-- МЕНЯТЬ: связи и цели, о которых можно писать открыто -->
+        <!-- МЕНЯТЬ: ссылка на лист персонажа. Не нужна — удалите всю строку -->
+              </div>
+    </section>
+    <!-- ===== КОНЕЦ КАРТОЧКИ ===== -->
+<!-- ===== КАРТОЧКА ПЕРСОНАЖА (копируйте этот блок целиком) ===== -->
+    <section class="card">
+      <!-- МЕНЯТЬ: в скобках url(...) — публичная ссылка на портрет.
+           Нет картинки — оставьте style пустым, будет видна буква из имени. -->
+      <div class="portrait" style="background-image:url('https://i.imgur.com/O9B8LGX.jpeg')"></div>
+      <div class="info">
+        <h2>Ямс С. Л.</h2>
+        <!-- МЕНЯТЬ: кто это и кто играет. Для GURPS удобно: концепт или занятие, а потом игрок -->
+        <p class="who"></p>
+        <!-- МЕНЯТЬ: что знают о персонаже другие, 2–4 предложения -->
+        <p>примерно метровый оживший цветок.</p>
+  <p>Возраст: предположительно, месяц.</p>
+
+  <p>С момента рождения одарён силой природы, которой он благодарен. В силу своего возраста мало знаком с наукой и общественными нормами, из-за чего ищет существ, которые обучат его и натренируют.</p>
+        <!-- МЕНЯТЬ: связи и цели, о которых можно писать открыто -->
+        <!-- МЕНЯТЬ: ссылка на лист персонажа. Не нужна — удалите всю строку -->
+              </div>
+    </section>
+<!-- ===== КАРТОЧКА ПЕРСОНАЖА (копируйте этот блок целиком) ===== -->
+    <section class="card">
+      <!-- МЕНЯТЬ: в скобках url(...) — публичная ссылка на портрет.
+           Нет картинки — оставьте style пустым, будет видна буква из имени. -->
+      <div class="portrait" style="background-image:url('https://i.imgur.com/KsoXhLo.jpeg')"></div>
+      <div class="info">
+        <h2>Перона Мориcсилк</h2>
+        <!-- МЕНЯТЬ: кто это и кто играет. Для GURPS удобно: концепт или занятие, а потом игрок -->
+        <p class="who"></p>
+        <!-- МЕНЯТЬ: что знают о персонаже другие, 2–4 предложения -->
+        <p>Неуклюжая полурослик любитель книг и знаний затерянных в веках. Обожает свою 
+богиню и путь что она ей даровала.</p> 
+
+<p>С интересом изучает новое. Если шутит, то часто мрачно. Хладнокровна к чужим бедам — 
+раны, кровь или смерть не вызывают у неё страха. Пока опасность не касается лично её 
+или её веры, она остаётся невозмутимой. Готова помогать и сотрудничать. Не любит 
+других богов, но из уважения может уживаться с этим пока её не пытаются обратить. Будет 
+очень возмущаться если посчитает что её пытаются насильно привязать к другому богу.</p>
+        <!-- МЕНЯТЬ: связи и цели, о которых можно писать открыто -->
+        <!-- МЕНЯТЬ: ссылка на лист персонажа. Не нужна — удалите всю строку -->
+              </div>
+    </section>
+  <!-- ===== КАРТОЧКА ПЕРСОНАЖА (копируйте этот блок целиком) ===== -->
+    <section class="card">
+      <!-- МЕНЯТЬ: в скобках url(...) — публичная ссылка на портрет.
+           Нет картинки — оставьте style пустым, будет видна буква из имени. -->
+      <div class="portrait" style="background-image:url('https://i.imgur.com/nhtrmRM.jpeg')"></div>
+      <div class="info">
+        <h2>Бурик "Сердце мрамора" </h2>
+        <!-- МЕНЯТЬ: кто это и кто играет. Для GURPS удобно: концепт или занятие, а потом игрок -->
+        <p class="who"></p>
+        <!-- МЕНЯТЬ: что знают о персонаже другие, 2–4 предложения -->
+        <p>Пухлый бородатый дварф</p>
+<p>Любитель выпивки и природы, что произрастает вокруг. </p>
+<p>В прошлом был потомственным могильщиком, работающим в двафрфийской крепости.</p>
+
+<p>С теплотой и доверием относится к незнакомцам. Если и шутит, то не специально и по доброму. </p>
+<p>Его всегда заботит чужое горе, даже если помочь не в силах, постарается понять и утешить. Если опасность начинает касаться его окружение, может побежать сломя голову на помощь. </p>
+<p>Порой пытается варить брагу, но получается либо несъедобная жижа, либо батин суп. </p>
+<p>Любит общество шаманов и друидов, а также рассказы о природе и травах.</p>
+<p>Характер теплый.</p>
+<p>Не женат.</p>
+        <!-- МЕНЯТЬ: связи и цели, о которых можно писать открыто -->
+        <!-- МЕНЯТЬ: ссылка на лист персонажа. Не нужна — удалите всю строку -->
+              </div>
+    </section>
+    <!-- ===== КОНЕЦ КАРТОЧКИ ===== -->
+<!-- ===== КАРТОЧКА ПЕРСОНАЖА (копируйте этот блок целиком) ===== -->
+    <section class="card">
+      <!-- МЕНЯТЬ: в скобках url(...) — публичная ссылка на портрет.
+           Нет картинки — оставьте style пустым, будет видна буква из имени. -->
+      <div class="portrait" style="background-image:url('images/durnok.webp')"></div>
+      <div class="info">
+        <h2>Дурнок Копперштейн </h2>
+        <!-- МЕНЯТЬ: кто это и кто играет. Для GURPS удобно: концепт или занятие, а потом игрок -->
+        <p class="who"></p>
+        <!-- МЕНЯТЬ: что знают о персонаже другие, 2–4 предложения -->
+        <p>Коренастый и немного пухлый дворф за пятьдесят, с широкими плечами и спокойной, уверенной осанкой человека, привыкшего всё взвешивать. У него длинные усы с двумя железными кольцами на концах, густая борода, заплетенная в одну толстую косу, и открытый, добродушный, но внимательный взгляд. Одет в добротную дорожную одежду, потертый нагрудник и наплечники со следами копоти. За спиной у него висит тяжелый двуручный топор-чекан, а на поясе закреплены кузнечный молот, увесистая кружка и потрепанный кожаный блокнот.</p>
+        <!-- МЕНЯТЬ: связи и цели, о которых можно писать открыто -->
+        <!-- МЕНЯТЬ: ссылка на лист персонажа. Не нужна — удалите всю строку -->
+              </div>
+    </section>
+    <!-- ===== КОНЕЦ КАРТОЧКИ ===== -->
+
+    <section class="card">
+      <div class="portrait" style="background-image:url('images/stan-karden.webp')"></div>
+      <div class="info">
+        <h2>Штан'Карден Фу4е4</h2>
+        <p class="who"></p>
+        <p>Командор, генерал, аристократ и просто герой.</p>
+        <p>Напыщенный любитель славы, что пришёл с одной целью, доказать, что он истинный герой</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="portrait" style="background-image:url('images/hornis.webp')"></div>
+      <div class="info">
+        <h2>Хорнис Киллмесон</h2>
+        <p class="who"></p>
+        <p>Полтора человеческих роста гнева и мышц.</p>
+        <p>Верхушка багряного ирокеза едва достаёт обычному человеку до груди, но весит дворф куда больше и сложен из одних мускулов.</p>
+        <p>Череп гладко выбрит, тело покрыто ритуальными татуировками, восхваляющими гномьих богов.</p>
+        <p>В густой бороде застряли крошки от сухарей, а от самого дворфа несёт элем.</p>
+        <p>Топор с бледными рунами в его руках огромен и, судя по идеально заточенному лезвию, не похоже, что надолго остаётся без работы</p>
+      </div>
+    </section>
+    </section>
+    <!-- ===== КОНЕЦ СТРАНИЦЫ ПЕРСОНАЖЕЙ ===== -->
+
+    <!-- ========== СЕССИЯ 1 ========== -->
+    <!-- МЕНЯТЬ: data-title (то, что видно в оглавлении), номер, название, дата, текст.
+         Подзаголовок: <h2>…</h2>. Речь NPC: <blockquote>…</blockquote> -->
+<section class="leaf" data-title="Путь приключений" data-vibe="everyday" data-font="3">
+      <p class="kicker"></p>
+      <h1>Путь приключений</h1>
+      <p class="date">неизвестная дата</p>
+      <hr class="rule">
+      <div class="text">
+          <p>А начало было положено 15 Альтуриака 1489 года по Летоисчислению Долин в таверне с орочьим названием Green Rest Inn, где молодые и пока ещё не приключенцы обсуждали недавние слухи о караване, что всё там неладно и произошло нечто магическое. Они дожидались живого свидетеля – торговца, имя которого было забыто в истории. Он рассказал, как пережил нечто странное – караван сошёл с привычного маршрута, но никто этого не заметил до самого момента, пока они не угодили в засаду, которую этот торговец проспал.</p>
+<p>Авантюристы сразу вышли на тропу. Брошенный и разбитый караван не мог ни от кого прятаться, поэтому найти его не составило труда. Но, как оказалось, нашли его раньше иные лица.</p>
+<p>Гоблин с ошарашенными глазами смотрел на приближающегося 2-х метрового ящера, но не показывал свою агрессию и отвечал на его вопросы. НО подлый гоблин не уточнил, что рядом с ним под действием невидимости скрывался его сородич, который за всем наблюдал. Очень чуткий Страж смог увидеть иллюзию и схватил наглеца, но из засады на них набросилась остальная шайка зеленокожих.</p>
+<img class="pic-left" src="https://i.imgur.com/mS5znIM.png" alt="Описание" style="width:50%">
+<p>Бой не продлился долго, и гоблины, кроме одного лгуна и невидимки, сбежали. Но во время него Либрэ и Страж успели пережить возгорание от рук заклинательного гоблина, а Кораай получила серьёзное ранение, которое она пропустила из-за заботы о своей команде.</p>
+<p>Гоблин-маг с выбитой челюстью, побитый об повозку, землю и лежащий ящик дрожал в руках у Стража с мыслями и своей кончине. Но бравые герои только допросили и отпустили малыша к его семье, взяв с него обещание никогда не нападать на поселения и караваны.</p>
+<p>Рядом с повозками лежало множество тел, поэтому цветочек Ямс и Страж решили сделать доброе дело и закопать всех не упокоенных вместе с их богатствами для расплаты в посмертье.</p>
+<p>С другой стороны Кораай и Тайяр осматривали поле сегодняшней и прошлой битвы. Вместе они восстановили примерную картину засады и направление, где могла исчезнуть одна пропавшая повозка.</p>
+<p>Из-за ливня и неподготовленности Тайяра к местной погоде отряд не стал идти обратно и с прекрасным планом от остроумного Либрэ построили лагерь из брезентов и повозок.</p>
+<p>Эта история закончилась ночью в шатре из старых промёрзших тележек разговорами о прошлом, мечтах и надеждах у костра. А чем она продолжится? Свершениями и подвигами!</p>
+
+      </div>
+    </section>
+
+    <!-- ========== СЕССИЯ 2 (копия блока выше) ========== -->
+<section class="leaf" data-title="Зубы" data-vibe="horror" data-font="3">
+      <p class="kicker"></p>
+      <h1>Зубы</h1>
+      <p class="date"></p>
+      <hr class="rule">
+      <div class="text">
+        <p>Тайяр не стал дожидаться рассвета и вышел дальше на охоту по приказу своего халифа.
+Оставшиеся авантюристы же встали на лагерь и решили отдохнуть. Ночь была непроглядная и дождь падал, казалось, не только с небес, но и от земли. И даже в такую погоду кто-то не сидит в логове.</p>
+<p>Кобьян Де Хряк бежал из леса, как он думал, в обитель тепла и безопасности, на маленький огонёк вдали, который виднелся от костра наших авантюристов. Подойдя ближе к каравану он замечает еще 2 огонечка. Подходит ближе. Замечает когти... зубы... 2-х метрового существа с горящими во тьме глазами. Кóбан не растерялся, достал шпагу и оставил отметину на туше чудища, заставив его бежать. Бдительный Страж бдительно замечает существо, когда оно подходит к лагерю. Большой Страж постарался казаться ещё больше и напугал незваного гостя сильнее, чем прогнал его насовсем.</p>
+<p>Благородный сир Кобьян быстро нашёл общий язык с группой и присоединился к их приключениям. За костром герои познакомились, проверили знания медицины Либрэ де Вединнских, залечили раны Де Хряка и продолжили дозор.</p>
+<img class="pic-left" src="https://i.imgur.com/qIn64gB.jpeg" alt="Описание" style="width:50%">
+<p>Ночью к Стражу и Либрэ, что остался помогать автоматону, пришёл посол гоблинов. Ему не понравилось, что его соплеменников из Лежужабу прогнали, хотя они первые нашли добычу. Либрэ вызвался на переговоры со стороны авантюристов и смог договориться, чтобы гоблины не нападали на вымотанную группу ночью, чтобы было важно.</p>
+<p>По утру было решено починить всё, что чинится, и вывезти всё, что вывозится. Но гоблины помнят свои договоры. Особенно если они в их пользу. И уже с рассвета караулили, когда же новоявленные авантюристы уйдут с обещанной добычи. Что не нравилось самим авантюристам.</p>
+<p>Кобьян Де Хряк мужественно встал грудью вперёд и, вооружившись поддержкой Стража, направится на второй раунд переговоров. Проявив смекалку, немного мудрости и языковой хитрости, Кобьян заключил беспроигрышное пари с гоблинским послом. <img class="pic-right" src="https://i.imgur.com/NF9Mqgx.jpeg" alt="Описание" style="width:50%"> Посол не смог вникнуть в условия спора из-за чего припасы остаются у приключенцев, а гоблин был избит своими соплеменниками.</p>
+<p>Собрав все припасы, что остались после вчерашнего рейда гоблинов, забрав лошадей из города, а так же добродушно приютив гоблинского посла Листа, которого выгнали из племени за утерянную добычу, группа отправилась обратно в Гринест, где их уже встретила награда от губернатора Найтхилла.</p>
+<p>Остаток вечера герои проводили со своими мыслями, семьёй, кто-то на заднем дворе таверны, а кого-то *сгоревший текст на пол страницы*</p>
+<p>Пока Кобьян отдыхал в таверне, Либрэ работал у себя в библиотеке, Кораай наслаждалась пирогом бабушки, а Ямс впитывал дары земли, Страж бродил по городу. Но его взгляд фиксируется на дварфихе, убитой горем. Та сообщает про пропавшего неделю назад сына и про свою готовность на что угодно, лишь бы кто-то отправился искать его. Страж принимает задание.</p>
+<p>Команда собирается вновь без заслуженного отдыха. Кобьян берёт нюхом след, и на закате все выходят из города. След приводит героев в волчью пещеру, где они находят большого зверя,<img class="pic-left" src="https://i.imgur.com/8lxAPrS.jpeg" alt="Описание" style="width:50%"> который заходил к ним ночью, и пару волков, которые его защищали.</p>
+<p>В ходе ожесточённой битвы, где пылали руки, выращивались деревья прямо из камня, крутились геройские финты, бегали и кусались волки, оборотень отчаянно пытался сбежать с поля боя. Умение договариваться Либрэ и давление на жалость от Ямса не только остановило чудище от бегства, но и пробудило в нём потаённое воспоминание. Битва прекратилась, а чудовище стало… человечнее?</p>
+<p>К сожалению, битва была слишком кровавой. Несмотря на принятие Стражем большого урона, что чуть не вывел его из строя, Кораай потеряла сознание, но смогла отделаться лишь глубокой раной. А вот Кобьян… Он более не сможет искать трюфели в лесу и бегать меж деревьев. Его подвиг будут помнить ещё многие поколения, а кабан станет одним из символов Зеленополья.Но то будет позже.</p>
+<p>Сейчас герои переводят дыхание, зализывают раны, готовятся к походу обратно в город. И даже не подозревают, какое будущее для них уготовил этот хаотичный мир.</p>
+      </div>
+    </section>
+ <!-- ========== СЕССИЯ 3 (копия блока выше) ========== -->
+<section class="leaf" data-title="Семейный ужин" data-vibe="kind" data-font="2">
+      <p class="kicker"></p>
+      <h1>Семейный ужин</h1>
+      <p class="date"></p>
+      <hr class="rule">
+      <div class="text">
+<p>Ночь после боя выдалась на удивление спокойной и тихой: герои успокоили ребёнка-чудище, разбили лагерь и поиграли с деревянной лошадкой. 
+Этой же ночью, пока никто не спал, по ниткам судьбы в лагерь пришла полурослица Перона. Её появление связалось с нитями судьбы этих авантюристов её покровителем и теперь она тоже тут. </p>
+<p>Поутру команда обнаружила вместо большего зверя маленького дварфийского мальчика. С ним же они и отправились в город к его семье. 
+<p>Каково же было их удивление и разочарование, что глава семейства, отец, не был рад новости, что его сын нашёлся. Оказалось, что Индрижа, дварфийского сына, отвёл в лес его же собственный отец, чтобы никто не узнал о его проклятии и не покалечил. Кораай была очень недовольно с подобными методами воспитания и спор был давольно жарким и громким. Но бесполезным и пустым, ведь никто не хотел признавать чужую правоту. В разгар разговора влетает убитая горем мать мальчика, Марта, которая и не подозревала с кем она жила всё это время. </p>
+<p>Спор за воспитание и методы решения проблемы превратился в жаркий семейный скандал, где летали ножи, вилки и сковородки. Чтобы не травмировать мальчика ещё сильнее, Либре отвёл его к себе в библиотеку, где показал милые книжки с картинками. И немного узнал про оборотней. </p>
+<p>Этот день привнёс так же и предложение команде – Вилли, кузнец и отец Индрижа, предложил не ждать ответа от его друзей, а отправится им самим в Нашкел или Врата Балдура, чтобы излечить мальчика и стать героями.</p>
+<p>Это были мысли на подумать. Решать всё равно им и как спасать мальчика тоже. Спасать ли вообще? </p>
+<p>Ямс и Либрэ заняты иными мыслями. Вечером, пока остальные исполняют последнюю волю Кобьяна и готовят из него жаркое, они сидят возле его могилки и думают о пережитом ещё одном дне.</p>
+</div>
+    </section>
+ <!-- ========== СЕССИЯ 4 (копия блока выше) ========== -->
+<section class="leaf" data-title="Первый контакт" data-vibe="horror" data-font="3">
+      <p class="kicker"></p>
+      <h1>Первый контакт</h1>
+      <p class="date"></p>
+      <hr class="rule">
+      <div class="text">
+<p>Утром нового дня Кораай и Ямс были вынуждены в который раз выполнять поручения Гринеста, поэтому эти персоны не были в начале пути. Но скоро они могут вернуться с новыми силами, знаниями и опытом. 
+А для остальных день начался со спешной подготовки к длинному пути: семейная ругань Вилли и Марты, прощание с друзьями Индрижа, какие-то последние приготовления авантюристов. В команду которых пришло пополнение – дварф Бурик, который всех ещё удивит (^_~). </p>
+<p>Морозной зимой по одному из самых популярных трактов идти не было тяжело, благо погода тоже была на стороне путешественников. Тяжело было на привале, ведь перевоплощение Индриж не контролирует, а отпускать его на ночь в лес не хотел никто (разве что кроме Пероны). Команда археологов-наоборот придумала закапывать мальчика по шею, чтобы ночью проснувшийся волк был скован по всем четырём лапам. Хотя он и пытался есть землю зубами, но команда археологов-наоборот знает своё дело. </p>
+<p>Либер де Ведденский не мог бросить мальчика даже ночью на привале, поэтому каждый раз вставал первый на дежурство, чтобы играть ему песенку, читать сказки и как-то ухаживать за ним, пока Индриж в беспамятстве. </p>
+<p>На 4м привале, в ночь с 21 на 22 альтуриака к Либеру подошла неизвестная фигура и предложила пройти за ним, чтобы отвести мальчика к старейшине Красной Лапе. На рассвете общим советом было решено попытать своё счастье там. </p>
+<p>Ещё долгий день пути, потому что Бурик заблудился в трёх соснах, и повозка прибыла в дикую деревню оборотней, которая напоминала больше стоянку, нежели постоянное поселение. К этим разумным природа была куда ближе, чем к другим.</p>
+<p>Местные жители не были приветливы или дружелюбны к чужеземцам, но приняли их, потому что за них поручился сам вождь, который уже ждал их в своей хижине. </p>
+<p>Красная Лапа поделился, что кто-то подсунул Индрижу то, что его племя называет «Даром». И так как «дар» был не от феи и не от духа, то никто не был способен показать мальчику путь, обучить его. И его план заключается в проведении ритуала и подселении в тело мальчика духа, который возьмёт его под свой патронаж. Для этого всего навсего надо было принести горнило из башни, которая населена призраками и нежитью. Конечно, Либеру такая идея не понравилась. Но отчаявшаяся мать была готова на всё, поэтому попросила героев рискнуть и принести этот артефакт им.</p>
+<p>Путь до башни лежал через мертвецки тихий лес: ни дуновений ветра, ни скрежета сухих листьев, даже снег не хрустел под ногами. </p>
+<p>Башня выглядела давно покинутой, хотя оборотни говорили, что по ночами видели, как там зажигаются сигнальные костры. Но крышу с сигнальными огнями охраняла груда скелетов, которые страж успешно раздавил. </p>
+<p>Внутри был спуск в подвал, куда герои и спустились. Они нашли оружейную комнату и спешно стали брать то, что было кинуто. Страж хотел забрать себе щит на празопас, но попался на старую ловушку, которая, к удивлению, была исправна и сработала. Этот взрыв привлёк внимание покоящихся скелетов. После недолгой драки, в которой Страж перекрыл проход к своим союзником большим щитом, чтобы те могли колдовать издалека в безопасности, Стражу потребовалось помощь исцелением, потому что принятый урон были кратно выше его прочности. </p>
+<p>В открывшейся же скелетами комнате находилась казарма… бывшая казарма, которая исписана паническими надписями тех, кто был тут заперт и погребён.</p>
+<p>Дальнейшее продвижение группы по длинному коридору этого подвала сопровождалось ужасом призраков прошлого, которые то и дело находили их и вселяли страх. Тяжело было не думать о том, что пережили те, кто умер внутри этих стен и остался лежать тут.  </p>
+<p>В конце длинного витиеватого коридора их ждал просторный зал, который был комнатой неизвестного назначения. Неизвестного, потому что всё было вынесено, остались лишь голые стены и потолки, украшенной паутиной. Но герои не были там в одиночестве. В этой комнате их ждал скелет-колдун, гигантский паук и парочка скелетов-помощников. </p>
+<p>Бой был очень напряжённым. Паук сразу накинулся на Стража и стал его пожирать. На обшивке автоматона ещё долгое время будут следы от монструозных жвал.</p>
+<p>Но эти раны могли получить друзья Стража, а от них бы не осталось и кости… благо, что Перона была подготовлена ко встречи с Нежитью  и обладала силами, которые в мгновение ока заживляли все раны (или большинство из них) на команде.</p> <p>Отличился и Бурик своей способностью призывать призраков, что помогали на поле боя. Страж, укутанный в паутины, вновь потерял сознание вместе с Либером, но доблестная Перона как всегда рядом. Летали черепа, огонь поднимался из пола до потолка, огненный шары жгли броню. </p>
+<p>Последним аккордом в нежизни скелета-колдуна был меткий бросок щита Стражем. Команда нашла некий кинжал, горнило и пошли обратно в деревню оборотней. Уставшие, холодные, голодные. Но живые.</p>
+</div>
+</section>
+ <!-- ========== СЕССИЯ 5 (копия блока выше) ========== -->
+<section class="leaf" data-title="Предательство и путь дальше" data-vibe="epic" data-font="2">
+      <p class="kicker"></p>
+      <h1>Предательство и путь дальше</h1>
+      <p class="date"></p>
+      <hr class="rule">
+      <div class="text">
+<p>После тяжёлого испытания в  старой башне, герои вновь пришли к Красной Лапе, чтобы тот провёл ритуал и излечил мальчика.</p>
+<p>Подготовка к ритуалу началась рано утром, когда солнце только только коснулось вершин сосен. Марта и Индриж были встревожены и напуганы. Либер как мог успокоил семью дварфов. Ритуал начался.</p> 
+<p>Вызов и вселение духа было болезненным не только для ребёнка, но и для сердца матери, которая видела мучения сына, что буквально сгорал у неё на глазах от солнечного света. И наконец, дух был вызван. Он выбрал мальчика и взял его под патронаж. И исчез. Вместе с Индрижем.</p>
+<p>Марта, убитая горем, измученная его проклятием, второй раз теряет сына. В гневе она пытается добиться ответов и возвращения Индрижа, на что Красная Лапа твердит об «испытании», «судьбе» и прочих вещах, о которых он не хотел рассказывать и утаил от группы ранее.</p>
+<p>Авантюристы были не в восторге от такого поворота событий, началась словесная перепалка, в которой не было победителя, лишь приказ об изгнании из общины.</p>
+<p>Но Марта вызывает по старым обычаям верьвольфов на дуэль вожака стаи. За неё так же будут сражаться и авантюристы, пока Ямс устраивает диверсию с едой деревни.</p>
+<p>Страж как мог брал на себя удары, пока Бурик призывал духов, Либер сжигал всех огнем, а Перона использовала все свои дарованные богиней силы. К сожалению, этого не хватило, чтобы противостоять натиску.</p>
+<p>Пока герои перевязывали друг другу раны, они не заметили, что сердце Бурика уже перестало биться. </p>
+<p>Всю группу выгнали из деревни. Они, в духе своего альтернативного названия «архелогов наоборот» предали тело Бурика земле и спустя ещё неделю дошли наконец до Нашкеля, куда и должны были изначально привести мальчика.</p>
+<p>В городе была траурно-весёлая обстановка: свадебные декорации, поздравления на стенах. Но всё как-то пусто, грустно… будто бы что-то случилось.</p>
+</div>
+</section>
+<!-- ===== 2. СТРАНИЦА: вставьте между другими блоками <section class="leaf"> ===== -->
+<!-- МЕНЯТЬ: data-title (название в оглавлении), заголовок, автора и строки стиха.
+     Каждая строфа — один <p>, строки внутри разделяйте <br>. -->
+<section class="leaf" data-title="Стих. Гранатовый сок" data-group="Приложения">
+  <h1>Гранатовый сок</h1>
+  <p class="sub">автор — Кораай Оквегамма</p>
+  <hr class="rule">
+
+  <div class="poem-frame">
+    <div class="flora"></div>
+
+    <div class="verses">
+      <p>Любить гордливо себя самого - <br>
+это горько и сладко как гранатовый сок.<br>
+Ты чувствуешь сладость, <br>
+Горечь потом,<br>
+А далее ты будто чернозёма зерно,<br>
+Что тянется к свету, не зная ретивого,<br>
+Что бьётся о землю, не видя его.<br>
+Ты забудешь, ты вспомнишь <br>
+цвет заката игривого,<br>
+Но бессмысленно всё что под ним полегло.<br>
+Терпкий стон и скулёж миокарда ранимого,<br>
+Что с пастью зашитою, <br>
+словно пленник в уздах,<br>
+Пытается петь про себя - уязвимого,<br>
+Уверяя мой мозг, что закален в боях.<br>
+И забавно, не правда ли:<br>
+Погружаться на дно <br>
+ради власти свободы,<br>
+Ради горя в метро,<br>
+Чтоб болели под сердцем мои небосводы,<br>
+Чтобы в бездне озёрской я пробила крыло?<br>
+Ну же, чувствуй, она пред тобою,<br>
+Иль не узнала ты госпожу царства роз,<br>
+Что в сотый раз, пропахнув золою,<br>
+Очищает врата от разросшихся лоз?<br>
+Её слуги по всюду,<br>
+Они бродят по улицам,<br>
+Не дают нам забыть, что нас всех ждёт одно:<br>
+Мы лишь люди, безбожники,<br>
+Обречённые мученники,<br>
+Забродившее от страхов и красот ремесло.<br></p>
+    </div>
+
+    <div class="flora flora-r"></div>
+  </div>
+</section>
+ 
+
+
+
+  </div>
+  <div class="cover-label">Авантюра в Забытых Королевствах</div>
+  </div>
+
+    <!-- ========== ДНЕВНИК-СВИТОК: при открытии книга закрывается и отъезжает в сторону ========== -->
+    <div class="scroll-view">
+<section class="scrollpage" data-title="Дневник библиотекаря" data-group="Приложения">
+        <div class="rod"></div>
+        <div class="scroll-body">
+  <h1>Дневник</h1>
+  <p class="sub">записи Либера де Ведденского</p>
+ 
+  <div class="entries">
+ 
+      <div class="entry">
+        <h2>День 1 · 15 Альтуриака 1489 год по Летоисчислению Долин</h2>
+        <p>...Сегодняшний день начался с посещения таверны, где я должен был встретиться со своими перспективными спутниками и договориться с торговцем о нашем задании.</p>
+<p>Торговый караван подвергся нападению к югу от города и уцелел лишь один торговец. Наш разговор привлёк внимание пришедшего из дальних краёв ящера, что решил помочь нам осмотреть караван из личных побуждений.</p>
+Автоматон с которым я договорился о защите взамен на помощь,Леший, который пришёл со Скаутом, что помогает городу,И здоровенный ящер из дальних земель...
+<p>Я чувствую себя одновременно и самым защищённым в группе вооруженных разумных и самым уязвимым в группе незнакомых вооруженных разумных (-_-'')</p>
+<p>////</p>
+<p>На месте мы встретили лишь одного гоблина и кровавое побоище что осталось от каравана... неприятное зрелище.</p>
+<p>....</p>
+<p>Гоблин был не один. И договориться не получилось. Благо мои спутники отлично орудуют в бою... ужасающе отлично.</p>
+<p>Мы нашли неизвестную ранее дорогу и начали выдумывать теории что же могло случиться. Но пока можно сказать лишь то, что была засада. Очень умелая засада.</p>
+<p>...</p>
+<p>После внимательного осмотра каравана я так и не нашёл следов того, что ищу... возможно оно в одной из пропавших телег. Надо продолжить поиски.</p>
+<p>...</p>
+<p>После оборудования небольшого лагеря Скаут внезапно начала делиться личным...</p>
+<p>Странно. Но в тоже время приятно.</p>
+<p>Кораай Оквегамма - Скаут, что активно помогает городу и его жителям. Желает построить гостевой дом.</p>
+Ямс - новорожденный(?) леший. Имеет тесную связь с природой *быть поосторожнее с ним Страж - Автоматон, что исполняет последнюю волю своего хозяина.
+Таяр аль Кадир - Ящер что прибыл с юга по личному заданию отыскать караван. *не любит холод
+<p>...</p>
+<p>Может они и не так опасны..."</p>
+      </div>
+ 
+      <div class="sigil">✦ ✦ ✦</div>
+ 
+      <div class="entry">
+        <h2>День 2 · 16 Альтуриака 1489 год по Летоисчислению Долин</h2>
+        <p>...Сегодняшний день(?) начался сумбурно - ночью к нам ворвался кабан раненный после боя с оборотнем. Из-за прерванного сна и усталости после вчерашней битвы я не смог тут же его вылечить... благо в нашем отряде был Леший с целительными способностями.</p>
+<p>Хряк сам по себе - свинья свиньёй, но прикрывается титулом. Чтож, не самый странный спутник, что встречался мне на пути.</p>
+<p>////</p>
+<p>Оставшеюся ночь дежурство шло без происшествий... Почти.</p>
+<p>На нас вышел гоблин, что попытался договориться. Я постарался выиграть немного времени, но так и не решил проблему.</p>
+<p>На следующее утро мы столкнулись с делегацией гоблинов. Они собирались забрать груз после того как мы уйдём. Но Кораай стойко была настроена довести эти припасы до города.</p>
+<p>Я не мог их оставить одних против гоблинов но....будь снова бой.... я боюсь, что не сдержался бы....</p>
+<p>&nbsp;</p>
+<p>Но кобан сумел договориться, провернув обманный трюк прям из детской сказки, и боя удалось избежать.</p>
+<p>////</p>
+<p>До города добрались без особых проблем.</p>
+<p>Распрощавшись со своими спутниками и получив часть своей награды, я направился в своё временное пристанище.</p>
+<p>&nbsp;</p>
+<p>Библиотека Гриннеста....</p>
+<p>Уверен она видывала и лучшие времена, но капля усердия и пара бессонных ночей, раз-за-разом приближают её к прилежному состоянию.</p>
+<p>Только тут, в после своих странствий я могу почувствовать частичку домашнего тепла и уюта. Даже зная что это место мне чужое.</p>
+<p>&nbsp;</p>
+<p>Обычную рутину прервал неожиданный гость.</p>
+<p>Несмотря на мой радушный приём, я не смог понять какую именно книгу он ищет или что тут забыл...</p>
+<p>..Его вопросы как кинжалы впились в мою голову, такое чувство будто он пытался заглянуть в мою душу в саму суть..</p>
+<p>Он ушёл так ничего и не сделав.</p>
+<p>////</p>
+<p>Когда я считал, что рабочий день закончен и настало время ночной смены.</p>
+<p>В библиотеку ворвался кабан, который схватил меня и утащил в лес.</p>
+<p>Я был обескуражен и разгневан внезапному похищению, но когда увидел остальных моих бывших товарищей, эмоции сошли на нет.</p>
+<p>
+<p>Мы оказались у волчья логова в поисках пропавшего ребенка....</p>
+<p>То ли они хотели найти его кости, то ли допросить здешнего оборотня о мальчике???</p>
+<p>&nbsp;</p>
+<p>Но как только мы шагнули в самое сердце пещеры, на нас набросились двое волков, что впились своими клыками в шкуру кобана.</p>
+<p>Оборотень же стоял в центре комнаты, не приближаясь к нам.</p>
+<p>Сомневаясь в идеи того, что оборотень решил сохранить жизнь заблудшему в лес ребенку. Я всё же попытался докричаться до него, спросить знает ли он что случилось с мальчиком и видели ли они его, но подступающий к горлу пепел сбил мои слова...</p>
+<p>...Я знал, что должен действовать... должен защитить своих товарищей от нападающих волков...</p>
+<p>И впервые за долгое время дал волю внутреннему огню, сжигая всё, что стояло на моём пути....</p>
+<p>&nbsp;</p>
+<p>Бой задержался мои товарищи ранены, а единственный, кто знает возможную судьбу мальчика пытался удрать от нас.</p>
+<p>Мы с Кораай двинулись ему вдогонку. Сперва скаут упала от болевого шока после укуса Оборотня.</p>
+<p>Затем он прокусил и мою руку.</p>
+<p>Но несмотря на боль и страх, я пытался докричаться до него из последних сил.</p>
+<p>Ямс с помощью своего природного обаяния помог воззвать к чувствам монстра.</p>
+<p>&nbsp;</p>
+<p>Оборотень оказался тем самым пропавшим мальчиком...</p>
+<p>////</p>
+      </div>
+ 
+      <div class="sigil">✦ ✦ ✦</div>
+ 
+      <div class="entry">
+        <h2>День 3 · 17 Альтуриак 1489 год по Летоисчислению Долин</h2>
+        <p>"Под звук падающего снега и трескание костра мы основались в пещере оборотня, пережидая ночь и обсуждая планы на завтра. Незадолго до начала ночного дежурства к нам снова присоединился заплутавший путник. Девушка на этот раз, что верует в судьбу.</p>
+<p>Обсужденья были разные, о сущности автоматона, о природе магии лешего и судьбе нашего погибшего товарища.</p>
+<p>Ночь прошла тихо.</p>
+<p>////</p>
+<p>На следующее утро, оборотень вернулся в свою первоначальную форму маленького дварфийского мальчика по имени Ингфрид. Он ничего не помнил о случившемся, да и не особо понимал что с ним происходит. Мы сопроводили его до города, где Кораай с остальными довели его до родительского дома.</p>
+<p>А я тем временем, с новоиспеченной спутницей Пероной, отправился в местный храм, что построен в честь бога природы Чонти, в надежде получить хоть крупицу информацию о боге смерти Баале.</p>
+<p>&nbsp;</p>
+<p>Храм оказался внутри не таким жутким? Никаких наказаний за все смертные грехи, священник не заставляет покаяться, не слышно криков и даже, по всей видимости нету пыточной комнаты~ Может эт не тот храм, не того бога???
+<p>
+<p>В любом случае я узнал достаточно о кровожадном боге смерти и о любопытных жертвоприношениях, что совершают в его честь. И напоследок даже получил наставление от священника - рассказать правду, дабы облегчить боль, что давно выжигает мою душу... </p>
+<p>////</p>
+<p>Думая о всякой ерунде, я вернулся проведать мальчика и узнать реакцию родителей на произошедшее.... И реакция была слишком красочна - летали ножи и вилки, трещали половицы, а ругань и споры было слышно не заходя в дом.
+Я решил не заходить в дом пока что....</p>
+<p>&nbsp;</p>
+<p>А Ингфрид просто игрался недалеко от дома, как будто не осознавая всю суть происходящего... Его внезапное изменение, причинило не мало вреда и вызвало кучу беспокойства, а он даже не может этого вспомнить!</p>
+<p>Отец увёл собственного сына в лес, жить вместе с волками, не сообщив об этом матери, и не объяснив малышу, что именно с ним происходит.</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>...Он не знает как контролировать свои силы и нуждается в помощи и поддержки...</p>
+<p>ПУСТЬ это и не входит в обязанности библиотекаря.</p>
+<p>ПУСТЬ я практически не получу с этого выгоды.</p>
+<p>НО Я ОБЯЗАН защитить этого ребенка.</p>
+<p>...даже если это не поддаётся логике, я чувствую что обязан.</p>
+<p>&nbsp;</p>
+<p>Родители мальчика мистер и миссис Штальхерцен, говорят, что возможную помощь ему могут некие маги оказать в Нашкеле.</p>
+<p>А мы будем сопровождать Ингфрида по пути туда. Это отличная возможность отыскать новые знания и новые знакомства.</p>
+<p>&nbsp;</p>
+<p>..Надеюсь ему станет лучше.</p>
+
+<h2>18-23 Альтуриак 1489 год по Летоисчислению Долин</h2>
+<p>" С первыми лучами солнца мы начали собираться в путь до Нашкаля, дабы помочь Мальчику овладеть его способностями.</p>
+<p>К нам присоединился дварф Бурик, чей путь также лежал в Нашкаль, и его даже не остановили предупреждения о возможной опасности в лице неуправляемого оборотня. Кораай и Ямс были вынужденны отлучиться по срочному заданию, но обещали ещё встретиться.</p>
+<p>//////</p>
+<p>Первая ночь наблюдений за Индришом</p>
+<p>В форме оборотня он значительно увеличивается в размерах.</p>
+<p>Сила увеличивается также значительно.</p>
+<p>На разговоры не реагирует.</p>
+<p>По окончании превращения не помнит, что происходило с ним.</p>
+<p>......</p>
+<p>Третья ночь наблюдения за Индришом</p>
+<p>Состояние тоже самое</p>
+<p>На сказки не реагирует</p>
+<p>Пение не оказывает эффекта (либо одна и та же колыбельная ему надоела)</p>
+<p></p>
+<p>+- Дыхательные техники — помогают прийти в себя после обращения, но не более</p>
+<p>- Медитация — даётся трудно в силу неусидчивости и общей растерянности мальчика</p>
+<p>- Ежедневная диагностика после обращения не даёт результатов.</p>
+<p>- Попытки вспомнить то, что происходило в форме оборотня - бесполезно. БЕСполезно. БЕСПОЛЕЗНО. АБСОЛЮТНО НИЧЕГО - не запахов, не звуков, не прикосновений, не тепла, не даже чуства собственного тела он вспомнить не может! Как будто это был вовсе и не он, а кто-то другой... </p>
+<p>.......</p>
+<p>(Далее следуют различные изречения философов о природе внутреннего Я и самопознания личности. Зарисовки приблизительной анатомии оборотня).</p>
+<p>.......</p>
+<p>//////</p>
+<p>На четвертый день к нам пришёл очередной посол - он сказал что есть некий старейшина, что хочет помочь мальчику обуздать его силу.</p>
+<p>Видимо оборотни действительно держаться стаей друг-за-друга... даже если он ещё формально не часть стаи.</p>
+<p>Мы решили тут же отправиться в их поселение, дабы узнать какую помощь они могут оказать.</p>
+<p></p>
+<p>Когда мы прибыли, жители казались довольно напряжены самим фактом нахождения чужаков в их поселении, но не смотря на это нас встретили довольно радушно.</p>
+<p>Староста деревни рассказал о том что мальчику подселили эту силу и один из способов обуздать её - это подселить в тело Индриша духа, что будет обучать его.</p>
+<p>ВЗДОР! Это неправильно! Всё, что я знаю об одержимости, достаточно, чтобы понять - подселять духов в юного разумного, не окрепшего не телом, не духом, - ужасная затея!</p>
+<p>...Я уверен есть другие способы, варианты, другие разумные, что могут помочь!...</p>
+<p>Но Матильда желал как можно скорее помочь своему чада и согласилась на предложение шамана.</p>
+<p>Я не мог её отговаривать, в конце-концов я здесь лишь ради защиты мальчика, а как его обучать, может решить лишь его мать.</p>
+<p></p>
+<p>В обмен на помощь от нас требовалось лишь принести горнило из одной башни с нежетью...</p>
+<p>//////</p>
+<p></p>
+<p>(Последующие записи частично сожжены, покрыты кровью и застывшими чернилами)</p>
+<p></p>
+<p>....огонь.. Этот про́клятый огонь...</p>
+<p>Ненавижу его. Ненавижу. НЕнавижу. НЕНАВИЖУ.</p>
+<p>"</p>
+      </div>
+ 
+    </div>
+        </div>
+        <div class="rod"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="booknav">
+    <button type="button" id="prev">← Назад</button>
+    <button type="button" id="home">В начало</button>
+    <span class="num" id="num"></span>
+    <button type="button" id="next">Дальше →</button>
+  </div>
+
+  <section id="bj-reviews" class="site-end" data-page="обновления/авантюра-в-забытых-королевствах/" data-title="Авантюра в Забытых Королевствах" aria-label="Отзывы"></section><script src="../../assets/reviews.js" defer></script>
+</div>
+<div class="lightbox" id="lightbox"></div>
+<script>
+(function () {
+  var leaves = Array.prototype.slice.call(document.querySelectorAll('.leaf, .scrollpage'));
+var off = leaves[0].id === 'front' ? 1 : 0;
+  var stage = document.querySelector('.stage');
+  var cur = 0, bookCur = 0, busy = false;
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var homeBtn = document.getElementById('home');
+  var num = document.getElementById('num');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function isScroll(el) { return el.classList.contains('scrollpage'); }
+
+  // Показать свиток с разворачиванием / скрыть со сворачиванием
+  function showScroll(el) {
+    clearTimeout(el._t1); clearTimeout(el._t2);
+    el.classList.remove('roll-up');
+    el.classList.add('on', 'opening');
+    el._t2 = setTimeout(function () { el.classList.remove('opening'); }, 1000);
+  }
+  function hideScroll(el) {
+    clearTimeout(el._t1); clearTimeout(el._t2);
+    el.classList.remove('opening');
+    el.classList.add('roll-up');
+    el._t1 = setTimeout(function () { el.classList.remove('on', 'roll-up'); }, 500);
+  }
+
+  // Оглавление
+  var list = document.getElementById('tocList');
+  var lastGroup = '';
+  leaves.forEach(function (leaf, i) {
+    if (leaf.id === 'toc' || leaf.id === 'front') return;
+    var g = leaf.getAttribute('data-group') || '';
+    if (g !== lastGroup) {
+      if (g) {
+        var h = document.createElement('li');
+        h.className = 'toc-group';
+        h.textContent = g;
+        list.appendChild(h);
+      }
+      lastGroup = g;
+    }
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="t"></span><span class="dots"></span><span class="pg"></span>';
+    b.querySelector('.t').textContent = leaf.getAttribute('data-title') || ('Страница ' + (i + 1));
+    b.querySelector('.pg').textContent = i + 1 - off;
+    b.addEventListener('click', function () { go(i); });
+    // три вида пунктов: технические (data-toc="tech"), приложения (data-group), остальные = истории
+    var kind = leaf.getAttribute('data-toc') || (g ? 'personal' : 'story');
+    li.classList.add('toc-' + kind);
+
+if (leaf.getAttribute('data-toc') === 'tech') li.classList.add('toc-tech');
+    li.appendChild(b);
+    list.appendChild(li);
+  });
+leaves[0].addEventListener('click', function () { if (off && cur === 0) go(1); });
+  function update() {
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === leaves.length - 1;
+homeBtn.disabled = cur <= off;
+       num.textContent = cur < off ? '' : '— ' + (cur + 1 - off) + ' из ' + (leaves.length - off) + ' —';
+}
+  function resetScroll(el) {
+    el.scrollTop = 0;
+    var body = el.querySelector('.scroll-body');
+    if (body) body.scrollTop = 0;
+  }
+
+  function go(n) {
+    if (busy || n < 0 || n >= leaves.length || n === cur) return;
+    var from = leaves[cur], to = leaves[n];
+    var fromS = isScroll(from), toS = isScroll(to);
+    resetScroll(to);
+
+    // книга -> свиток: книга закрывается и уезжает в сторону
+    if (!fromS && toS) {
+      bookCur = cur;
+      stage.classList.add('away');
+      showScroll(to);
+      cur = n; update();
+      return;
+    }
+    // свиток -> книга: свиток убирается, книга возвращается и открывается на нужной странице
+    if (fromS && !toS) {
+      hideScroll(from);
+      if (n !== bookCur) {
+        leaves[bookCur].classList.remove('on');
+        to.classList.add('on');
+        bookCur = n;
+      }
+      stage.classList.remove('away');
+      cur = n; update();
+      return;
+    }
+    // свиток -> свиток
+    if (fromS && toS) {
+      hideScroll(from);
+      showScroll(to);
+      cur = n; update();
+      return;
+    }
+
+    // книга -> книга: переворот страницы
+    var forward = n > cur;
+    if (reduce) {
+      from.classList.remove('on');
+      to.classList.add('on');
+      cur = n; bookCur = n; update(); return;
+    }
+    busy = true;
+    var done = false;
+    function finish() {
+      if (done) return; done = true;
+      from.classList.remove('on', 'flip-out');
+      from.style.zIndex = '';
+      to.classList.remove('flip-in');
+      to.style.zIndex = '';
+      cur = n; bookCur = n; busy = false; update();
+    }
+    if (forward) {
+      to.classList.add('on');
+      to.style.zIndex = 1;
+      from.style.zIndex = 2;
+      from.classList.add('flip-out');
+      from.addEventListener('animationend', finish, { once: true });
+    } else {
+      to.classList.add('on', 'flip-in');
+      to.style.zIndex = 3;
+      from.style.zIndex = 1;
+      to.addEventListener('animationend', finish, { once: true });
+    }
+    setTimeout(finish, 800);
+  }
+
+  prevBtn.addEventListener('click', function () { go(cur - 1); });
+  nextBtn.addEventListener('click', function () { go(cur + 1); });
+  homeBtn.addEventListener('click', function () { go(off); });
+
+  // Нажатие на закрытую книгу возвращает к ней
+  document.querySelector('.cover').addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.stack')) return;   // клики внутри открытой книги не считаются
+    if (stage.classList.contains('away')) go(bookCur);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') go(cur + 1);
+    if (e.key === 'ArrowLeft') go(cur - 1);
+  });
+
+  // Свайп на телефоне
+  function swipe(el) {
+    var sx = 0, sy = 0;
+    el.addEventListener('touchstart', function (e) {
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    el.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? cur + 1 : cur - 1);
+    }, { passive: true });
+  }
+  swipe(document.getElementById('stack'));
+  swipe(document.querySelector('.scroll-view'));
+var lb = document.getElementById('lightbox');
+document.addEventListener('click', function (e) {
+  var p = e.target.closest && e.target.closest('.portrait');
+  if (p) {
+    var m = /url\(["']?(.*?)["']?\)/.exec(p.style.backgroundImage);
+    if (m && m[1]) {
+      var img = document.createElement('img');
+      img.src = m[1].replace('sz=w400', 'sz=w1600');
+      lb.innerHTML = '';
+      lb.appendChild(img);
+      lb.classList.add('on');
+    }
+    return;
+  }
+  if (e.target.closest && e.target.closest('#lightbox')) lb.classList.remove('on');
+});
+  update();
+})();
+</script>
+<script>(()=>{const n=document.querySelector('.nav'),b=n.querySelector('.burger');b.addEventListener('click',()=>b.setAttribute('aria-expanded',n.classList.toggle('open')))})()</script>
+<script src="../../assets/nav-contrast.js" defer></script>
+</body>
+</html>
