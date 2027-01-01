@@ -71,9 +71,14 @@ button.ed{margin-top:14px;border:0;min-height:48px;cursor:pointer}
 <div class="who" id="who" hidden></div>
 <div id="open"></div>
 <details id="dn" hidden><summary></summary><ul class="d" id="done"></ul></details>
-<section class="post" id="post" hidden>
+<section class="post" id="post" data-v="own3" hidden>
+<p>В этих трёх окошках: одна игра на строку. Текст сразу попадает в пост ниже и остаётся на этом устройстве, пока вы его не сотрёте.</p>
+<h2><label for="su">Обновления</label></h2>
+<textarea id="su" class="sp" spellcheck="false"></textarea>
+<h2><label for="sn">Новые страницы</label></h2>
+<textarea id="sn" class="sp" spellcheck="false"></textarea>
 <h2><label for="sp">Особое положение</label></h2>
-<p>Одна игра на строку, например: «Фронт Африка: без финальной игры непонятно, от чьего лица писать». Текст сразу попадает в пост ниже и сохраняется на этом устройстве.</p>
+<p>Например: «Фронт Африка: без финальной игры непонятно, от чьего лица писать».</p>
 <textarea id="sp" class="sp" spellcheck="false"></textarea>
 <h2>Пост для «Подслушано»</h2>
 <p>Собран из таблицы. Здесь можно дописать своё перед копированием.</p>
@@ -123,25 +128,36 @@ button.ed{margin-top:14px;border:0;min-height:48px;cursor:pointer}
   }
   $('bd').textContent = bday();
   var SITE = 'https://progeammerpunkdm.github.io/Bortovoi-Journal/';
-  // текст с ссылками вида [слова](адрес) → HTML, чтобы ссылка вставлялась и туда, где такая запись не понимается
-  function rich(t){ return esc(t).replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>').replace(/\n/g, '<br>'); }
-  // «Особое положение»: заметки из таблицы + строки из своей рамки. Меняется только этот блок, правки в остальном посте остаются
-  var noted = [], KEY = 'bj-dolgi-special';
-  try { $('sp').value = localStorage.getItem(KEY) || ''; } catch (e) {}
-  function special(){
-    var a = noted.concat($('sp').value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean)), t = $('txt').value.replace(/\n*\nОсобое положение:(?:\n[^\n]+)*/, '').replace(/\n+$/, '\n');
-    $('txt').value = t + (a.length ? '\n\nОсобое положение:\n' + a.join('\n') + '\n' : '');
+  // **жирное** и ссылки вида [слова](адрес) → HTML, чтобы жирность и ссылка вставлялась и туда, где такая запись не понимается
+  function rich(t){ return esc(t).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>').replace(/\n/g, '<br>'); }
+  // свои рамки «Обновления», «Новые страницы», «Особое положение»: строки из таблицы + вписанные вручную. Меняется только блок своей рамки
+  var noted = [], fromUp = [], fromNew = [];
+  var OWN = {su: 'bj-dolgi-updates', sn: 'bj-dolgi-new', sp: 'bj-dolgi-special'};
+  Object.keys(OWN).forEach(function(id){ try { $(id).value = localStorage.getItem(OWN[id]) || ''; } catch (e) {} });
+  function lines(a, id){ return a.concat($(id).value.split('\n').map(function(x){ return x.trim(); }).filter(function(x){ return x && a.indexOf(x) < 0; })); }
+  function block(id){
+    var t = $('txt').value;
+    if (id === 'sp') {
+      var a = lines(noted, 'sp');
+      t = t.replace(/\n*\n\*\*Особое положение:\*\*(?:\n[^\n]+)*/, '').replace(/\n+$/, '\n');
+      $('txt').value = t + (a.length ? '\n\n**Особое положение:**\n' + a.join('\n') + '\n' : '');
+      return;
+    }
+    var re = id === 'su' ? /(\*\*Обновления :\*\*\n)[\s\S]*?(\n\*\*Новые страницы:\*\*)/ : /(\*\*Новые страницы:\*\*\n)[\s\S]*?(\n\*\*Список ожидания:\*\*)/;
+    var l = lines(id === 'su' ? fromUp : fromNew, id);
+    $('txt').value = t.replace(re, function(m, head, next){ return head + l.map(function(x){ return x + '\n'; }).join('') + next; });
   }
-  $('sp').addEventListener('input', function(){ special(); try { localStorage.setItem(KEY, $('sp').value); } catch (e) {} });
+  Object.keys(OWN).forEach(function(id){ $(id).addEventListener('input', function(){ block(id); try { localStorage.setItem(OWN[id], $(id).value); } catch (e) {} }); });
   function post(){
     var q = [[], [], [], [], []], o = '#Отчет по [Бортовому журналу](' + SITE + ') ' + bjWeek() + ' неделя\n', up = [], nw = [];
     debts.forEach(function(r){ q[zone(r)].push(r); });
     done.forEach(function(r){ if (r.sent && days(r.sent) >= 0 && days(r.sent) < 7) (r.isNew ? nw : up).push(r.game); });
-    o += '\nОбновления :  \n' + up.map(function(x){ return x + '\n'; }).join('') + '\nНовые страницы: \n' + nw.map(function(x){ return x + '\n'; }).join('') + '\nСписок ожидания:\n';
+    fromUp = up; fromNew = nw;
+    o += '\n**Обновления :**\n\n**Новые страницы:**\n\n**Список ожидания:**\n';
     if (q[0].length) o += '\nЗеленая зона:\n' + q[0].map(function(r){ return r.game + ' ' + r.wk + ' нед\n'; }).join('');
     [1, 2].forEach(function(k){ if (q[k].length) o += '\n\n' + Z[k].n + ':\n' + q[k].map(function(r){ return r.game + ' -- ' + r.wk + ' нед' + (r.writer ? '  ' + r.writer : '') + '\n'; }).join(''); });
     noted = q[3].map(function(r){ return r.game + ': ' + r.note; });
-    $('txt').value = o; special(); $('post').hidden = false;
+    $('txt').value = o; ['su', 'sn', 'sp'].forEach(block); $('post').hidden = false;
   }
   $('cp').addEventListener('click', function(){
     var t = $('txt'), b = this;
